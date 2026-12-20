@@ -1,0 +1,2 @@
+ec93f6b8fa0157551b41c89ee6c36b77c099fc457db413a6ee03f455a0f41227  SHA256SUMS
+b7526f4b84a095c9aa7cd5a804c3689158a7dc05efe8810ae7bc11fc65cf808f  optical_cavity_chemistry_paradox_v1.pdf
