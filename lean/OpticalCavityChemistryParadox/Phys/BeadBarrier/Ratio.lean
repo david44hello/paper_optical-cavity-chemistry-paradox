@@ -8,7 +8,7 @@ import Mathlib
 
 @[expose] public section
 
-/-! # Partition functions at a given centroid of the reaction coordinate
+/-! # Partition functions for a centroid window of the reaction coordinate
 
 Fubini for mixed paths turns the restricted Pauli--Fierz partition function into an average over the
 reacting unit of `e^{-𝒜}` times the dressed environment average. The Jensen steps of Theorem 3.1(c)

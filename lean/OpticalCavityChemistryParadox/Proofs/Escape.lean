@@ -86,11 +86,12 @@ private lemma integral_sq_mul_exp_neg_mul_sq {b : ℝ} (hb : 0 < b) :
           rw [← mul_assoc, inv_mul_cancel₀ h2b, one_mul]
     _ = (2 * b)⁻¹ * ∫ x : ℝ, Real.exp (-b * x ^ 2) := by rw [heq]
 
-/-- Proposition 3.4(i): Dark equilibrium scaling criteria (Channels A & B): exact `O(ω_k^{-2})`
-decay of the finite-`P` Matsubara weight sum and multimode weighted sum under uniformly
-bounded cavity damping, explicit `N_TS` scaling factor entering planar linear-response bounds,
-fixed-`(M, N_TS)` large-`N` dilution, and the continuous-time non-implication (`w_k(ω_k) = 1/2`
-at `γ = 0`). -/
+/-- Proposition 3.4(i): Dark equilibrium scaling criteria (Channels A & B): upper bounds of order
+`ω_k^{-2}`, at fixed `P`, `β` and `ħ`, for the finite-`P` Matsubara weight sum and the multimode
+weighted sum under uniformly bounded cavity damping and, for the multimode sum, unweighted
+fluctuation sums of at most `C_C N_TS` per mode (the constant grows with `P`), explicit `N_TS`
+scaling factor entering planar linear-response bounds, fixed-`(M, N_TS)` large-`N` dilution, and the
+continuous-time non-implication (`w_k(ω_k) = 1/2` at `γ = 0`). -/
 theorem prop_3_4i_dark_escape_scaling :
     (∀ (P : ℕ) (β hbar ω γ_max : ℝ) (γ f : Fin P → ℝ),
       0 < β → 0 < hbar → 0 < ω → 0 ≤ γ_max →
@@ -195,10 +196,13 @@ theorem prop_3_4i_dark_escape_scaling :
     ring
 
 /-- Proposition 3.4(ii): Non-equilibrium macroscopic polariton excitation (Channel C, Eq. (22)):
-classical equilibrium shifted-displacement equipartition `⟨q̃_{c,k}²⟩ = (β ω_k²)⁻¹`,
-`N`-independent positive driving-field second moment under macroscopic `f_exc = Θ(1)` pumping,
-isolated single-donor `O(1/N)` work allocation bound derived from total energy conservation,
-and continuous-thermostat steady-state `O(M/N)` cavity--bath thermal detuning bounds. -/
+classical equilibrium shifted-displacement equipartition `⟨q̃_{c,k}²⟩ = (β ω_k²)⁻¹`, for a driven
+second moment `c_exc f_exc N` (a hypothesis) the value `α c_exc f_exc` of `λ²` times it, with a
+positive lower bound if `α`, `c_exc` and `f_exc` have positive lower bounds, isolated single-donor
+bound `W_inj/(N-1)` on the mean energy per acceptor, given exact energy balance with a nonnegative
+residual energy, and `O(M/N)` upper bounds on the mean molecular heating for two continuous
+thermostats (the one in `T_cav - T_mol` if all `T_{c,k} ≥ T_mol`), given their steady-state energy
+balance as a hypothesis (`steady_state_balance` derives it). -/
 theorem prop_3_4ii_nonequilibrium_escape :
     (∀ β ω M_shift : ℝ, 0 < β → 0 < ω →
       (∫ q : ℝ, (q + M_shift) ^ 2 * Real.exp (-(β * ω ^ 2 / 2) * (q + M_shift) ^ 2)) /
@@ -309,10 +313,13 @@ theorem prop_3_4ii_nonequilibrium_escape :
               mul_le_mul_of_nonneg_left hle (div_nonneg hγc hNγ_pos.le)
         _ = ((M : ℝ) * γ_c / ((N : ℝ) * γ_m)) * (T_cav - T_mol) := by ring
 
-/-- Section 4.3 (Zero-DSE classical condensation lower bound): Restricting the i.i.d.
-classical partition function `Z_t = E_0[exp(t D² / N)]` to the all-positive-well event
-`{q_i > 0 ∀ i}` yields `ln Z_t ≥ N (t a² - ln 2)`, and convexity of `t ↦ ln Z_t` yields
-`χ_D(Ω_R²/2) ≥ N (a² - 2 ln 2 / Ω_R²)`. -/
+/-- Section 4.3 (Zero-DSE classical condensation lower bound): Let the single-molecule law have
+`μ₀(0,∞) = 1/2` and `∫_{q>0} q dμ₀ = a/2`. Restricting the i.i.d. classical partition function
+`Z_t = E_0[exp(t D² / N)]`, if it is finite, to the all-positive-well event `{q_i > 0 ∀ i}` yields
+`ln Z_t ≥ N (t a² - ln 2)` for `t ≥ 0`. The second part is about any functions `Z` and `χ_D`: if
+`Z_0 = 1`, `Z_t > 0`, `ln Z_t` is convex on `t ≥ 0`, its derivative at `t = Ω_R²/2` is
+`χ_D(Ω_R²/2) ≥ 0`, and the first bound holds there, then
+`χ_D(Ω_R²/2) ≥ max(0, N (a² - 2 ln 2 / Ω_R²))`. The convexity and the derivative are hypotheses. -/
 theorem sec4_3_zero_dse_condensation_lower_bound :
     (∀ (N : ℕ) (μ0 : Measure ℝ) [IsProbabilityMeasure μ0] (t a : ℝ),
       0 < N → 0 ≤ t →
@@ -487,11 +494,11 @@ theorem sec4_3_zero_dse_condensation_lower_bound :
       field_simp [hΩ2]
     exact max_le hχ_nn (hdiv.trans hsec_le)
 
-/-- Section 4.3 (Shifted-field reverse-triangle equilibrium consistency bound): Under
-conditional Gaussian equipartition of the shifted cavity coordinate
-`q̃_c = q_c + (Ω_R / (ω_c √N)) D`, the exact Gaussian first absolute moment is
-`√(2 / π) / (ω_c √β)`, and the reverse triangle inequality yields
-`|m_c - (Ω_R / ω_c) m_D| ≤ √(2 / π) / (ω_c √(β N))`. -/
+/-- Section 4.3 (Shifted-field reverse-triangle equilibrium consistency bound): Under conditional
+Gaussian equipartition of the shifted cavity coordinate `q̃_c = q_c + (Ω_R / (ω_c √N)) D`, the exact
+Gaussian first absolute moment is `√(2 / π) / (ω_c √β)`, and the reverse triangle inequality yields
+`|m_c - (Ω_R / ω_c) m_D| ≤ √(2 / π) / (ω_c √(β N))`. The second part assumes that the first absolute
+moment of `q̃_c` on the joint law has the Gaussian value of the first part. -/
 theorem sec4_3_shifted_field_reverse_triangle :
     (∀ β ω_c : ℝ, 0 < β → 0 < ω_c →
       (∫ q : ℝ, |q| * Real.exp (-(β * ω_c ^ 2 / 2) * q ^ 2)) /

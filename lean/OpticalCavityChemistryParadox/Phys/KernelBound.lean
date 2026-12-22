@@ -36,11 +36,14 @@ private lemma shifted_re_lower {ω γ ω_min γ_min γ_max : ℝ} (hωm : 0 < ω
   rw [Complex.add_re, e]
   linarith
 
-/-- **Theorem 3.3(a), `O(M N_TS/N)` for every spatial profile on the closed right half-plane.** For
-damped modes and spectators that are passive at `z`, `Re (z χ_j(z)) ≥ 0`, the dressed kernel obeys
-`|K̂(z)| ≤ C(z) M N_TS/N` at every `z ≠ 0` with `Re z ≥ 0`, whatever the spectator Gram matrix is. The
-constant depends on `z` and on bounds for the couplings, profiles, frequencies and dampings, and not on
-`M`, `N` or `N_TS`. This includes `z = λ > 0` and `z = -iω`. -/
+/-- **Theorem 3.3(a), `O(M N_TS/N)` for every spectator profile on the closed right half-plane.**
+Let `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`, let the reacting unit consist of `N_TS` concerted dipoles
+with a profile `|u_k(r_C)| ≤ u_max`, and let `ω_k ≥ ω_min > 0` and `γ_min ≤ γ_k ≤ γ_max` with
+`γ_min > 0`. For spectators that are passive at `z`, `Re (z χ_j(z)) ≥ 0`, the dressed kernel obeys
+`|K̂(z)| ≤ C(z) M N_TS/N` at every `z ≠ 0` with `Re z ≥ 0`, whatever the spectator Gram matrix is.
+The constant depends on `z`, on these bounds, and on the dipole slope `μ₀` and the mass `m₀` per
+molecule of the reacting unit. It does not depend on `M`, `N` or `N_TS`. This includes `z = λ > 0`
+and `z = -iω`. -/
 theorem kernel_half_plane_bound {M J N : ℕ} (hN : 0 < N) (N_TS : ℕ) (hTS : 0 < N_TS)
     (α_max u_max ω_min γ_min γ_max m0 μ0 : ℝ) (hωm : 0 < ω_min) (hγm : 0 < γ_min) (hm0 : 0 < m0)
     (α ω γ uC : Fin M → ℝ) (u : Fin M → Fin J → ℝ) (χ : Fin J → ℂ) (z : ℂ) (hz : z ≠ 0)

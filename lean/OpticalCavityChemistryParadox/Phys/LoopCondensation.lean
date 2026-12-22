@@ -65,14 +65,20 @@ private theorem mode_term_le {C_mat α_max c0 : ℝ} {𝓜 : Set ℝ}
   rw [e1, e2]
   exact div_le_div_of_nonneg_right h hN.le
 
-/-- **Theorem 3.1(b), Eq. (8): condensation no-go for `M = o(N)`, continuous imaginary time.** -/
+/-- **Theorem 3.1(b), Eq. (8): condensation no-go for `M = o(N)`, continuous imaginary time.** Three
+hypotheses are fields of `F`, with the same constants along the whole sequence: `λ_k² = α_k/N` with
+`0 ≤ α_k ≤ α_max`, the bound `C_mat N` on the weighted bare dipole fluctuations of every mode, and
+the bare basin over `𝓜` with an error `ε_n → 0`. Let `c₀ > 0` and `|m| ≥ m₀ > 0` for all `m ∈ 𝓜`.
+Then for large `N` and every centroid window at `m ∈ 𝓜` of positive probability,
+`[F_PF(m) - F_PF]/N ≥ c₀ m² - ½ C_mat α_max M/N - ε_n > 0`. -/
 theorem loop_condensation_nogo {C_mat α_max c0 m0 : ℝ} {𝓜 : Set ℝ}
     (F : LoopCondensationFamily C_mat α_max c0 𝓜) (hc0 : 0 < c0) (hm0 : 0 < m0)
     (h𝓜 : ∀ m ∈ 𝓜, m0 ≤ |m|)
     (hM : Tendsto (fun n => ((F.S n).M : ℝ) / (F.S n).N) atTop (nhds 0)) :
     ∀ᶠ n in atTop, ∀ m ∈ 𝓜,
       (F.X n).law {w | ∀ k ∈ F.K n, |(F.X n).centroidPolarization k w - m| ≤ F.δ n} ≠ 0 →
-        0 < F.excess n m := by
+        c0 * m ^ 2 - C_mat * α_max / 2 * (((F.S n).M : ℝ) / (F.S n).N) - F.ε n ≤ F.excess n m ∧
+          0 < c0 * m ^ 2 - C_mat * α_max / 2 * (((F.S n).M : ℝ) / (F.S n).N) - F.ε n := by
   have hlim : Tendsto (fun n => C_mat * α_max / 2 * (((F.S n).M : ℝ) / (F.S n).N) + F.ε n) atTop
       (nhds (C_mat * α_max / 2 * 0 + 0)) := (hM.const_mul _).add F.tendsto_ε
   have hpos : C_mat * α_max / 2 * 0 + 0 < c0 * m0 ^ 2 := by
@@ -83,9 +89,15 @@ theorem loop_condensation_nogo {C_mat α_max c0 m0 : ℝ} {𝓜 : Set ℝ}
   have h3 : m0 ^ 2 ≤ m ^ 2 := by
     rw [← sq_abs m]; exact pow_le_pow_left₀ hm0.le (h𝓜 m hm) 2
   have h4 := mul_le_mul_of_nonneg_left h3 hc0.le
-  linarith
+  exact ⟨by linarith, by linarith⟩
 
-/-- **Theorem 3.1(b): exclusion at fixed mode density, continuous imaginary time.** -/
+/-- **Theorem 3.1(b): fixed mode density, continuous imaginary time.** Three hypotheses are fields
+of `F`, with the same constants along the whole sequence: `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`, the
+bound `C_mat N` on the weighted bare dipole fluctuations of every mode, and the bare basin over `𝓜`
+with an error `ε_n → 0`. Let `c₀ > 0`, `M/N → η > 0` and `(∑_k α_k)/M → ᾱ`, and let `m ∈ 𝓜` with
+`|m| > √(C_mat ᾱ η / (2 c₀))`. For large `N`, if the centroid window at `m` has positive bare
+weight, `[F_PF(m) - F_PF]/N ≥ c₀ m² - C_mat ∑_k α_k/(2N) - ε_n > 0`. By the hypotheses this lower
+bound tends to `c₀ m² - ½ C_mat ᾱ η > 0`. -/
 theorem loop_condensation_fixed_density {C_mat α_max c0 η αbar m : ℝ} {𝓜 : Set ℝ}
     (F : LoopCondensationFamily C_mat α_max c0 𝓜) (hc0 : 0 < c0) (hm𝓜 : m ∈ 𝓜) (hη : 0 < η)
     (hM : Tendsto (fun n => ((F.S n).M : ℝ) / (F.S n).N) atTop (nhds η))
@@ -93,7 +105,8 @@ theorem loop_condensation_fixed_density {C_mat α_max c0 η αbar m : ℝ} {𝓜
     (hm : Real.sqrt (C_mat * αbar * η / (2 * c0)) < |m|) :
     ∀ᶠ n in atTop,
       (F.X n).law {w | ∀ k ∈ F.K n, |(F.X n).centroidPolarization k w - m| ≤ F.δ n} ≠ 0 →
-        0 < F.excess n m := by
+        c0 * m ^ 2 - C_mat * (∑ k, F.α n k) / (2 * (F.S n).N) - F.ε n ≤ F.excess n m ∧
+          0 < c0 * m ^ 2 - C_mat * (∑ k, F.α n k) / (2 * (F.S n).N) - F.ε n := by
   have hgap : C_mat * αbar * η / 2 < c0 * m ^ 2 := by
     have hsq : C_mat * αbar * η / (2 * c0) < m ^ 2 := by
       by_cases hneg : C_mat * αbar * η / (2 * c0) < 0
@@ -119,6 +132,6 @@ theorem loop_condensation_fixed_density {C_mat α_max c0 η αbar m : ℝ} {𝓜
   have e : C_mat * ((∑ k, F.α n k) / ((F.S n).M : ℝ)) * (((F.S n).M : ℝ) / (F.S n).N) / 2 =
       C_mat * (∑ k, F.α n k) / (2 * (F.S n).N) := by field_simp
   rw [e] at hn
-  linarith
+  exact ⟨by linarith, by linarith⟩
 
 end OpticalCavityChemistryParadox

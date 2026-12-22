@@ -493,13 +493,16 @@ private lemma log_moment_le {X : Type*} [MeasurableSpace X] {μ : Measure X}
     positivity
   · linarith [Real.log_le_sub_one_of_pos h0]
 
-/-- **Theorem 3.1(c), exponential-moment hypothesis for quartic wells.** Let the reacting unit `C` have
-a potential that confines at least like a quartic, `V_C(x) ≥ a |x_C|⁴ - b`, as a sum of double wells
-`E_b (q² - 1)²` with any interaction bounded below does, and dipoles that grow at most linearly. Then
-for fixed mode number `M`, fixed size of the reacting unit and any fixed exponent `a₀`, the exponential
-moment is finite for large `N` and `Λ_Q(a₀) ≤ K/N`. The number `P` of beads and `β` are fixed. The
-reacting unit enters `K` only through `a`, `b`, `c₁`, `c₀`, its number `D` of coordinates and a lower
-bound `z₀` for its weight on the centroid window. The environment and `N` are arbitrary. -/
+/-- **Theorem 3.1(c), exponential-moment hypothesis for quartic wells.** Let the reacting unit `C`
+have a potential that confines at least like a quartic, `V_C(x) ≥ a |x_C|⁴ - b`, as a sum of double
+wells `E_b (q² - 1)²` with any interaction bounded below does, and dipoles that grow at most
+linearly. Let `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`. Then for fixed mode number `M`, fixed size of
+the reacting unit and any fixed exponent `a₀ > 0`, the exponential moment is finite for large `N`
+and `Λ_Q(a₀) ≤ K/N`. The number `P` of beads, `β`, `ħ` and `α_max` are fixed. The reacting unit
+enters `K` only through `a`, `b`, `c₁`, `c₀`, its number `D` of coordinates and a lower bound `z₀`
+for its weight on the centroid window. The matter potential must split as `V = V_C + V_env`, where
+`V_C` and the reaction coordinate depend on `x_C` only and `V_env` depends on the other coordinates
+only. Apart from this the environment is arbitrary, and `K` does not depend on it or on `N`. -/
 theorem quartic_cumulant_bound (hβ : 0 < β) (hħ : 0 < hbar) (M D : ℕ) {a b c1 c0 α_max z0 a0 : ℝ}
     (ha : 0 < a) (hc1 : 0 ≤ c1) (hc0 : 0 ≤ c0) (hz0 : 0 < z0) (ha0 : 0 < a0) :
     ∃ (K : ℝ) (N0 : ℕ), ∀ (S : PFSystem) (C : Finset (Fin S.N)), S.IsPhysical → S.M = M →

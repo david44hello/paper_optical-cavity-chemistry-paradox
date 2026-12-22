@@ -10,7 +10,8 @@ import Mathlib
 /-! # The linear flow of the harmonic Pauli--Fierz system
 
 Hamilton's equations are `z' = A z` with a linear map `A` on phase space. Trajectories are therefore
-`t ↦ exp(t A) z₀`, they are unique, and the energy is constant along them. -/
+`t ↦ exp(t A) z₀`, they are unique, and for a symmetric interaction the energy is
+constant along them. -/
 
 namespace OpticalCavityChemistryParadox.DonorFlow
 

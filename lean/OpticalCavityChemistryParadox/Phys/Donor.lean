@@ -16,7 +16,8 @@ open scoped BigOperators Matrix
 open MeasureTheory
 open DonorThermal (IsQuad)
 
-/-- Every initial condition has exactly one trajectory, and the full energy is conserved. -/
+/-- For a symmetric interaction `K_int`, every initial condition has exactly one trajectory, and the
+full energy is conserved. -/
 theorem harmonic_flow (H : HarmonicPF) (hK : H.Kint.IsSymm) :
     (∀ z0 : H.Phase, ∃! z : ℝ → H.Phase, H.IsTrajectory z ∧ z 0 = z0) ∧
       ∀ z : ℝ → H.Phase, H.IsTrajectory z → ∀ t, H.energy (z t) = H.energy (z 0) := by
@@ -181,12 +182,15 @@ private lemma acceptor_average_le {H : HarmonicPF} {κ : ℝ} (hH : H.IsPhysical
     _ = ((1 - κ) * ∑ i, H.molEnergy i z) * ((H.N : ℝ) - 1) := by ring
     _ ≤ H.energy z * ((H.N : ℝ) - 1) := by gcongr
 
-/-- **Proposition 3.4(ii), single-donor bound in the isolated harmonic system.** The system starts in
-thermal equilibrium at inverse temperature `β` (first statement) or at rest at zero temperature
-(second statement). A displacement `d` of the coordinate and momentum of the donor alone injects the
-work `W_inj`. At every later time the energy excess of each acceptor is nonnegative and the excesses
-of all acceptors sum to at most `W_inj/(1-κ)`. Their average is therefore at most
-`W_inj/((1-κ)(N-1))`, which is `W_inj/(N-1)` for a nonnegative interaction. -/
+/-- **Proposition 3.4(ii), single-donor bound in the isolated harmonic system.** All frequencies are
+positive, and the symmetric interaction obeys `xᵀ K_int x ≥ -κ ∑_i Ω_i² x_i²` with `0 ≤ κ < 1`. The
+system starts in thermal equilibrium at inverse temperature `β` (first statement) or at rest at zero
+temperature (second statement). A displacement `d` of the coordinate and momentum of the donor alone
+injects the work `W_inj`. In the first statement `W_inj` and all energies are thermal averages. At
+every later time the excess of the bare energy `p_i²/2 + Ω_i² x_i²/2` of each acceptor is
+nonnegative and the excesses of all acceptors sum to at most `W_inj/(1-κ)`. Their average is
+therefore at most `W_inj/((1-κ)(N-1))`. For a positive semidefinite interaction `κ` may be chosen as
+`0`, and the bound is then `W_inj/(N-1)`. -/
 theorem single_donor_bound (H : HarmonicPF) {κ : ℝ} (hH : H.IsPhysical κ) (hN : 2 ≤ H.N) (donor : Fin H.N)
     (a b : ℝ) (Φ : ℝ → H.Phase → H.Phase)
     (hΦ : ∀ z0, H.IsTrajectory (fun t => Φ t z0) ∧ Φ 0 z0 = z0) :
@@ -475,9 +479,11 @@ private lemma pairProj_isTrajectory (hM : 0 < M)
 
 end Block
 
-/-- **Proposition 3.4(ii), block-Hadamard example.** With `U = [H, H]` a kick of the donor concentrates
-energy in its single paired acceptor. That acceptor reaches an energy `e > 0` at a time `t₀` which do
-not depend on `M`, while all other acceptors stay at zero energy forever. The average over the
+/-- **Proposition 3.4(ii), block-Hadamard example.** Let `U = [H, H]` with `H Hᵀ = M 1`, equal
+molecular frequencies, equal mode frequencies, `λ² = α/N` with `α > 0` and no direct interaction,
+and let the system start at rest. Then a momentum kick of the donor concentrates energy in its
+single paired acceptor. That acceptor reaches an energy `e > 0` at a time `t₀`, where `e` and `t₀`
+do not depend on `M`, while all other acceptors stay at zero energy forever. The average over the
 acceptors is nevertheless `O(1/N)` by the bound above. -/
 theorem block_hadamard_pairing (Ω ω α p0 : ℝ) (hΩ : 0 < Ω) (hω : 0 < ω) (hα : 0 < α) (hp : p0 ≠ 0) :
     ∃ e > 0, ∃ t0 > 0, ∀ (M : ℕ) (Had : Matrix (Fin M) (Fin M) ℝ),

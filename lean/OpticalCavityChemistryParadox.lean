@@ -31,7 +31,9 @@ public import OpticalCavityChemistryParadox.Phys.LoopCondensation
 public import OpticalCavityChemistryParadox.Phys.LoopEnvironments
 public import OpticalCavityChemistryParadox.Phys.LoopEquilibrium
 public import OpticalCavityChemistryParadox.Phys.LoopExamples
+public import OpticalCavityChemistryParadox.Phys.LoopIndependence
 public import OpticalCavityChemistryParadox.Phys.ModeSums
 public import OpticalCavityChemistryParadox.Phys.QuarticMoments
 public import OpticalCavityChemistryParadox.Phys.Separatrix
 public import OpticalCavityChemistryParadox.Phys.SteadyState
+public import OpticalCavityChemistryParadox.Phys.ZeroDSE

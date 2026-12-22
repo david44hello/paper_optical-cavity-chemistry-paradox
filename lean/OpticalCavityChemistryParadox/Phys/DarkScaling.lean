@@ -176,9 +176,11 @@ private theorem planarFreq_pos {ω0 c nr L : ℝ} (hω0 : 0 < ω0) (n : ℤ × �
   unfold planarFreq fpDispersion
   exact Real.sqrt_pos.mpr (by positivity)
 
-/-- **Theorem 3.3(c), Eqs. (18)--(20), as limits of the mode count.** With `ω₀ = 2πc/λ_IR`, the ratio
-`M_eff[W]/N` of the planar cavity tends to the printed closed form for the resonant box, the
-Lorentzian with cutoff, the full-band weight `(ω₀/ω)²` and the Grote--Hynes weight `a²/(ω²+a²)`. -/
+/-- **Theorem 3.3(c), Eqs. (18)--(20), as limits of the mode count.** One longitudinal branch is
+counted, with lower edge `ω₀ = 2πc/λ_IR`. Let the side `L` of the planar cavity grow at fixed `ρ`
+and `L_z`. Then `M_eff[W]/N` tends to the printed closed form for the resonant box (18), the
+Lorentzian with cutoff (19), the full-band weight `(ω₀/ω)²` (20) and the Grote--Hynes weight
+`a²/(ω²+a²)`, all with `I_pol = 1` and for cutoffs `ω_max` and `ω_UV` at or above `ω₀`. -/
 theorem closed_form_limits (nr ρ Lz c lam_IR : ℝ) (hnr : 0 < nr) (hρ : 0 < ρ) (hLz : 0 < Lz)
     (hc : 0 < c) (hlam : 0 < lam_IR) :
     let ω0 : ℝ := 2 * Real.pi * c / lam_IR
@@ -235,12 +237,17 @@ theorem closed_form_limits (nr ρ Lz c lam_IR : ℝ) (hnr : 0 < nr) (hρ : 0 < �
     rw [← hgh a ωUV ha hle]
     exact h
 
-/-- **Proposition 3.4(i), Channels A and B, Grote--Hynes rates.** For any finite set of modes of the
-planar cavity below the cutoff, any passive spectators and any passive matter bath, the relative
-reduction of the transmission coefficient is at most `N_TS · C · M_eff[W_FB]/N` with
-`C = (1 + γ_max/l₀) μ₀² ρ u_max² / (m₀ ε₀ n_r² ω₀²)`. Here `l₀` is the root of the bare problem
-without the cavity. So `C` is the same for every mirror area, every `M` and every `N_TS` as long as
-these parameters are fixed. By `closed_form_limits` the last factor tends to `η_FB(ω_UV)`. -/
+/-- **Proposition 3.4(i), Channels A and B, Grote--Hynes rates.** For any finite set of modes of one
+longitudinal branch of the planar cavity, with lower edge `ω₀`, below the cutoff, with
+`λ_k² = ρ/(ε₀ n_r² N)`, `N = ρ L² L_z`, damping rates between `γ_min > 0` and `γ_max`, a reacting
+unit of `N_TS` concerted dipoles with a profile `|u_k(r_C)| ≤ u_max`, any passive spectators and any
+passive matter bath, and given positive roots `l₀` and `l_GH` of the root equations without and with
+the cavity, the relative reduction of the transmission coefficient is at most
+`N_TS · C · M_eff[W_FB]/N` with `C = (1 + γ_max/l₀) μ₀² ρ u_max² / (m₀ ε₀ n_r² ω₀²)`. Here `l₀` is
+the root of the bare problem without the cavity. So `C` is the same for every mirror area, every `M`
+and every `N_TS` as long as these parameters are fixed. By `closed_form_limits` the last factor
+tends to `η_FB(ω_UV)`. Passive means here: `χ_j(λ) ≥ 0` and non-increasing, and `λ K_mat(λ)`
+non-decreasing, for `λ > 0`. -/
 theorem dark_grote_hynes_scaling {M J : ℕ}
     (ω0 c nr L Lz ρ ε0 ωUV m0 μ0 u_max γ_min γ_max ω_ts l0 lGH : ℝ) (N_TS : ℕ)
     (hω0 : 0 < ω0) (hc : 0 < c) (hnr : 0 < nr) (hL : 0 < L) (hLz : 0 < Lz) (hρ : 0 < ρ)
@@ -290,8 +297,10 @@ theorem dark_grote_hynes_scaling {M J : ℕ}
         ring
 
 /-- **Proposition 3.4(i), Channels A and B, bare-separatrix dissipation.** The same scaling for the
-dissipation functional of Eq. (16), at a fixed well separation `q0` in the unit-mass coordinate. If the
-separation of the unscaled coordinate is fixed instead, `q0²` carries another factor `N_TS`. -/
+dissipation functional of Eq. (16), for modes, couplings and a reacting unit as there, damping rates
+between `γ_min > 0` and `γ_max`, any passive spectators with measurable response, and a fixed well
+separation `q0` in the unit-mass coordinate. If the separation of the unscaled coordinate is fixed
+instead, `q0²` carries another factor `N_TS`. -/
 theorem dark_dissipation_scaling {M J : ℕ}
     (ω0 c nr L Lz ρ ε0 ωUV m0 μ0 u_max γ_min γ_max q0 ω_b : ℝ) (N_TS : ℕ)
     (hω0 : 0 < ω0) (hc : 0 < c) (hnr : 0 < nr) (hL : 0 < L) (hLz : 0 < Lz) (hρ : 0 < ρ)

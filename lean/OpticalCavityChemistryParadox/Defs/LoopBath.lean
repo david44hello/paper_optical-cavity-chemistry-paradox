@@ -24,9 +24,11 @@ abbrev undamped : PFSystem := { S with γhat := fun _ _ => 0 }
 
 variable (β hbar : ℝ) [Fact (0 < β * hbar)] (bath : Fin S.M → CavityBathMode)
 
-/-- A realization of the free path measure of the explicit bath oscillators: independent centered
-Gaussian closed paths `y_{k,α}(τ)` in which the Matsubara component `n` has variance
-`1 / (β m_α (ν_n² + ω_α²))`. -/
+/-- A realization of the free path measure of the explicit bath oscillators by random
+square-integrable closed paths `y_{k,α}(τ)`. As in `CavityLoops`, the laws are those of the smeared
+coordinates `∫ y_{k,α} f` with continuous `f`. For a physical bath and `β > 0`, each of them is a
+centered Gaussian with variance `∑_n |f^{(n)}|² / (β m_α (ν_n² + ω_α²))`, and those of different
+oscillators are independent. Values on a null set of times are not constrained. -/
 structure BathLoops where
   /-- Sample space. -/
   Ω : Type
@@ -46,7 +48,7 @@ structure BathLoops where
     @Measure.map Ω ℝ mΩ _ (fun w => ∫ t, path k a w t * f t ∂AddCircle.haarAddCircle) law =
       gaussianReal 0 (Real.toNNReal (∑' n : ℤ, ‖matsubaraCoeff f n‖ ^ 2 /
         (β * ((bath k).m a * (matsubaraFreq β hbar n ^ 2 + (bath k).ω a ^ 2)))))
-  /-- Different bath oscillators are independent. -/
+  /-- The smeared coordinates of different bath oscillators are independent. -/
   indep : ∀ f : ((k : Fin S.M) × Fin (bath k).B) → C(AddCircle (β * hbar), ℝ),
     @iIndepFun Ω ((k : Fin S.M) × Fin (bath k).B) mΩ (fun _ => ℝ) (fun _ => inferInstance)
       (fun p w => ∫ t, path p.1 p.2 w t * f p t ∂AddCircle.haarAddCircle) law

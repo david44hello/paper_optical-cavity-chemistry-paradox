@@ -259,9 +259,12 @@ private lemma one_le_dressedEnv (hS : S.IsPhysical) (hβ : 0 < β)
 
 end Environment
 
-/-- **Theorem 3.1(c), Eq. (11), continuous imaginary time.** The ratio of the full partition function
-to the one with the reacting unit decoupled, at a given centroid window. The denominator
-`∫ e^{-ℬ}` is the partition function ratio of the dressed environment, independent of `Q`. -/
+/-- **Theorem 3.1(c), Eq. (11), continuous imaginary time.** Under cavity-only coupling, and for a
+window `I` of positive probability for the centroid of a reaction coordinate `Q` of the reacting
+unit, the full partition function at the window, divided by `Z_mat Z_{cav,free}`, is
+`P_mat(I) ∫ e^{-ℬ}` times `⟨e^{-𝒜} E_{P̃_env}[e^{-2 Re ∑ A* B}]⟩_{mat|Q}`. The integral `∫ e^{-ℬ}`
+does not depend on `Q`. That `P_mat(I) ∫ e^{-ℬ}` is the partition function with the reacting unit
+decoupled from the cavity, divided by the same factor, is a remark and not part of the statement. -/
 theorem loop_partition_ratio (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (X : S.MatterLoops β hbar) (Y : S.CavityLoops β hbar) (C : Finset (Fin S.N))
     (hdip : ∀ k, Continuous (S.dipOn C k)) (hdip' : ∀ k, Continuous (S.dipOn Cᶜ k))
@@ -398,7 +401,11 @@ private lemma loopBarrierShift_eq (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < 
     Real.log_mul (mul_ne_zero hPTS hZ.ne') hposTS.ne', Real.log_mul hPTS hZ.ne']
   ring
 
-/-- **Theorem 3.1(c), Eqs. (9)--(10), continuous imaginary time.** -/
+/-- **Theorem 3.1(c), Eqs. (9)--(10), continuous imaginary time.** Two-sided barrier-shift bounds.
+Assumed are cavity-only coupling, a reaction coordinate that depends on the reacting unit only, two
+centroid windows of positive probability, a sub-Gaussian environment with constant `C_env`, and in
+both windows a finite average of the action `𝒜` if `2 C_env ≤ 1`, or an integrable
+`e^{(2 C_env - 1) 𝒜}` if `2 C_env > 1`. -/
 theorem loop_barrier_bound (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (X : S.MatterLoops β hbar) (Y : S.CavityLoops β hbar) (C : Finset (Fin S.N))
     (hdip : ∀ k, Continuous (S.dipOn C k)) (hdip' : ∀ k, Continuous (S.dipOn Cᶜ k))
@@ -533,8 +540,13 @@ private lemma integral_quadAction_le (hS : S.IsPhysical) (hβ : 0 < β)
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     field_simp
 
-/-- **Theorem 3.1(c), conclusion, continuous imaginary time.**
-`|ΔΔF‡| ≤ (½ α_max C_C + C_Λ) M N_TS / N`. -/
+/-- **Theorem 3.1(c), conclusion, continuous imaginary time.** Let `λ_k² = α_k/N` with
+`0 ≤ α_k ≤ α_max`. The paths of `C` and of the environment are independent, the reaction coordinate
+`Q` depends on `C` only, both centroid windows have positive probability, `C_env` is a sub-Gaussian
+constant of the dressed environment, and `C_C N_TS` bounds the weighted dipole fluctuations of `C`
+conditioned on each of the two windows. If `2 C_env ≤ 1`, then `|ΔΔF‡| ≤ ½ α_max C_C M N_TS / N`. If
+`2 C_env > 1`, one more hypothesis is used in both windows: `e^{(2 C_env - 1) 𝒜}` is integrable and
+`Λ_Q(2 C_env - 1) ≤ C_Λ M N_TS / N`. Then `|ΔΔF‡| ≤ (½ α_max C_C + C_Λ) M N_TS / N`. -/
 theorem loop_barrier_scaling (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (X : S.MatterLoops β hbar) (Y : S.CavityLoops β hbar) (C : Finset (Fin S.N))
     (hdip : ∀ k, Continuous (S.dipOn C k)) (hdip' : ∀ k, Continuous (S.dipOn Cᶜ k))

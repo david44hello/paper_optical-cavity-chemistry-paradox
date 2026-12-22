@@ -1056,10 +1056,10 @@ theorem loop_bath_identity (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     LoopBathAux.bathZ_pos hS hbath hβ hħ hγ Q₀ Y,
     LoopBathAux.dampedLoops hS hbath hβ hħ hγ Q₀ Y, id, measurable_id, fun _ _ _ => rfl, rfl⟩
 
-/-- **Theorem 3.1(b), Eqs. (5)--(6), continuous imaginary time with explicit baths.** Averaging the
-light--matter and the cavity--bath weight over the undamped cavity loops and the bath loops gives
-`e^{-ΔS_eff/ħ}`, up to a factor `Z` that depends neither on the matter nor on the couplings
-`λ_k`. -/
+/-- **Theorem 3.1(b), Eqs. (5)--(6), continuous imaginary time with explicit baths.** Let
+`γ̂_k = bathKernel (bath k)` be the damping kernels of the given baths. Averaging the light--matter
+and the cavity--bath weight over the undamped cavity loops and the bath loops gives `e^{-ΔS_eff/ħ}`,
+up to a factor `Z` that depends neither on the matter nor on the couplings `λ_k`. -/
 theorem loop_bath_partition_identity (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hbath : ∀ k, (bath k).IsPhysical) (hγ : ∀ k ν, S.γhat k ν = bathKernel (bath k) ν)
     (Q₀ : S.undamped.CavityLoops β hbar) (Y : S.BathLoops β hbar bath)

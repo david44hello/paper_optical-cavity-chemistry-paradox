@@ -93,7 +93,7 @@ noncomputable def dftCoeff {P : ℕ} (f : Fin P → ℝ) (n : Fin P) : ℂ :=
   ((P : ℂ)⁻¹) * ∑ s : Fin P,
     Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (n.1 : ℂ) * (s.1 : ℂ) / (P : ℂ)) * (f s : ℂ)
 
-/-- Non-negative nuclear Matsubara effective action `ΔS_eff[x]` of Eq. (6) over an arbitrary
+/-- Nuclear Matsubara effective action `ΔS_eff[x]` of Eq. (6) over an arbitrary
 index set `ι` of nonzero Matsubara modes. -/
 noncomputable def matsubaraEffectiveAction {Ω ι : Type*} (β hbar : ℝ) {M : ℕ}
     (ω lam : Fin M → ℝ) (γ : Fin M → ι → ℝ) (ν : ι → ℝ)

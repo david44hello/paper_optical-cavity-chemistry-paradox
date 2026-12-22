@@ -11,9 +11,10 @@ namespace OpticalCavityChemistryParadox
 
 open scoped BigOperators Matrix
 
-/-- **Rank-1 collapse, Theorem 3.3(a).** For the uniform profile `u ≡ 1`, equal modes and `N_TS`
-concerted dipoles, `|K̂(z)| ≤ C N_TS / N` with `C` independent of `M`, at any `z ≠ 0` where
-`|∑ χ_j| ≥ c_χ N` and `1 + M λ² 𝒟(z) χ_tot(z)` stays away from zero. -/
+/-- **Rank-1 collapse, Theorem 3.3(a).** For the uniform profile `u ≡ 1`, equal modes with damping
+`γ ≥ 0` and `λ² = α/N`, and `N_TS` concerted dipoles, `|K̂(z)| ≤ C N_TS / N` with `C` independent of
+`M`, at any `z ≠ 0` where `|∑ χ_j| ≥ c_χ N` with `c_χ > 0`, and `1 + M λ² 𝒟(z) χ_tot(z)` stays away
+from zero. -/
 theorem rank_one_collapse_general {M J N : ℕ} (hN : 0 < N) (ω_c γ_c α m0 μ0 c_χ δ : ℝ) (N_TS : ℕ)
     (hω : 0 < ω_c) (hγ : 0 ≤ γ_c) (hα : 0 < α) (hm0 : 0 < m0) (hc : 0 < c_χ) (hTS : 0 < N_TS)
     (hδ : 0 < δ) (χ : Fin J → ℂ) (z : ℂ) (hz : z ≠ 0) (hfloor : c_χ * N ≤ ‖∑ j, χ j‖)
@@ -159,8 +160,8 @@ theorem dyson_isUnit_half_plane {M J : ℕ} (ω γ lam : Fin M → ℝ) (hω : �
   have h2 : ‖w k‖ ^ 2 = 0 := (mul_eq_zero.mp h).resolve_left (hpos k).ne'
   simpa using h2
 
-/-- Damped harmonic spectators are passive on the whole closed right half-plane:
-`Re (z f/(z² + z g + Ω²)) ≥ 0` for `Re z ≥ 0`. -/
+/-- Damped harmonic spectators with strength `f > 0` and damping `g > 0` are passive on the whole
+closed right half-plane: `Re (z f/(z² + z g + Ω²)) ≥ 0` for `Re z ≥ 0`. -/
 theorem damped_oscillator_passive_half_plane (f g Ω : ℝ) (hf : 0 < f) (hg : 0 < g) (hΩ : 0 < Ω)
     (z : ℂ) (hre : 0 ≤ z.re) : 0 ≤ (z * ((f : ℂ) / (z ^ 2 + z * g + (Ω : ℂ) ^ 2))).re := by
   by_cases hz : z = 0

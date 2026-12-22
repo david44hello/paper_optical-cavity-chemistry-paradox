@@ -23,8 +23,9 @@ noncomputable def laplaceT (f : ℝ → ℂ) (z : ℂ) : ℂ :=
 def LaplaceConv (f : ℝ → ℂ) (z : ℂ) : Prop :=
   IntegrableOn (fun t : ℝ => Complex.exp (-z * t) * f t) (Set.Ioi 0)
 
-/-- Homoclinic trajectory `Q_sep(t) = √2 q₀ sech(ω_b t)` of the quartic barrier
-`V(Q) = E_b (Q² - q₀²)²`. -/
+/-- The function `√2 q₀ sech(ω_b t)`. If `ω_b² = 4 E_b q₀²` with `E_b, q₀, ω_b > 0`, it is the
+homoclinic trajectory `Q_sep(t)` of a unit mass in the quartic barrier `V(Q) = E_b (Q² - q₀²)²`
+(`separatrix_solves`). -/
 noncomputable def separatrix (q0 ω_b t : ℝ) : ℝ := Real.sqrt 2 * q0 / Real.cosh (ω_b * t)
 
 /-- Fourier transform `ṽ(ω) = ∫ e^{iωt} v(t) dt` of the separatrix velocity. -/
@@ -84,7 +85,8 @@ noncomputable def energy (z : H.Phase) : ℝ :=
   (∑ i, H.molEnergy i z) + 1 / 2 * ∑ i, ∑ j, H.Kint i j * z.1.1 i * z.1.1 j +
     ∑ k, (z.2.2 k ^ 2 / 2 + H.field z k ^ 2 / 2)
 
-/-- Hamilton's equations for a trajectory `z(t)`. -/
+/-- Equations of motion for a trajectory `z(t)`. They are Hamilton's equations of `energy` if `Kint`
+is symmetric, as `HarmonicPF.IsPhysical` asks. -/
 def IsTrajectory (z : ℝ → H.Phase) : Prop :=
   ∀ t, (∀ i, HasDerivAt (fun s => (z s).1.1 i) ((z t).1.2 i) t) ∧
     (∀ i, HasDerivAt (fun s => (z s).1.2 i)

@@ -216,10 +216,13 @@ private lemma quad_dressedInv_le {M J N : ℕ} (hN : 0 < N) {α_max κ χ_max ω
 /-! ### The scaling bounds -/
 
 /-- **Theorem 3.3(a), `M N_TS/N` scaling for well-conditioned Gram matrices.** On the positive real
-axis, let the largest eigenvalue of the spectator Gram matrix be at most `κ N`, let the couplings obey
-`α_min ≤ α_k ≤ α_max` and `λ_k² = α_k/N`, and let the profile at the reacting unit satisfy
-`u_min ≤ |u_k(r_C)| ≤ u_max`. Then the dressed kernel lies between two constants times `M N_TS/N`. The
-constants do not depend on `M`, `N` or `N_TS`. The upper bound uses no condition on the Gram matrix. -/
+axis, let the largest eigenvalue of the spectator Gram matrix be at most `κ N`, let the couplings
+obey `0 < α_min ≤ α_k ≤ α_max` and `λ_k² = α_k/N`, let the reacting unit consist of `N_TS` concerted
+dipoles with slope `μ₀` and mass `m₀` each and a profile `u_min ≤ |u_k(r_C)| ≤ u_max`, and let the
+frequencies, the dampings and the spectator responses obey `ω_k ≤ ω_max`, `γ_k ≥ 0` and
+`0 ≤ χ_j ≤ χ_max`. Then the dressed kernel is at least `c M N_TS/N` and at most `C M N_TS/N`. The
+numbers `c` and `C` do not depend on `M`, `N` or `N_TS`. Here `c > 0` if also `u_min > 0` and
+`μ₀ ≠ 0`, and otherwise `c = 0`. The upper bound uses no condition on the Gram matrix. -/
 theorem gram_scaling {M J N : ℕ} (hN : 0 < N) (N_TS : ℕ) (hTS : 0 < N_TS)
     (α_min α_max u_min u_max κ χ_max ω_max m0 μ0 l : ℝ) (hαm : 0 < α_min) (hum : 0 ≤ u_min)
     (hκ : 0 ≤ κ) (hm0 : 0 < m0) (hl : 0 < l) (α ω γ uC : Fin M → ℝ) (u : Fin M → Fin J → ℝ)

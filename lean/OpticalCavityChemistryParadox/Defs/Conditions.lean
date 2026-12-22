@@ -71,9 +71,11 @@ section
 open scoped BigOperators ENNReal Pointwise Matrix ComplexOrder
 open MeasureTheory Filter
 
-/-- A symmetric log-concave probability law on a finite-dimensional space, in Borell's sense:
-`ρ(-A) = ρ(A)` and `ρ(tA + (1-t)B) ≥ ρ(A)^t ρ(B)^{1-t}` for compact `A`, `B`. A law with an even
-log-concave density has this property, and so do all its linear images. -/
+/-- A symmetric log-concave measure in Borell's sense: `ρ(-A) = ρ(A)` and
+`ρ(tA + (1-t)B) ≥ ρ(A)^t ρ(B)^{1-t}` for compact `A`, `B`. Neither total mass one nor a
+finite-dimensional `E` is part of the definition. Both hold separately where it is used. On a
+finite-dimensional space, a law with an even log-concave density has this property, and so do all its
+linear images. -/
 structure IsSymmLogConcave {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
     [MeasurableSpace E] (ρ : Measure E) : Prop where
   symm : ρ.map (fun v => -v) = ρ
@@ -310,11 +312,12 @@ section
 open scoped BigOperators Matrix
 open MeasureTheory
 
-/-- The strictly harmonic Pauli--Fierz system is positive definite with margin `1 - κ`: molecular and
-cavity frequencies are positive, and the symmetric intermolecular interaction satisfies
-`xᵀ K_int x ≥ -κ ∑ Ω_i² x_i²` with `0 ≤ κ < 1`. A margin independent of `N` is needed for the `O(1/N)`
-statement below, positive definiteness alone would let the constant grow with `N`. A nonnegative
-interaction has `κ = 0`. -/
+/-- The strictly harmonic Pauli--Fierz system is positive definite with margin `1 - κ`: molecular
+and cavity frequencies are positive, and the symmetric intermolecular interaction satisfies
+`xᵀ K_int x ≥ -κ ∑ Ω_i² x_i²` with `0 ≤ κ < 1`. The number `κ` is not unique. For a positive
+semidefinite interaction it may be chosen as `0`. The theorem `single_donor_bound` is about one
+system. It gives `O(1/N)` along a family of systems with one common `κ` and bounded work. With
+positive definiteness alone the constant could grow with `N`. -/
 structure HarmonicPF.IsPhysical (H : HarmonicPF) (κ : ℝ) : Prop where
   Ω_pos : ∀ i, 0 < H.Ω i
   ω_pos : ∀ k, 0 < H.ω k

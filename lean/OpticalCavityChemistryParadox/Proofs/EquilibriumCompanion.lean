@@ -101,13 +101,14 @@ private lemma reacting_mode_tonelli
   simp_rw [hf_int_val]
   exact tsum_mul_left
 
-/-- Theorem 3.1(c) companion: From the per-mode conditional reacting-unit Matsubara
-fluctuation bound `∑_n w_k(ν_n) ⟨‖M_{k,C}^{(n)}‖²⟩_{mat|Q} ≤ C_C N_TS` with
-`A_k^{(n)} = √((β/2) λ_k² w_k(ν_n)) M_{k,C}^{(n)}` and `λ_k² = α_k / N`, derives
-integrability and the aggregate mean-action bound `⟨𝒜⟩_{mat|Q} ≤ (β/2) α_max C_C (M N_TS / N)`,
-then deduces the explicit two-regime barrier-shift bound in `M N_TS / N` using a common
-cumulant bound in the `2 C_env > 1` regime (uniform constants needed for the asymptotic order
-statement). -/
+/-- Theorem 3.1(c) companion: From the per-mode conditional reacting-unit Matsubara fluctuation
+bound `∑_n w_k(ν_n) ⟨‖M_{k,C}^{(n)}‖²⟩_{mat|Q} ≤ C_C N_TS` with
+`A_k^{(n)} = √((β/2) λ_k² w_k(ν_n)) M_{k,C}^{(n)}` and `λ_k² = α_k / N`, `0 ≤ α_k ≤ α_max`, derives
+integrability and the aggregate mean-action bound `⟨𝒜⟩_{mat|Q} ≤ (β/2) α_max C_C (M N_TS / N)`, then
+deduces the explicit two-regime barrier-shift bound in `M N_TS / N` for a sub-Gaussian dressed
+environment whose law is invariant under imaginary-time shifts that rotate each `B_k^{(n)}` by a
+nontrivial phase, using a common cumulant bound in the `2 C_env > 1` regime (uniform constants
+needed for the asymptotic order statement). -/
 theorem thm_3_1c_per_mode_scaling
     {Ω_C Ω_env ι : Type*} [MeasurableSpace Ω_C] [MeasurableSpace Ω_env] [Countable ι]
     (μ_R μ_TS : Measure Ω_C) [IsProbabilityMeasure μ_R] [IsProbabilityMeasure μ_TS]

@@ -32,10 +32,11 @@ private theorem integrableOn_pow_sech (n : ℕ) (hn : n = 2 ∨ n = 4) {c : ℝ}
   simp only [mul_pow]
   field_simp
 
-/-- **Theorem 3.3(a), Eqs. (15)--(16), for the separatrix itself.** For passive spectators with
-measurable response, the integrand of the dissipation functional is nonnegative and integrable, and
-`0 ≤ δE ≤ q₀² ∑_k v_k²/(M_C ω_k²) (4/3 ω_b γ_k + 28/15 ω_b³/γ_k)`. The printed bound is the case
-`q₀ = 1` of the unit-mass coordinate. -/
+/-- **Theorem 3.3(a), Eq. (16), for the separatrix itself.** For damped modes, `γ_k > 0`, and
+passive spectators with measurable response, the integrand of the dissipation functional is
+integrable, and `0 ≤ δE ≤ q₀² ∑_k v_k²/(M_C ω_k²) (4/3 ω_b γ_k + 28/15 ω_b³/γ_k)`. The printed bound
+is the case `q₀ = 1` of the unit-mass coordinate. The proof uses the pointwise bound (15) from
+`thm_3_3a_pgh_accretivity_bound`, which is not part of this statement. -/
 theorem separatrix_dissipation_bound {M J : ℕ} (q0 ω_b MC : ℝ) (hω_b : 0 < ω_b) (hMC : 0 < MC)
     (ω γ lam v : Fin M → ℝ) (hω : ∀ k, 0 < ω k) (hγ : ∀ k, 0 < γ k) (u : Fin M → Fin J → ℝ)
     (χ : Fin J → ℝ → ℂ) (hχ : ∀ j, Measurable (χ j)) (hpassive : ∀ j w, 0 < w → 0 ≤ w * (χ j w).im) :

@@ -325,9 +325,9 @@ private lemma dftCoeff_parseval (P : ℕ) (f : Fin (P + 1) → ℝ) :
   simpa [N] using hre
 
 /-- Theorem 3.1(b) (Part 1): Nuclear Matsubara effective action weights `w_k(0) = 0`,
-`0 < w_k(ν) < 1` for `ν ≠ 0`, exact quadratic completion and Gaussian cavity integration
-(Eqs. (5)--(6)), centroid shifted-field zero mean `⟨q_{c,k} + (λ_k/ω_k) M_k⟩ = 0`, and
-finite-`P` Parseval sufficiency bound. -/
+`0 < w_k(ν) < 1` for `ν ≠ 0`, exact quadratic completion and Gaussian cavity integration (Eqs.
+(5)--(6)), zero mean `⟨q_{c,k} + (λ_k/ω_k) M_k⟩ = 0` of the shifted field at a fixed dipole value,
+and finite-`P` Parseval sufficiency bound. -/
 theorem thm_3_1b_matsubara_action :
     (∀ ω γ : ℝ, 0 < ω → 0 ≤ γ →
       matsubaraWeight ω γ 0 = 0 ∧
@@ -546,11 +546,14 @@ theorem thm_3_1b_matsubara_action :
     rw [h2, dftCoeff_parseval P f] at h1
     exact h1
 
-/-- Theorem 3.1(b) (Part 2): Cavity free-energy shift bound `0 ≤ ΔF_PF ≤ O(M)` (Eq. (7))
-and full-DSE equilibrium centroid-condensation no-go (Eq. (8)), with explicit pathwise and
-expectation summability (excluding divergent-series artifacts), minimal measurability for the
-conditioned bound, and both `M = o(N)` and fixed-density `η = M / N > 0` exclusion bounds
-carrying the basin error `eps`. -/
+/-- Theorem 3.1(b) (Part 2): For `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max` and weighted bare
+fluctuations of every mode at most `C_mat N`: cavity free-energy shift bound `0 ≤ ΔF_PF ≤ O(M)` (Eq.
+(7)) and full-DSE centroid-condensation bound (Eq. (8)), with explicit pathwise and expectation
+summability (excluding divergent-series artifacts) and minimal measurability for the conditioned
+bound. Given the bare basin `c₀ m² - eps`, the gap `[F_PF(m) - F_PF]/N` is at least
+`c₀ m² - C_mat (∑_k α_k)/(2N) - eps`. For `c₀ > 0` and `M > 0` it is positive if this lower bound
+is. For `M = o(N)` the last part is about numbers only: for `c₀ > 0`, `m ≠ 0` and `eps_n → 0`, the
+lower bound `c₀ m² - (C_mat α_max/2) M_n/n - eps_n` is positive for large `n`. -/
 theorem thm_3_1b_free_energy_and_condensation_nogo
     {Ω ι : Type*} [MeasurableSpace Ω] [Countable ι]
     (μ : Measure Ω) [IsProbabilityMeasure μ]
@@ -819,11 +822,13 @@ theorem thm_3_1b_free_energy_and_condensation_nogo
 
 /-! ## Theorem 3.1(c): Two-Sided Quantum Centroid Barrier-Shift Bound -/
 
-/-- Theorem 3.1(c): Non-perturbative two-sided quantum centroid barrier-shift bound
-(Eqs. (9)--(11)) for cavity-only reaction--environment coupling (`V_int(x_C, x_env) = 0`),
-deriving `E_{P̃_env}[B_k^{(n)}] = 0` from an explicit measure-preserving imaginary-time shift
-leaving `envAction` invariant and rotating `B_k^{(n)}` by a nontrivial phase, proving both
-`2 C_env ≤ 1` and `2 C_env > 1` regimes, and deducing the explicit `O(M N_TS / N)` bound. -/
+/-- Theorem 3.1(c): Non-perturbative two-sided quantum centroid barrier-shift bound (Eqs. (9)--(11))
+for cavity-only reaction--environment coupling (`V_int(x_C, x_env) = 0`) and a sub-Gaussian dressed
+environment with constant `C_env`, deriving `E_{P̃_env}[B_k^{(n)}] = 0` from an explicit
+measure-preserving imaginary-time shift leaving `envAction` invariant and rotating `B_k^{(n)}` by a
+nontrivial phase, proving both `2 C_env ≤ 1` and `2 C_env > 1` regimes, and deducing the explicit
+`O(M N_TS / N)` bound from mean-action bounds of this order. If `2 C_env > 1`, the bound also
+contains the larger of the two cumulants `Λ_R(2 C_env - 1)` and `Λ_TS(2 C_env - 1)`. -/
 theorem thm_3_1c_quantum_barrier_bound
     {Ω_C Ω_env ι : Type*} [MeasurableSpace Ω_C] [MeasurableSpace Ω_env] [Countable ι]
     (μ_R μ_TS : Measure Ω_C) [IsProbabilityMeasure μ_R] [IsProbabilityMeasure μ_TS]

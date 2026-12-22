@@ -494,8 +494,9 @@ private lemma summable_cavityVariance {β hbar ω : ℝ} {γ : ℝ → ℝ} (hβ
 
 variable {β hbar : ℝ} [Fact (0 < β * hbar)]
 
-/-- The free cavity loop measure exists: random Fourier series with independent Gaussian Matsubara
-components of the stated variances. -/
+/-- The free cavity loop measure exists. It is built as a random Fourier series in the real orthonormal
+basis `cos (ν_n t) + sin (ν_n t)`, `n ∈ ℤ`, whose real coefficients are independent Gaussians with the
+stated variances. -/
 theorem cavityLoops_nonempty (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar) :
     Nonempty (S.CavityLoops β hbar) := by
   classical

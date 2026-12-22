@@ -325,9 +325,10 @@ theorem bead_effectiveAction_nonneg (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 
   exact ⟨effectiveAction_nonneg hS hβ hħ, weight_zero S β hbar, fun k n hn =>
     weight_mem hS hβ hħ k hn⟩
 
-/-- The bare fluctuation hypothesis follows from a bound on equal-time dipole fluctuations:
-`∑_{n≠0} w_k ⟨|M_k^{(n)}|²⟩ ≤ ⟨M_k²⟩ - ⟨(M_k^{(0)})²⟩ ≤ ⟨M_k²⟩` at any bead `s`. The invariance of the
-bare path law under cyclic relabeling of the beads is proved, not assumed. -/
+/-- The bare fluctuation hypothesis follows from a bound on equal-time dipole fluctuations. If the
+dipole has a finite second moment, then
+`∑_{n≠0} w_k ⟨|M_k^{(n)}|²⟩ ≤ ⟨M_k²⟩ - ⟨(M_k^{(0)})²⟩ ≤ ⟨M_k²⟩` at any bead `s`. The invariance of
+the bare path law under cyclic relabeling of the beads is proved, not assumed. -/
 theorem bead_parseval_bound (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hZ0 : S.Zmat β hbar P ≠ 0) (hZ : S.Zmat β hbar P ≠ ∞) (k : Fin S.M) (s : Fin P)
     (hint : Integrable (fun x => S.dip k (x s) ^ 2) (S.matterLaw β hbar P)) :
@@ -366,7 +367,10 @@ theorem bead_parseval_bound (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (h
   exact mul_le_of_le_one_left (integral_nonneg fun x => sq_nonneg _)
     (weight_mem hS hβ hħ k (Finset.ne_of_mem_erase hn)).2.le
 
-/-- **Theorem 3.1(b), Eq. (7), for `P` beads.** Free-energy bound `0 ≤ ΔF_PF ≤ C_mat ᾱ M / 2`. -/
+/-- **Theorem 3.1(b), Eq. (7), for `P` beads.** Let `Z_mat` be finite and positive, let
+`λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`, and let the weighted sum of the bare dipole fluctuations over
+`n ≠ 0` be at most `C_mat N` for every mode. Then the free-energy shift obeys
+`0 ≤ ΔF_PF ≤ ½ C_mat ∑_k α_k ≤ ½ C_mat α_max M`. -/
 theorem bead_free_energy_bound (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hZ0 : S.Zmat β hbar P ≠ 0) (hZ : S.Zmat β hbar P ≠ ∞)
     {α : Fin S.M → ℝ} {α_max : ℝ} (hscal : S.HasScaling α α_max) {C_mat : ℝ}
@@ -424,8 +428,8 @@ theorem bead_free_energy_bound (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β)
       have h4 := mul_le_mul_of_nonneg_left h1 (div_nonneg h3 zero_le_two)
       linarith
 
-/-- **Theorem 3.1(b).** The shifted cavity displacement has mean zero in the full equilibrium, at
-every bead and for every mode: `⟨q_k + (λ_k/ω_k) M_k⟩_PF = 0`. -/
+/-- **Theorem 3.1(b).** For integrable dipoles, the shifted cavity displacement has mean zero in the
+full equilibrium, at every bead and for every mode: `⟨q_k + (λ_k/ω_k) M_k⟩_PF = 0`. -/
 theorem bead_shifted_displacement_mean (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β)
     (hħ : 0 < hbar) (hZ0 : S.Zmat β hbar P ≠ 0) (hZ : S.Zmat β hbar P ≠ ∞) (k : Fin S.M)
     (hint : ∀ s, Integrable (fun x => S.dip k (x s)) (S.matterLaw β hbar P)) (s : Fin P) :
@@ -475,10 +479,12 @@ theorem bead_shifted_displacement_mean (S : PFSystem) (hS : S.IsPhysical) (hβ :
     Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hodd
   exact (mul_eq_zero.mp (self_eq_neg.mp hodd.symm)).resolve_left hP
 
-/-- **Theorem 3.1(b).** Conditioned on any event of matter paths, in particular on any window of
-centroid polarizations, the cavity raises the free energy: `F_PF(E) ≥ F_mat(E) + F_{cav,free}`. The
-first inequality holds for every measurable event, so it orders the two measures. The densities of the
-centroid polarization are therefore ordered at almost every value `m`, which is the pointwise form. -/
+/-- **Theorem 3.1(b).** Conditioned on any measurable event of matter paths with positive bare weight,
+in particular on such a window of centroid polarizations, the cavity raises the free energy:
+`F_PF(E) ≥ F_mat(E) + F_{cav,free}`. The first inequality holds for every measurable event, so it
+orders the two measures. If the centroid polarization has densities with respect to one common
+reference measure, they are ordered at almost every value `m` for that measure. That such densities
+exist is neither assumed nor proved here. -/
 theorem bead_conditioned_bound (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hZ : S.Zmat β hbar P ≠ ∞) (E : Set (Fin P → S.Conf)) (hE : MeasurableSet E) :
     S.ZPFOn β hbar P E ≤ S.ZcavFree β hbar P * S.ZmatOn β hbar P E ∧
@@ -491,8 +497,10 @@ theorem bead_conditioned_bound (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β)
     (ZcavFree_ne_zero_ne_top S hS hβ hħ).2⟩
 
 /-- **Theorem 3.1(b), first inequality of Eq. (8), for `P` beads.** The unconditioned free energy
-`F_PF` is compared with the free energy at a given centroid polarization. No fluctuation bound for the
-conditioned ensemble is used. -/
+`F_PF` is compared with the free energy of an event `E` of positive bare weight, for example a
+window of the centroid polarization. The hypotheses are those of `bead_free_energy_bound`:
+`λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`, and the bound `C_mat N` on the weighted bare dipole
+fluctuations of every mode. No fluctuation bound for the conditioned ensemble is used. -/
 theorem bead_condensation_inequality (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β)
     (hħ : 0 < hbar) (hZ0 : S.Zmat β hbar P ≠ 0) (hZ : S.Zmat β hbar P ≠ ∞)
     {α : Fin S.M → ℝ} {α_max : ℝ} (hscal : S.HasScaling α α_max) {C_mat : ℝ}
@@ -541,15 +549,22 @@ private lemma BeadCondensationFamily.le_excess {C_mat α_max c0 : ℝ} {𝓜 : S
   unfold BeadCondensationFamily.excess
   linarith
 
-/-- **Theorem 3.1(b), Eq. (8): condensation no-go for `M = o(N)`, `P` beads.** For polarizations
-bounded away from zero, `[F_PF(m) - F_PF]/N` is eventually positive, uniformly over `𝓜`, so over
-moving minima and over all temperatures along the sequence. For a fixed `m ≠ 0` take `𝓜 = {m}`. -/
+/-- **Theorem 3.1(b), Eq. (8): condensation no-go for `M = o(N)`, `P` beads.** Three hypotheses are
+fields of `F`, with the same constants along the whole sequence: `λ_k² = α_k/N` with
+`0 ≤ α_k ≤ α_max`, the bound `C_mat N` on the weighted bare dipole fluctuations of every mode, and
+the bare basin over `𝓜` with an error `ε_n → 0`. Let `c₀ > 0` and `|m| ≥ m₀ > 0` for all `m ∈ 𝓜`.
+Then for large `N` and every `m ∈ 𝓜` whose centroid window has positive bare weight,
+`[F_PF(m) - F_PF]/N ≥ c₀ m² - ½ C_mat α_max M/N - ε_n > 0`. This is uniform over `𝓜`, so it covers
+moving minima, and the temperature may change along the sequence. For a fixed `m ≠ 0` take
+`𝓜 = {m}`. -/
 theorem bead_condensation_nogo {C_mat α_max c0 m0 : ℝ} {𝓜 : Set ℝ}
     (F : BeadCondensationFamily C_mat α_max c0 𝓜) (hc0 : 0 < c0) (hm0 : 0 < m0)
     (h𝓜 : ∀ m ∈ 𝓜, m0 ≤ |m|)
     (hM : Tendsto (fun n => ((F.S n).M : ℝ) / (F.S n).N) atTop (nhds 0)) :
     ∀ᶠ n in atTop, ∀ m ∈ 𝓜, (F.S n).ZmatOn (F.β n) (F.hbar n) (F.P n)
-      ((F.S n).polWindow (F.P n) (F.K n) m (F.δ n)) ≠ 0 → 0 < F.excess n m := by
+      ((F.S n).polWindow (F.P n) (F.K n) m (F.δ n)) ≠ 0 →
+        c0 * m ^ 2 - C_mat * α_max / 2 * (((F.S n).M : ℝ) / (F.S n).N) - F.ε n ≤ F.excess n m ∧
+          0 < c0 * m ^ 2 - C_mat * α_max / 2 * (((F.S n).M : ℝ) / (F.S n).N) - F.ε n := by
   have h1 : Tendsto (fun n => F.ε n + C_mat * α_max / 2 * (((F.S n).M : ℝ) / (F.S n).N)) atTop
       (nhds (0 + C_mat * α_max / 2 * 0)) := F.tendsto_ε.add (hM.const_mul _)
   have h2 : 0 + C_mat * α_max / 2 * 0 < c0 * m0 ^ 2 := by
@@ -566,17 +581,24 @@ theorem bead_condensation_nogo {C_mat α_max c0 m0 : ℝ} {𝓜 : Set ℝ}
   have h6 : c0 * m0 ^ 2 ≤ c0 * m ^ 2 := by
     rw [← sq_abs m]
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hm0.le (h𝓜 m hm) 2) hc0.le
-  linarith
+  exact ⟨by linarith, by linarith⟩
 
-/-- **Theorem 3.1(b): exclusion at fixed mode density `η = M/N`, `P` beads.** Every polarization with
-`|m| > √(C_mat ᾱ η / (2 c₀))` is excluded for large `N`. -/
+/-- **Theorem 3.1(b): fixed mode density, `P` beads.** Three hypotheses are fields of `F`, with the
+same constants along the whole sequence: `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`, the bound `C_mat N`
+on the weighted bare dipole fluctuations of every mode, and the bare basin over `𝓜` with an error
+`ε_n → 0`. Let `c₀ > 0`, `M/N → η > 0` and `(∑_k α_k)/M → ᾱ`, and let `m ∈ 𝓜` with
+`|m| > √(C_mat ᾱ η / (2 c₀))`. For large `N`, if the centroid window at `m` has positive bare
+weight, `[F_PF(m) - F_PF]/N ≥ c₀ m² - C_mat ∑_k α_k/(2N) - ε_n > 0`. By the hypotheses this lower
+bound tends to `c₀ m² - ½ C_mat ᾱ η > 0`. -/
 theorem bead_condensation_fixed_density {C_mat α_max c0 η αbar m : ℝ} {𝓜 : Set ℝ}
     (F : BeadCondensationFamily C_mat α_max c0 𝓜) (hc0 : 0 < c0) (hm𝓜 : m ∈ 𝓜) (hη : 0 < η)
     (hM : Tendsto (fun n => ((F.S n).M : ℝ) / (F.S n).N) atTop (nhds η))
     (hα : Tendsto (fun n => (∑ k, F.α n k) / ((F.S n).M : ℝ)) atTop (nhds αbar))
     (hm : Real.sqrt (C_mat * αbar * η / (2 * c0)) < |m|) :
     ∀ᶠ n in atTop, (F.S n).ZmatOn (F.β n) (F.hbar n) (F.P n)
-      ((F.S n).polWindow (F.P n) (F.K n) m (F.δ n)) ≠ 0 → 0 < F.excess n m := by
+      ((F.S n).polWindow (F.P n) (F.K n) m (F.δ n)) ≠ 0 →
+        c0 * m ^ 2 - C_mat * (∑ k, F.α n k) / (2 * (F.S n).N) - F.ε n ≤ F.excess n m ∧
+          0 < c0 * m ^ 2 - C_mat * (∑ k, F.α n k) / (2 * (F.S n).N) - F.ε n := by
   have h1 : Tendsto (fun n => F.ε n + C_mat / 2 * ((∑ k, F.α n k) / ((F.S n).M : ℝ) *
       (((F.S n).M : ℝ) / (F.S n).N))) atTop (nhds (0 + C_mat / 2 * (αbar * η))) :=
     F.tendsto_ε.add ((hα.mul hM).const_mul _)
@@ -595,6 +617,6 @@ theorem bead_condensation_fixed_density {C_mat α_max c0 η αbar m : ℝ} {𝓜
       simp [Finset.univ_eq_empty]
     · have h6 : ((F.S n).M : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr h5.ne'
       field_simp
-  linarith
+  exact ⟨by linarith, by linarith⟩
 
 end OpticalCavityChemistryParadox

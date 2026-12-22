@@ -381,10 +381,11 @@ theorem softened_cluster_averages (n : ℕ) (hn : 0 < n) (β a : ℝ) (hβ : 0 <
       one_div_lt_one_div_of_lt (by linarith) (by linarith)
     linarith
 
-/-- **Theorem 3.3(b), collective response.** A field that acts uniformly on the cluster drives the
-center of mass at frequency `ω_mol`, whatever the alignment strength. If the displacements `y_i(z)`
-solve the damped linear response equations of the aligned cluster under a uniform unit force, their
-mean is `1/(z² + zγ + ω_mol²)`. The oscillator strength per molecule is therefore unchanged. -/
+/-- **Theorem 3.3(b), collective response.** The alignment does not change the restoring frequency
+`ω_mol` of the center of mass. If the displacements `y_i(z)` solve the damped linear response
+equations of the aligned cluster under a uniform unit force, at a `z` with `z² + zγ + ω_mol² ≠ 0`,
+their mean is `1/(z² + zγ + ω_mol²)`. So the mean response does not depend on the alignment
+strength. -/
 theorem aligned_cluster_response (n : ℕ) (hn : 0 < n) (ω_mol K : ℝ) (z g : ℂ)
     (hres : z ^ 2 + z * g + (ω_mol : ℂ) ^ 2 ≠ 0) (y : Fin n → ℂ)
     (hy : ∀ i, (z ^ 2 + z * g + (ω_mol : ℂ) ^ 2) * y i + K / n * ∑ j, (y i - y j) = 1) :

@@ -2,7 +2,7 @@
 
 This guide says which Lean statement stands for which part of the paper, what the statements assume, and what is not in Lean.
 
-Every compared theorem is proved from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). No result from the literature is assumed. Every hypothesis of a theorem is visible in its statement.
+Every compared theorem is proved from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). No result from the literature is assumed. Every hypothesis of a theorem is visible in its statement or in the structures that the statement names.
 
 ## Where to start
 
@@ -18,7 +18,7 @@ Every compared theorem is proved from Lean's three standard axioms (`propext`, `
 
 | Printed claim | Lean |
 | --- | --- |
-| (a) Eq. (4): matter law, free energy and every barrier unchanged | `classical_marginal`, `classical_invariance`, `classical_cavity_partition` |
+| (a) Eq. (4): matter law and barriers unchanged, no free-energy shift beyond the free cavity contribution | `classical_marginal`, `classical_invariance`, `classical_cavity_partition` |
 | (b) Eqs. (5)–(6), `P` beads | `bead_matsubara_identity`, `cavityExponent_complete_square`, `bead_effectiveAction_nonneg`, `ZcavFree_ne_zero_ne_top` |
 | (b) explicit baths give the damping kernel, `P` beads | `bead_bath_identity`, `ZbathFree_ne_zero_ne_top` |
 | (b) Eqs. (5)–(6), continuous time | `loop_matsubara_identity`, `loop_partition_identity`, `cavityLoops_nonempty`, `loop_parseval` |
@@ -27,9 +27,10 @@ Every compared theorem is proved from Lean's three standard axioms (`propext`, `
 | (b) Eq. (7) | `bead_free_energy_bound`, `loop_free_energy_bound` |
 | (b) the shifted displacement has mean zero | `bead_shifted_displacement_mean`, `loop_shifted_displacement_mean` |
 | (b) conditioned bound and Eq. (8) | `bead_conditioned_bound`, `bead_condensation_inequality`, `loop_condensation_inequality` |
-| (b) no condensation for `M = o(N)` | `bead_condensation_nogo`, `loop_condensation_nogo` |
-| (b) exclusion at fixed `M/N` | `bead_condensation_fixed_density`, `loop_condensation_fixed_density` |
+| (b) no condensation for `M = o(N)`, in the sense given below under "Thermodynamic limit" | `bead_condensation_nogo`, `loop_condensation_nogo` |
+| (b) exclusion at fixed `M/N`, in the same sense | `bead_condensation_fixed_density`, `loop_condensation_fixed_density` |
 | (c) Eq. (11) and its reference system | `bead_partition_ratio`, `bead_decoupled_reference`, `dressed_integrable`, `loop_partition_ratio` |
+| (c) cavity-only coupling gives independent paths, continuous time | `cavityOnlyCoupling_of_feynmanKac` |
 | (c) mean zero of the environment variables, inner average at least 1 | `bead_environment_mean`, `loop_environment_mean` |
 | (c) Eqs. (9)–(10) | `bead_barrier_bound`, `bead_barrier_bound_general`, `loop_barrier_bound` |
 | (c) `O(M N_TS/N)` | `bead_action_average_bound`, `bead_barrier_scaling`, `loop_barrier_scaling` |
@@ -41,14 +42,15 @@ Remark 3.2 states a limit of the theorem. It has nothing to prove.
 
 How the statements read the text:
 
-- **Free energy at a given polarization or reaction coordinate.** The paper writes `F(m)` and conditions on a value of a centroid. Lean conditions on a window, or on any event of paths, of positive probability. The conditioned bound holds for every event, so it orders the two measures and hence their densities at almost every value.
-- **Continuous imaginary time.** The bare matter path measure is any probability law on continuous closed paths that is invariant under rotation of imaginary time. That `Tr e^{-βH}` has such a representation (Feynman–Kac) is background, and it enters through this definition. Cavity-only coupling is the hypothesis that the paths of the reacting unit and of the environment are independent under this law. `Z_PF` is defined by the path integral. The free cavity measure is the Gaussian measure with variances `1/(β(ν² + |ν|γ̂ + ω²))`. Its existence is proved. The dipoles are continuous functions there.
-- **Baths.** The baths are explicit oscillators with counterterms, finitely many for each mode. Integrating them out is a theorem, for `P` beads and in continuous time. For a damping kernel that is not such a finite sum, for example a continuous bath spectrum, the kernel `γ̂` is given data, and the damped free measure is a definition. The other theorems of part (b) and (c) hold for every kernel `γ̂ ≥ 0`.
+- **Free energy at a given polarization or reaction coordinate.** The paper writes `F(m)` and conditions on a value of a centroid. Lean conditions on a window, or on any event of paths, of positive probability. The conditioned bound holds for every such event, so it orders the two measures. If the centroid has densities with respect to one common reference measure, they are ordered at almost every value for that measure. Lean neither assumes nor proves that such densities exist, and it gives no bound at a single value of probability zero.
+- **Continuous imaginary time.** The bare matter path measure is given by `MatterLoops`: a probability space of continuous closed paths, together with measure-preserving maps of that space that rotate imaginary time. A rotation-invariant law on the space of closed paths itself is of this kind. That `Tr e^{-βH}` has such a representation (Feynman–Kac) is background, and it enters through this definition. Cavity-only coupling is the hypothesis that the paths of the reacting unit and of the environment are independent under this law. For a law of the Feynman–Kac form `c e^{-β∫V} dW`, `cavityOnlyCoupling_of_feynmanKac` proves this independence, if the paths of the two groups have a product measure under the reference measure `W`, and if `V = V_C + V_env` with continuous parts that depend on one group each. Here and below, `∫V` along a path is the average over the imaginary-time circle, `(βħ)⁻¹∫_0^{βħ} V(x(τ)) dτ`. `Z_PF` is defined by the path integral. The free cavity measure is the Gaussian measure with variances `1/(β(ν² + |ν|γ̂ + ω²))`. `CavityLoops` states this for the smeared coordinates `∫ q_k f` with continuous `f`: they are centered Gaussians, and those of different modes are independent. The paths are square-integrable, and their values on a null set of times are not constrained. The existence of this measure is proved. Where the theorems in continuous time need it, they assume that the collective dipoles are continuous functions of the coordinates: those of the whole system, or those of the reacting unit and of the environment.
+- **Baths.** The baths are explicit oscillators with counterterms, finitely many for each mode. Integrating them out is a theorem, for `P` beads and in continuous time. For a damping kernel that is not such a finite sum, for example a continuous bath spectrum, the kernel `γ̂` is given data, and the damped free measure is a definition. The explicit-bath theorems `bead_bath_identity`, `loop_bath_identity` and `loop_bath_partition_identity` ask that `γ̂` is the kernel `bathKernel` of the given baths. The theorems of parts (b) and (c) that take the kernel as given, on the effective action, the free energy, condensation and the barrier, hold for every kernel with `γ̂(ν) ≥ 0` for `ν ≥ 0`.
 - **Weights.** `w_k` lies in `(0,1)` for `n ≠ 0` and equals 0 at `n = 0`.
-- **Thermodynamic limit.** The condensation theorems are about sequences of systems with uniform constants. The temperature may change along the sequence, so the limit `T → 0` is included.
+- **Thermodynamic limit.** The condensation theorems are about sequences of systems with uniform constants. Along the whole sequence they assume `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`, the bound `C_mat N` on the weighted bare dipole fluctuations of every mode, and the bare basin `[F_mat(m) - F_mat]/N ≥ c₀ m² - ε_n` with one `c₀ > 0`, one set of polarizations and `ε_n → 0`. The temperature may change along the sequence, so the limit `T → 0` is included. "No condensation" and "exclusion" mean here: for large `N`, if the centroid window at `m` has positive bare weight, the gap `[F_PF(m) - F_PF]/N` has the lower bound of Eq. (8), and this lower bound is positive. For `M = o(N)` it is `c₀ m² - ½ C_mat α_max M/N - ε_n`, uniformly over all `m` of the set, which must satisfy `|m| ≥ m₀ > 0`. At fixed mode density, `M/N → η > 0`, it is `c₀ m² - C_mat ∑_k α_k/(2N) - ε_n` for one `m` with `|m| > √(C_mat ᾱ η/(2c₀))`, where `ᾱ` is the limit of the average `α_k`.
 - **Environment hypothesis.** The sub-Gaussian bound is asked for almost every path of the reacting unit.
-- **Log-concave laws** are defined by Borell's inequality for compact sets. The inequality that the paper takes from Anderson's theorem is proved from it. A law with an even log-concave density satisfies the definition by the Prékopa–Leindler theorem, which is not part of this development.
-- **Quartic wells.** For `P` beads the constant depends on the reacting unit, `β`, `P`, `M`, `α_max` and the exponent, and not on the environment or on `N`. In continuous time the matter law has the form `c e^{-β∫V_C} dW` with a reference measure `W` on loops. The constant then depends on `β`, `ħ`, `M`, `α_max`, the exponent, the growth constants of the potential and the dipoles, and two given numbers: `J`, a bound for `c ∫ e^{-(β/2)∫V_C} dW`, and `p₀`, a lower bound for the probability of the centroid window. If `W` is the product of the free loops of the reacting unit and the law of the environment, and the potential and the reaction coordinate depend on the reacting unit only, both numbers can be taken from the reacting unit alone.
+- **Barrier.** `loop_barrier_scaling` also assumes `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`, cavity-only coupling, a reaction coordinate that depends on the reacting unit only, two windows of positive probability, and the bound `C_C N_TS` on the weighted fluctuations of the reacting unit, conditioned on each of the two windows. For `2 C_env > 1` it needs one more hypothesis in both windows: `e^{(2 C_env - 1)𝒜}` is integrable and `Λ_Q(2 C_env - 1) ≤ C_Λ M N_TS/N`. The sub-Gaussian bound does not give this.
+- **Log-concave laws** are defined by Borell's inequality for compact sets. Total mass one and finite dimension are not part of the definition `IsSymmLogConcave`. Both hold separately where it is used. The inequality that the paper takes from Anderson's theorem is proved from it. A law with an even log-concave density satisfies the definition by the Prékopa–Leindler theorem, which is not part of this development.
+- **Quartic wells.** The bound is `Λ_Q(a₀) ≤ K/N` for large `N`, for dipoles of the reacting unit that grow at most linearly. For `P` beads the constant `K` depends on the reacting unit, `β`, `ħ`, `P`, `M`, `α_max` and the exponent, and not on the environment or on `N`. The matter potential must split as `V = V_C + V_env`: `V_C` and the reaction coordinate depend on the reacting unit only, and `V_env` depends on the environment only. In continuous time the matter law has the form `c e^{-β∫V_C} dW` with a reference measure `W` on loops. The constant then depends on `β`, `ħ`, `M`, `α_max`, the exponent, the growth constants of the potential and the dipoles, and two given numbers: `J`, a bound for `c ∫ e^{-(β/2)∫V_C} dW`, and `p₀`, a lower bound for the probability of the centroid window. If `W` is the product of the free loops of the reacting unit and the law of the environment, and the potential and the reaction coordinate depend on the reacting unit only, both numbers can be taken from the reacting unit alone.
 
 ## Theorem 3.3
 
@@ -59,7 +61,7 @@ How the statements read the text:
 | (a) damped oscillators satisfy the response hypotheses | `damped_oscillator_passive`, `damped_oscillator_passive_half_plane` |
 | (a) scalar form (13) | `thm_3_3a_matrix_dyson_and_screening` |
 | (a) Hadamard rows, norm bounds, convergence in probability | `hadamard_deletion`, `offdiagonal_bounds`, `offdiagonal_tendsto_in_probability` |
-| (a) `O(M N_TS/N)` for every spatial profile, and two-sided for well-conditioned Gram matrices | `kernel_half_plane_bound`, `gram_scaling` |
+| (a) `O(M N_TS/N)` for every spectator profile, and two-sided for well-conditioned Gram matrices | `kernel_half_plane_bound`, `gram_scaling` |
 | (a) rank-1 collapse | `rank_one_collapse_general`, `rank_one_collapse` |
 | (a) Eq. (14) | `thm_3_3a_global_grote_hynes` |
 | (a) Eq. (15) | `thm_3_3a_pgh_accretivity_bound` |
@@ -69,8 +71,8 @@ How the statements read the text:
 | (c) Eq. (17) | `modeCount_tendsto`, `thm_3_3c_lattice_sum_limit` |
 | (c) Eqs. (18)–(20) and the fourth weight | `closed_form_limits`, `thm_3_3c_closed_form_integrals` |
 
-- `gle_kernel` holds at a fixed `z` at which the Laplace transforms converge. Noise sources and initial values are collected in an explicit extra term. The invertibility of `1 + DΛ` is a hypothesis there and is proved for every `z ≠ 0` with `Re z ≥ 0` when the spectators are passive.
-- `kernel_half_plane_bound` gives the upper bound at every `z ≠ 0` with `Re z ≥ 0` and needs no condition on the Gram matrix. `gram_scaling` adds the lower bound on the positive real axis. "Well-conditioned" means there that the largest Gram eigenvalue is at most `κN`.
+- `gle_kernel` holds at a fixed `z` with `Re z > 0` at which the Laplace transforms converge and `z² + zγ_k + ω_k² ≠ 0` for every mode. Noise sources and initial values are collected in an explicit extra term. The invertibility of `1 + DΛ` is a hypothesis there and is proved for every `z ≠ 0` with `Re z ≥ 0` when the modes are damped, `γ_k > 0`, and the spectators are passive at `z`, `Re (z χ_j(z)) ≥ 0`.
+- For spectators that are passive at `z`, `kernel_half_plane_bound` gives the upper bound at every `z ≠ 0` with `Re z ≥ 0`. It assumes `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`, a bound on the profile at the reacting unit, `ω_k ≥ ω_min > 0` and damping rates between `γ_min > 0` and `γ_max`. It needs no condition on the Gram matrix. `gram_scaling` adds a lower bound on the positive real axis, if the largest Gram eigenvalue is at most `κN` ("well-conditioned") and the couplings, frequencies, dampings and responses obey `0 < α_min ≤ α_k ≤ α_max`, `ω_k ≤ ω_max`, `γ_k ≥ 0` and `0 ≤ χ_j ≤ χ_max`. In both theorems the reacting unit consists of `N_TS` concerted dipoles. The constant of the lower bound is positive if also `u_min > 0` and `μ₀ ≠ 0`. Only then is the scaling two-sided.
 - The printed bound (16) is the case `q₀ = 1` of the unit-mass coordinate.
 
 ## Proposition 3.4
@@ -78,7 +80,7 @@ How the statements read the text:
 | Printed claim | Lean |
 | --- | --- |
 | (i) the rate bounds scale with `N_TS η_FB` | `dark_grote_hynes_scaling`, `dark_dissipation_scaling`, `planar_mode_bounds`, `closed_form_limits` |
-| (i) the finite Matsubara sum decays as `ω_k⁻²` | `prop_3_4i_dark_escape_scaling` |
+| (i) the finite Matsubara sum has an upper bound of order `ω_k⁻²` at fixed `P`, `β` and `ħ`, for bounded damping | `prop_3_4i_dark_escape_scaling` |
 | (i) the fluctuation hypothesis gives no such tail in continuous time | `no_uniform_matsubara_tail` |
 | (ii) classical and quantum second moments | `classical_equipartition`, `quantum_second_moment` |
 | (ii) Eq. (22) | `prop_3_4ii_nonequilibrium_escape` |
@@ -86,15 +88,15 @@ How the statements read the text:
 | (ii) block-Hadamard example | `block_hadamard_pairing` |
 | (ii) steady-state balance and both heating bounds | `steady_state_balance` |
 
-- `quantum_second_moment` gives the second moment averaged over imaginary time.
-- `single_donor_bound` asks for positive definiteness with a margin `1 - κ` that does not depend on `N`. The bound is `W_inj/((1-κ)(N-1))`. Without a uniform margin the constant could grow with `N`.
-- `block_hadamard_pairing` uses equal mode frequencies.
+- `quantum_second_moment` is about an uncoupled mode without losses, `γ̂_k = 0`, and gives the second moment averaged over imaginary time.
+- `single_donor_bound` is about one system that is positive definite with a margin `1 - κ`. The bound is `W_inj/((1-κ)(N-1))`. For a positive semidefinite interaction `κ` may be chosen as `0`. A family of systems with one common `κ` and bounded work has the rate `O(1/N)`. Without a common margin the constant could grow with `N`.
+- `block_hadamard_pairing` uses equal molecular frequencies, equal mode frequencies, `λ² = α/N`, no direct interaction, and a momentum kick of the donor in a system at rest.
 - In `steady_state_balance` the energy balance is derived from stationarity against compactly supported test functions. That a stationary law with finite kinetic energy exists is assumed.
-- In Eq. (22) the relation `⟨q̃²⟩ ∝ f_exc N` is the paper's own hypothesis.
+- In Eq. (22) the relation `⟨q̃²⟩ ∝ f_exc N` is the paper's own hypothesis. The theorem is a conditional scaling, and it does not construct a state with a macroscopic excitation.
 
 ## Section 4.3
 
-`sec4_3_zero_dse_condensation_lower_bound` and `sec4_3_shifted_field_reverse_triangle` cover the two deductions of Section 4.3 at the scope stated in their text.
+`sec4_3_zero_dse_condensation_lower_bound` and `sec4_3_shifted_field_reverse_triangle` cover the two deductions of Section 4.3 at the scope stated in their text. The second one proves the first absolute moment for a Gaussian density, and its inequality assumes that the shifted coordinate has this moment on the joint law. In the first one, the convexity of `t ↦ ln Z_t` and its derivative `χ_D ≥ 0` at `t = Ω_R²/2` are hypotheses. `zero_dse_susceptibility_bound` proves both for the `Z_t` of the paper, if it is finite for all `t ≥ 0`.
 
 ## Not in Lean
 

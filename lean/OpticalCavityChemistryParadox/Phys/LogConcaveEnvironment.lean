@@ -103,8 +103,8 @@ private lemma lintegral_weight_eq (ρ : Measure E) (q : QuadraticMap ℝ E ℝ) 
 
 end Anderson
 
-/-- Anderson's inequality for the Gaussian weight: a shift lowers `E[e^{-|B|²}]` for a symmetric
-log-concave law. Here `|·|²` is any continuous nonnegative quadratic form. -/
+/-- Anderson's inequality for the Gaussian weight: a shift does not raise `E[e^{-|B|²}]` for a
+symmetric log-concave law. Here `|·|²` is any continuous nonnegative quadratic form. -/
 theorem anderson_gaussian_weight {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (ρ : Measure E)
     [IsProbabilityMeasure ρ] (hρ : IsSymmLogConcave ρ) (q : QuadraticMap ℝ E ℝ)

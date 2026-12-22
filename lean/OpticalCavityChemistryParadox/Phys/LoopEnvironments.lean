@@ -20,7 +20,9 @@ open MeasureTheory Filter PFSystem
 
 variable {S : PFSystem} {β hbar : ℝ} [Fact (0 < β * hbar)]
 
-/-- **Theorem 3.1(c), log-concave environments, continuous imaginary time.** -/
+/-- **Theorem 3.1(c), log-concave environments, continuous imaginary time.** If every finite family
+of the environment variables `B_k^{(n)}`, `n ≠ 0`, has a symmetric log-concave law, the sub-Gaussian
+bound holds with `2 C_env = 1`. -/
 theorem loop_subGaussian_of_logConcave (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (X : S.MatterLoops β hbar) (C : Finset (Fin S.N))
     (hdip : ∀ k, Continuous (S.dipOn C k)) (hdip' : ∀ k, Continuous (S.dipOn Cᶜ k))
@@ -67,13 +69,13 @@ theorem loop_subGaussian_of_gaussian (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0
 The bare matter law has the Feynman--Kac form `dμ = c e^{-β ∫ V_C(x(t)) dt} dW` with a continuous
 potential `V_C`, a number `c` and a reference measure `W` on loops. Two more numbers are given:
 `J ≥ c ∫ e^{-(β/2) ∫ V_C} dW`, and a lower bound `p₀ > 0` for the probability of the centroid
-window. If `V_C(x) ≥ a |x_C|⁴ - b` and the dipoles grow at most linearly, then `Λ_Q(a₀) ≤ K/N` for
-large `N`, where `K` depends only on `β`, `ħ`, `M`, `α_max`, `a₀`, `a`, `b`, `c₁`, `c₀`, `J` and
-`p₀`. The theorem does not ask that `W` is a product or that `V_C` depends on `x_C` only. In the
-physical case `W` is the product of the free loops of the reacting unit and the law of the
-environment, and `V_C` and `Q` depend on `x_C` only. Then `J` can be the ratio of the partition
-functions of the isolated unit at half and at full potential, and `J` and `p₀` do not depend on the
-environment or on `N`. -/
+window. Let `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`. If `V_C(x) ≥ a |x_C|⁴ - b` and the dipoles grow
+at most linearly, then `Λ_Q(a₀) ≤ K/N` for large `N`, where `K` depends only on `β`, `ħ`, `M`,
+`α_max`, `a₀`, `a`, `b`, `c₁`, `c₀`, `J` and `p₀`. The theorem does not ask that `W` is a product or
+that `V_C` depends on `x_C` only. In the physical case `W` is the product of the free loops of the
+reacting unit and the law of the environment, and `V_C` and `Q` depend on `x_C` only. Then `J` can
+be the ratio of the partition functions of the isolated unit at half and at full potential, and `J`
+and `p₀` do not depend on the environment or on `N`. -/
 theorem loop_quartic_cumulant_bound (hβ : 0 < β) (hħ : 0 < hbar) (M : ℕ)
     {a b c1 c0 α_max J p0 a0 : ℝ} (ha : 0 < a) (hc1 : 0 ≤ c1) (hc0 : 0 ≤ c0) (hp0 : 0 < p0)
     (ha0 : 0 < a0) :

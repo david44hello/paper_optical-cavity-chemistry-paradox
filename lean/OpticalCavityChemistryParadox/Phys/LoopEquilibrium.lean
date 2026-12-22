@@ -21,7 +21,7 @@ theorem loop_parseval (f : AddCircle (β * hbar) → ℝ) (hf : Continuous f) :
   LoopAux.parseval f hf
 
 /-- **Theorem 3.1(b), Eqs. (5)--(6), continuous imaginary time.** For every matter loop, averaging
-the light--matter weight over the free cavity loops gives `e^{-ΔS_eff/ħ}`. -/
+the light--matter weight over the free cavity loops gives `exp(-ΔS_eff / ħ)`. -/
 theorem loop_matsubara_identity (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hdip : ∀ k, Continuous (S.dip k)) (X : S.MatterLoops β hbar) (Q : S.CavityLoops β hbar)
     (w : X.Ω) :
@@ -114,7 +114,8 @@ theorem loop_partition_identity (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hb
     rw [hr, integral_prod _ hi2]
     simp only [(loop_matsubara_identity hS hβ hħ hdip X Q _).2]
 
-/-- The fluctuation hypothesis from equal-time fluctuations, continuous imaginary time. -/
+/-- The fluctuation hypothesis from equal-time fluctuations with a finite second moment, continuous
+imaginary time. -/
 theorem loop_parseval_bound (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hdip : ∀ k, Continuous (S.dip k)) (X : S.MatterLoops β hbar) (k : Fin S.M)
     (t : AddCircle (β * hbar)) (hint : Integrable (fun w => X.dipPath k w t ^ 2) X.law) :
@@ -202,7 +203,10 @@ private lemma integral_action (hS : S.IsPhysical) (hħ : 0 < hbar) (X : S.Matter
   rw [integral_const_mul, (hterm k).2]
   simp only [integral_const_mul]
 
-/-- **Theorem 3.1(b), Eq. (7), continuous imaginary time.** -/
+/-- **Theorem 3.1(b), Eq. (7), continuous imaginary time.** Let `λ_k² = α_k/N` with
+`0 ≤ α_k ≤ α_max`, and let the weighted Matsubara sum of the bare dipole fluctuations be at most
+`C_mat N` for every mode. Then the free-energy shift obeys
+`0 ≤ ΔF_PF ≤ ½ C_mat ∑_k α_k ≤ ½ C_mat α_max M`. The middle steps are part of the statement. -/
 theorem loop_free_energy_bound (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hdip : ∀ k, Continuous (S.dip k)) (X : S.MatterLoops β hbar) (Q : S.CavityLoops β hbar)
     {α : Fin S.M → ℝ} {α_max : ℝ} (hscal : S.HasScaling α α_max) {C_mat : ℝ}
@@ -270,9 +274,10 @@ theorem loop_free_energy_bound (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hba
       have h10 := mul_le_mul_of_nonneg_left h9 h8
       linarith
 
-/-- **Theorem 3.1(b), continuous imaginary time.** The shifted displacement has mean zero in the full
-equilibrium. It is stated for every smeared displacement `∫ q̃_k(τ) f(τ) dτ`, so it holds at almost
-every imaginary time. -/
+/-- **Theorem 3.1(b), continuous imaginary time.** For integrable dipoles, the shifted displacement
+has mean zero in the full equilibrium. It is stated for every smeared displacement
+`∫ q̃_k(τ) f(τ) dτ` with continuous `f`. That the mean is then zero at almost every imaginary time
+is a remark and not part of the statement. -/
 theorem loop_shifted_displacement_mean (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hdip : ∀ k, Continuous (S.dip k)) (X : S.MatterLoops β hbar) (Q : S.CavityLoops β hbar)
     (k : Fin S.M) (hint : ∀ t, Integrable (fun w => X.dipPath k w t) X.law)
@@ -367,8 +372,10 @@ theorem loop_shifted_displacement_mean (hS : S.IsPhysical) (hβ : 0 < β) (hħ :
   rw [integral_const_mul, hH, LoopAux.integral_screened hS hβ hħ k f.continuous, mul_zero,
     mul_zero]
 
-/-- **Theorem 3.1(b), conditioned bound and first inequality of Eq. (8), continuous imaginary time.**
-For an event `E` of matter paths, `-β⁻¹ ln P_mat(E) = F_mat(E) - F_mat`, and
+/-- **Theorem 3.1(b), conditioned bound and first inequality of Eq. (8), continuous imaginary
+time.** The hypotheses are those of `loop_free_energy_bound`: `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`,
+and the bound `C_mat N` on the weighted bare dipole fluctuations of every mode. For an event `E` of
+matter paths with positive probability, `-β⁻¹ ln P_mat(E) = F_mat(E) - F_mat`, and
 `-β⁻¹ ln (loopZRatioOn E / loopZRatio) = F_PF(E) - F_PF`. -/
 theorem loop_condensation_inequality (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hdip : ∀ k, Continuous (S.dip k)) (X : S.MatterLoops β hbar) (Q : S.CavityLoops β hbar)

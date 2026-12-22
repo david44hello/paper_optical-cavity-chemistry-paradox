@@ -279,8 +279,11 @@ private lemma norm_Ldel_le :
 
 end DisorderedSpectators
 
-/-- **Theorem 3.3(a), finite-`N` bounds.** `Λ_del` is the mean of `Λ_off`, and in operator norm
-`‖Λ_del‖ ≤ α_max u_max² |χ̄| M N_TS/N` and `(E‖Λ_off - Λ_del‖²)^{1/2} ≤ α_max u_max² √v M/√N`. -/
+/-- **Theorem 3.3(a), finite-`N` bounds.** Let `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max` and
+`|u_kj| ≤ u_max`. Let the full rows `u_k` be orthogonal, and let the spectator susceptibilities have
+a common mean `χ̄`, pairwise uncorrelated fluctuations and variance at most `v`. Then `Λ_del` is the
+mean of `Λ_off`, and in operator norm `‖Λ_del‖ ≤ α_max u_max² |χ̄| M N_TS/N` and
+`(E‖Λ_off - Λ_del‖²)^{1/2} ≤ α_max u_max² √v M/√N`. -/
 theorem offdiagonal_bounds {α_max u_max : ℝ} (D : DisorderedSpectators α_max u_max) :
     (∀ k k', ∫ w, D.Loff w k k' ∂D.law = D.Ldel k k') ∧
       ‖D.Ldel‖ ≤ α_max * u_max ^ 2 * ‖D.χbar‖ * (D.M * D.C.card / D.N) ∧
@@ -298,9 +301,12 @@ theorem offdiagonal_bounds {α_max u_max : ℝ} (D : DisorderedSpectators α_max
   rw [mul_pow, mul_pow, mul_pow, div_pow, Real.sq_sqrt D.v_nonneg, Real.sq_sqrt hN.le]
   ring
 
-/-- **Theorem 3.3(a), convergence in probability at fixed spectral argument.** If
-`α_max u_max² |χ̄_N| M N_TS/N → 0` and `α_max² u_max⁴ v_max M²/N → 0`, then `‖Λ_off‖ → 0` in
-probability. The constants `α_max`, `u_max` may depend on the member of the sequence. -/
+/-- **Theorem 3.3(a), convergence in probability at fixed spectral argument**, for a sequence of
+systems with `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`, `|u_kj| ≤ u_max`, orthogonal full rows, and
+spectators with a common mean `χ̄_N`, pairwise uncorrelated fluctuations and variance at most
+`v_max`. If `α_max u_max² |χ̄_N| M N_TS/N → 0` and `α_max² u_max⁴ v_max M²/N → 0`, then
+`‖Λ_off‖ → 0` in probability. The constants `α_max`, `u_max` may depend on the member of the
+sequence. -/
 theorem offdiagonal_tendsto_in_probability (α_max u_max : ℕ → ℝ)
     (D : ∀ n, DisorderedSpectators (α_max n) (u_max n))
     (h1 : Tendsto (fun n => α_max n * u_max n ^ 2 * ‖(D n).χbar‖ *

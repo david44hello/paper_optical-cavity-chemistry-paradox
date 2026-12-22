@@ -129,11 +129,13 @@ private lemma propagator_le {l0 γ γ_max ω : ℝ} (hl0 : 0 < l0) (hγ : 0 < γ
   exact div_le_div₀ (by nlinarith [sq_nonneg l0]) (by linarith) (by positivity)
     (by nlinarith [sq_nonneg l0])
 
-/-- **Proposition 3.4(i), Channels A and B.** Take any finite set of modes of the planar cavity below a
-cutoff `ω_UV`, with `λ_k² = ρ/(ε₀ n_r² N)`, `N = ρ L² L_z`, profiles bounded by `u_max`, and a reacting
-unit of `N_TS` concerted dipoles. The mode-weighted right-hand sides of the Grote--Hynes bound (14)
-and of the dissipation bound (16) are at most
-`N_TS · C · M_eff[W_FB]/N`, with explicit constants that do not depend on `L`, on `M` or on `N_TS`. -/
+/-- **Proposition 3.4(i), Channels A and B.** Take any finite set of modes of one longitudinal
+branch of the planar cavity, with lower edge `ω₀`, below a cutoff `ω_UV`, with
+`λ_k² = ρ/(ε₀ n_r² N)`, `N = ρ L² L_z`, damping rates between `γ_min > 0` and `γ_max`, profiles
+bounded by `u_max`, and a reacting unit of `N_TS` concerted dipoles. The mode-weighted right-hand
+sides of the Grote--Hynes bound (14) and of the dissipation bound (16) are at most
+`N_TS · C · M_eff[W_FB]/N`, with explicit constants that do not depend on `L`, on `M` or on `N_TS`.
+-/
 theorem planar_mode_bounds {M : ℕ} (ω0 c nr L Lz ρ ε0 ωUV m0 μ0 u_max γ_min γ_max l0 ω_b : ℝ)
     (N_TS : ℕ) (hω0 : 0 < ω0) (hc : 0 < c) (hnr : 0 < nr) (hL : 0 < L) (hLz : 0 < Lz) (hρ : 0 < ρ)
     (hε : 0 < ε0) (hm0 : 0 < m0) (hγ : 0 < γ_min) (hγ' : γ_min ≤ γ_max) (hl0 : 0 < l0) (hωb : 0 < ω_b) (hTS : 0 < N_TS)
@@ -189,8 +191,10 @@ theorem planar_mode_bounds {M : ℕ} (ω0 c nr L Lz ρ ε0 ωUV m0 μ0 u_max γ_
     have h3 := hγpos k
     gcongr
 
-/-- **Theorem 3.3(c), Eq. (17), for the mode count itself.** `M_eff[W]/N` tends to
-`n_r²/(π ρ L_z c²) ∫ ω W(ω) dω` as the mirror area grows (`I_pol = 1`). -/
+/-- **Theorem 3.3(c), Eq. (17), for the mode count itself, over one longitudinal branch with lower
+edge `ω₀`.** Let `W ≥ 0` be Riemann integrable on every bounded interval `[ω₀, Λ]`, and let `W ≤ W̄`
+with a non-increasing `W̄` that has `∫_{ω₀}^∞ ω W̄(ω) dω < ∞`. Then `M_eff[W]/N` tends to
+`n_r²/(π ρ L_z c²) ∫_{ω₀}^∞ ω W(ω) dω` as the mirror area grows (`I_pol = 1`). -/
 theorem modeCount_tendsto (nr ρ Lz c ω0 : ℝ) (hnr : 0 < nr) (hρ : 0 < ρ) (hLz : 0 < Lz)
     (hc : 0 < c) (hω0 : 0 < ω0) (W Wbar : ℝ → ℝ)
     (hW : ∀ ω : ℝ, ω0 ≤ ω → 0 ≤ W ω ∧ W ω ≤ Wbar ω) (hWbar : AntitoneOn Wbar (Set.Ici ω0))

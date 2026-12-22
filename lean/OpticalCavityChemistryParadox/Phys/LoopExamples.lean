@@ -270,9 +270,9 @@ private lemma exists_large_matsubaraFreq {β hbar : ℝ} (hT : 0 < β * hbar) {C
   exact ⟨j, by exact_mod_cast hj1, hj2, hj3⟩
 
 /-- **Proposition 3.4(i), continuous imaginary time.** The fluctuation hypothesis alone gives no
-`O(ω_k⁻²)` tail. For every bound `C` on the equal-time dipole fluctuation and every constant `K` there
-is a one-molecule, one-mode system with a rotation-invariant matter loop law whose equal-time
-fluctuation equals `C` and whose weighted Matsubara sum exceeds `K/ω²`. -/
+`O(ω_k⁻²)` tail. For every `C > 0` and every constant `K` there is a system of one molecule with a
+linear dipole (one mode in the proof) and a rotation-invariant matter loop law whose equal-time
+dipole fluctuation equals `C` and whose weighted Matsubara sum exceeds `K/ω²`. -/
 theorem no_uniform_matsubara_tail (β hbar : ℝ) (hβ : 0 < β) (hħ : 0 < hbar)
     [Fact (0 < β * hbar)] (C : ℝ) (hC : 0 < C) (K : ℝ) :
     ∃ (S : PFSystem) (_ : S.IsPhysical) (k : Fin S.M) (X : S.MatterLoops β hbar), S.N = 1 ∧
@@ -538,8 +538,8 @@ end Moments
 
 end PFSystem
 
-/-- **Proposition 3.4(ii), quantum second moment of an uncoupled mode.** For a lossless mode the free
-cavity loop measure gives `⟨q²⟩ = ħ/(2ω) coth(βħω/2)`. -/
+/-- **Proposition 3.4(ii), quantum second moment of an uncoupled mode.** For a lossless mode, the
+average of `q²` over the free cavity loop measure and over imaginary time is `ħ/(2ω) coth(βħω/2)`. -/
 theorem quantum_second_moment (S : PFSystem) (hS : S.IsPhysical) (β hbar : ℝ) (hβ : 0 < β)
     (hħ : 0 < hbar) [Fact (0 < β * hbar)] (Y : S.CavityLoops β hbar) (k : Fin S.M)
     (hγ : ∀ ν, S.γhat k ν = 0) :

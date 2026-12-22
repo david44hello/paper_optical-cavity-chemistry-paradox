@@ -63,9 +63,11 @@ theorem classical_marginal (S : PFSystem) (hω : ∀ k, 0 < S.ω k)
     ← lintegral_indicator_one (measurable_fst hA)]
   rfl
 
-/-- **Theorem 3.1(a), Eq. (4).** With a finite bare matter partition function, the normalized matter
-marginal is unchanged, the cavity free-energy shift vanishes, and so does the shift of the free-energy
-difference between any two events of the matter phase space, in particular every barrier. -/
+/-- **Theorem 3.1(a), Eq. (4).** Let the bare matter partition function be finite and positive. Then
+the normalized matter marginal is unchanged, and `F_PF = F_mat + F_{cav,free}`: the cavity shift of
+the free energy vanishes after subtracting the free cavity contribution. The free-energy difference
+between any two measurable events of positive bare weight is unchanged, and so is every barrier
+between such events. -/
 theorem classical_invariance (S : PFSystem) (hω : ∀ k, 0 < S.ω k)
     (Hmol : (i : Fin S.N) → (Fin (S.d i) → ℝ) → (Fin (S.d i) → ℝ) → ℝ)
     (hH : Measurable (S.classicalHmat Hmol)) (hdip : ∀ k, Measurable (S.dip k))
@@ -114,7 +116,8 @@ theorem classical_invariance (S : PFSystem) (hω : ∀ k, 0 < S.ω k)
     ring
 
 /-- Classical equipartition of the shifted displacement `q̃_k = q_k + (λ_k/ω_k) M_k(x)` in the full
-Pauli--Fierz equilibrium: `⟨q̃_k²⟩ = 1/(β ω_k²)`, whatever the matter does (Proposition 3.4(ii)). -/
+Pauli--Fierz equilibrium: `⟨q̃_k²⟩ = 1/(β ω_k²)`, for every matter system with a finite and positive
+bare partition function (Proposition 3.4(ii)). -/
 theorem classical_equipartition (S : PFSystem) (hω : ∀ k, 0 < S.ω k)
     (Hmol : (i : Fin S.N) → (Fin (S.d i) → ℝ) → (Fin (S.d i) → ℝ) → ℝ)
     (hH : Measurable (S.classicalHmat Hmol)) (hdip : ∀ k, Measurable (S.dip k))

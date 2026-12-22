@@ -154,12 +154,14 @@ private lemma spectatorLambda_mulVec {M J : ℕ} (lam : Fin M → ℝ) (u : Fin 
   refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k' _ => ?_
   ring
 
-/-- **Theorem 3.3(a), Eq. (12), from the equations of motion.** The cavity modes obey
-`q̈_k + γ_k q̇_k + ω_k² q_k = -ω_k λ_k (μ'_k Q + P_k) + ξ_k(t)`, and the `J` spectators respond linearly
-in Laplace space, `μ̂_j = -χ_j ∑_k λ_k u_{kj} Ê_k + η̂_j`, to the field `E_k = ω_k q_k + λ_k (μ'_k Q + P_k)`
-with `P_k = ∑_j u_{kj} μ_j`. The force of the cavity on the reacting unit is `-∑_k λ_k μ'_k E_k`. Its
-Laplace transform is `-M_C K̂(z) L[Q̇](z)` with the matrix Dyson kernel (12), plus a term that contains
-only the noise sources and the initial values. -/
+/-- **Theorem 3.3(a), Eq. (12), from the equations of motion**, at a fixed `z` with `Re z > 0` where
+the Laplace transforms converge, `z² + z γ_k + ω_k² ≠ 0` for every mode, and `1 + D Λ` is
+invertible. The cavity modes obey `q̈_k + γ_k q̇_k + ω_k² q_k = -ω_k λ_k (μ'_k Q + P_k) + ξ_k(t)`,
+and the `J` spectators respond linearly in Laplace space, `μ̂_j = -χ_j ∑_k λ_k u_{kj} Ê_k + η̂_j`,
+to the field `E_k = ω_k q_k + λ_k (μ'_k Q + P_k)` with `P_k = ∑_j u_{kj} μ_j`. The force of the
+cavity on the reacting unit is `-∑_k λ_k μ'_k E_k`. Its Laplace transform is `-M_C K̂(z) L[Q̇](z)`
+with the matrix Dyson kernel (12), plus a term that contains only the noise sources and the initial
+values. -/
 theorem gle_kernel {M J : ℕ} (MC : ℝ) (hMC : 0 < MC) (ω γ lam μ' : Fin M → ℝ)
     (u : Fin M → Fin J → ℝ) (χ : Fin J → ℂ) (z : ℂ) (hz : 0 < z.re)
     (hres : ∀ k, z ^ 2 + z * γ k + (ω k : ℂ) ^ 2 ≠ 0)
@@ -298,7 +300,8 @@ private lemma cavityDysonScalarReal_pos {ω γ l : ℝ} (hω : 0 < ω) (hγ : 0 
   have := mul_nonneg hl.le hγ
   positivity
 
-/-- The matrix `1 + D Λ` is invertible at every `z = λ > 0`, for spectators with `χ_j(λ) ≥ 0`. -/
+/-- The matrix `1 + D Λ` is invertible at every `z = λ > 0`, for modes with damping `γ_k ≥ 0` and
+spectators with `χ_j(λ) ≥ 0`. -/
 theorem dyson_isUnit_real_axis {M J : ℕ} (ω γ lam : Fin M → ℝ) (hω : ∀ k, 0 < ω k)
     (hγ : ∀ k, 0 ≤ γ k) (u : Fin M → Fin J → ℝ) (χ : Fin J → ℝ) (hχ : ∀ j, 0 ≤ χ j) (l : ℝ)
     (hl : 0 < l) :
@@ -317,8 +320,8 @@ theorem dyson_isUnit_real_axis {M J : ℕ} (ω γ lam : Fin M → ℝ) (hω : �
   exact hD.isUnit.mul (hDinv.add_posSemidef (spectatorLambdaReal_posSemidef lam u χ hχ)).isUnit
 
 /-- Damped harmonic spectators `χ(z) = f/(z² + z g + Ω²)` with positive strength and damping satisfy
-all response hypotheses of Theorem 3.3: `χ(λ) > 0` and `χ` non-increasing on `λ > 0`, and
-`ω Im χ(-iω) ≥ 0` for `ω > 0`. -/
+the sign and monotonicity hypotheses of Theorem 3.3 on the spectator response: `χ(λ) > 0` and `χ`
+non-increasing on `λ > 0`, and `ω Im χ(-iω) ≥ 0` for `ω > 0`. -/
 theorem damped_oscillator_passive (f g Ω : ℝ) (hf : 0 < f) (hg : 0 < g) (hΩ : 0 < Ω) :
     (∀ l : ℝ, 0 < l → 0 < f / (l ^ 2 + l * g + Ω ^ 2)) ∧
       AntitoneOn (fun l : ℝ => f / (l ^ 2 + l * g + Ω ^ 2)) (Set.Ioi 0) ∧
@@ -412,9 +415,11 @@ lemma rank_one_kernel {M J : ℕ} (MC a w : ℝ) (ω_c γ_c : ℝ) (χ : Fin J �
   push_cast
   ring
 
-/-- **Rank-1 collapse.** For the uniform profile `u ≡ 1`, `N_TS`-fold concerted dipoles and equal
-modes, `|K̂(z)| ≤ C N_TS / N` with `C` independent of `M`. Covered are the positive real axis, where no
-margin is needed, and any `z` with `|M λ² 𝒟(z) χ_tot(z)| ≥ 2`. -/
+/-- **Rank-1 collapse.** For the uniform profile `u ≡ 1`, `N_TS`-fold concerted dipoles, equal modes
+with damping `γ ≥ 0` and `λ² = α/N`, and a total susceptibility with `|∑ χ_j| ≥ c_χ N`, `c_χ > 0`,
+one has `|K̂(z)| ≤ C N_TS / N` with `C` independent of `M`. This lower bound on the susceptibility
+is assumed in both cases that are covered: the positive real axis with real `χ_j ≥ 0`, where the
+denominator needs no separate margin, and any `z ≠ 0` with `|M λ² 𝒟(z) χ_tot(z)| ≥ 2`. -/
 theorem rank_one_collapse {M J N : ℕ} (hN : 0 < N) (ω_c γ_c α m0 μ0 c_χ : ℝ) (N_TS : ℕ)
     (hω : 0 < ω_c) (hγ : 0 ≤ γ_c) (hα : 0 < α) (hm0 : 0 < m0) (hc : 0 < c_χ) (hTS : 0 < N_TS)
     (χ : Fin J → ℂ) (z : ℂ) (hz : z ≠ 0) (hfloor : c_χ * N ≤ ‖∑ j, χ j‖)

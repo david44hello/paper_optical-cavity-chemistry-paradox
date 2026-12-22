@@ -16,7 +16,7 @@ open MeasureTheory Filter
 
 variable {β hbar : ℝ} {P : ℕ} [NeZero P]
 
-/-- The free cavity, the bare matter at the given centroid and the dressed environment all have
+/-- The free cavity, the bare matter in the centroid window and the dressed environment all have
 positive partition functions. -/
 private lemma partition_pos (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hZ0 : S.Zmat β hbar P ≠ 0) (hZ : S.Zmat β hbar P ≠ ∞) (C : Finset (Fin S.N))
@@ -69,8 +69,9 @@ theorem dressed_integrable (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (h�
     fun x => BeadBarrier.integrable_dressedWeight S C hdip hdip' x⟩
 
 /-- **Theorem 3.1(c), Eq. (11).** Under cavity-only coupling the ratio of the partition function of
-the full system to that with the reacting unit decoupled, at a given centroid of a reaction coordinate
-of the reacting unit, is `⟨e^{-𝒜} E_{P̃_env}[e^{-2 Re ∑ A* B}]⟩_{mat|Q}`. -/
+the full system to that with the reacting unit decoupled, both restricted to a window of positive
+bare weight for the centroid of a reaction coordinate of the reacting unit, is
+`⟨e^{-𝒜} E_{P̃_env}[e^{-2 Re ∑ A* B}]⟩_{mat|Q}`. -/
 theorem bead_partition_ratio (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hZ0 : S.Zmat β hbar P ≠ 0) (hZ : S.Zmat β hbar P ≠ ∞) (C : Finset (Fin S.N))
     (hdip : ∀ k, Measurable (S.dipOn C k)) (hdip' : ∀ k, Measurable (S.dipOn Cᶜ k))
@@ -88,8 +89,10 @@ theorem bead_partition_ratio (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (
   change _ = S.condAvg β hbar P Q I (BeadBarrier.ratioIntegrand β hbar P S C)
   field_simp
 
-/-- The reference with the reacting unit decoupled differs from bare matter by a constant that does
-not depend on the reaction coordinate: `F_PF^{(∖C)}(Q) = F_mat(Q) + ΔF_env^PF + F_{cav,free}`. -/
+/-- Under cavity-only coupling, and for a window of positive bare weight for the centroid of a
+reaction coordinate of the reacting unit, the reference with the reacting unit decoupled differs
+from bare matter by a constant that does not depend on the reaction coordinate:
+`F_PF^{(∖C)}(Q) = F_mat(Q) + ΔF_env^PF + F_{cav,free}`. -/
 theorem bead_decoupled_reference (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hZ0 : S.Zmat β hbar P ≠ 0) (hZ : S.Zmat β hbar P ≠ ∞) (C : Finset (Fin S.N))
     (hdip : ∀ k, Measurable (S.dipOn C k)) (hdip' : ∀ k, Measurable (S.dipOn Cᶜ k))
@@ -136,7 +139,10 @@ theorem bead_environment_mean (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) 
     BeadBarrier.integral_exp_mul_mode S Cᶜ hS hdip' k hn⟩,
     fun x => BeadBarrier.one_le_dressedEnv S C hS hdip hdip' x⟩
 
-/-- **Theorem 3.1(c), Eq. (9), for `P` beads.** Two-sided barrier-shift bound for `2 C_env ≤ 1`. -/
+/-- **Theorem 3.1(c), Eq. (9), for `P` beads.** Two-sided barrier-shift bound for `2 C_env ≤ 1`.
+Assumed are cavity-only coupling, a reaction coordinate that depends on the reacting unit only, two
+centroid windows of positive bare weight, a sub-Gaussian environment with constant `C_env`, and a
+finite average of the action `𝒜` in both windows. -/
 theorem bead_barrier_bound (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hZ0 : S.Zmat β hbar P ≠ 0) (hZ : S.Zmat β hbar P ≠ ∞) (C : Finset (Fin S.N))
     (hdip : ∀ k, Measurable (S.dipOn C k)) (hdip' : ∀ k, Measurable (S.dipOn Cᶜ k))
@@ -165,8 +171,11 @@ theorem bead_barrier_bound (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (h�
   rw [barrierShift_eq S hS hβ hħ hZ0 hZ C hdip hdip' hC Q hQm hQ IR ITS hIR hITS hIR0 hITS0]
   constructor <;> linarith
 
-/-- **Theorem 3.1(c), Eq. (10), for `P` beads.** Two-sided barrier-shift bound for `2 C_env > 1`, with
-the cumulant generating function `Λ_Q(2 C_env - 1)`. -/
+/-- **Theorem 3.1(c), Eq. (10), for `P` beads.** Two-sided barrier-shift bound for `2 C_env > 1`,
+with the cumulant generating function `Λ_Q(2 C_env - 1)`. Assumed are cavity-only coupling, a
+reaction coordinate that depends on the reacting unit only, two centroid windows of positive bare
+weight, a sub-Gaussian environment with constant `C_env`, and that `e^{(2 C_env - 1) 𝒜}` is
+integrable in both windows. -/
 theorem bead_barrier_bound_general (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hZ0 : S.Zmat β hbar P ≠ 0) (hZ : S.Zmat β hbar P ≠ ∞) (C : Finset (Fin S.N))
     (hdip : ∀ k, Measurable (S.dipOn C k)) (hdip' : ∀ k, Measurable (S.dipOn Cᶜ k))
@@ -204,8 +213,9 @@ theorem bead_barrier_bound_general (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 <
   unfold PFSystem.condCumulant
   constructor <;> linarith
 
-/-- **Theorem 3.1(c).** `β⁻¹ ⟨𝒜⟩_{mat|Q} ≤ ½ α_max C_C M N_TS / N` from the reacting-unit fluctuation
-bound `∑_{n≠0} w_k ⟨|M_{k,C}^{(n)}|²⟩_{mat|Q} ≤ C_C N_TS`, where `N_TS = |C|`. -/
+/-- **Theorem 3.1(c).** `β⁻¹ ⟨𝒜⟩_{mat|Q} ≤ ½ α_max C_C M N_TS / N` for `λ_k² = α_k/N` with
+`0 ≤ α_k ≤ α_max`, from the reacting-unit fluctuation bound
+`∑_{n≠0} w_k ⟨|M_{k,C}^{(n)}|²⟩_{mat|Q} ≤ C_C N_TS`, where `N_TS = |C|`. -/
 theorem bead_action_average_bound (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hZ0 : S.Zmat β hbar P ≠ 0) (hZ : S.Zmat β hbar P ≠ ∞) (C : Finset (Fin S.N))
     (hdip : ∀ k, Measurable (S.dipOn C k)) {α : Fin S.M → ℝ} {α_max : ℝ}
@@ -263,8 +273,14 @@ theorem bead_action_average_bound (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < 
         mul_le_mul_of_nonneg_left hsum (by norm_num)
     _ = _ := by ring
 
-/-- **Theorem 3.1(c), conclusion.** `|ΔΔF‡| ≤ (½ α_max C_C + C_Λ) M N_TS / N`, with constants that do
-not depend on `M` or `N`. For `2 C_env ≤ 1` the cumulant hypothesis is not needed and `C_Λ = 0`. -/
+/-- **Theorem 3.1(c), conclusion.** Assume `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`, cavity-only
+coupling, a reaction coordinate that depends on the reacting unit only, two centroid windows of
+positive bare weight, a sub-Gaussian environment with constant `C_env`, and the bound `C_C N_TS` on
+the weighted dipole fluctuations of the reacting unit conditioned on each window. If `2 C_env ≤ 1`,
+then `|ΔΔF‡| ≤ ½ α_max C_C M N_TS / N`. If `2 C_env > 1`, assume also in both windows that
+`e^{(2 C_env - 1) 𝒜}` is integrable and `Λ_Q(2 C_env - 1) ≤ C_Λ M N_TS / N`. Then
+`|ΔΔF‡| ≤ (½ α_max C_C + C_Λ) M N_TS / N`. The theorem is about one system. For a family of systems
+the bound has the order `M N_TS / N` if `α_max`, `C_C` and `C_Λ` are the same for all of them. -/
 theorem bead_barrier_scaling (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hZ0 : S.Zmat β hbar P ≠ 0) (hZ : S.Zmat β hbar P ≠ ∞) (C : Finset (Fin S.N))
     (hdip : ∀ k, Measurable (S.dipOn C k)) (hdip' : ∀ k, Measurable (S.dipOn Cᶜ k))

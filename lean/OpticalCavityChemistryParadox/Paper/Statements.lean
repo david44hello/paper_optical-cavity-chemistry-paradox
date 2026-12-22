@@ -66,9 +66,9 @@ theorem thm_3_1a_classical_invariance
   Proofs.thm_3_1a_classical_invariance μ_mat β hβ H_mat ω lam hω M_dip bath hbath
 
 /-- Theorem 3.1(b) (Part 1): Nuclear Matsubara effective action weights `w_k(0) = 0`,
-`0 < w_k(ν) < 1` for `ν ≠ 0`, exact quadratic completion and Gaussian cavity integration
-(Eqs. (5)--(6)), centroid shifted-field zero mean `⟨q_{c,k} + (λ_k/ω_k) M_k⟩ = 0`, and
-finite-`P` Parseval sufficiency bound. -/
+`0 < w_k(ν) < 1` for `ν ≠ 0`, exact quadratic completion and Gaussian cavity integration (Eqs.
+(5)--(6)), zero mean `⟨q_{c,k} + (λ_k/ω_k) M_k⟩ = 0` of the shifted field at a fixed dipole value,
+and finite-`P` Parseval sufficiency bound. -/
 theorem thm_3_1b_matsubara_action :
     (∀ ω γ : ℝ, 0 < ω → 0 ≤ γ →
       matsubaraWeight ω γ 0 = 0 ∧
@@ -96,11 +96,14 @@ theorem thm_3_1b_matsubara_action :
       ((P + 1 : ℕ) : ℝ)⁻¹ * (∑ s : Fin (P + 1), (f s) ^ 2) - ‖dftCoeff f 0‖ ^ 2) :=
   Proofs.thm_3_1b_matsubara_action
 
-/-- Theorem 3.1(b) (Part 2): Cavity free-energy shift bound `0 ≤ ΔF_PF ≤ O(M)` (Eq. (7))
-and full-DSE equilibrium centroid-condensation no-go (Eq. (8)), with explicit pathwise and
-expectation summability (excluding divergent-series artifacts), minimal measurability for the
-conditioned bound, and both `M = o(N)` and fixed-density `η = M / N > 0` exclusion bounds
-carrying the basin error `eps`. -/
+/-- Theorem 3.1(b) (Part 2): For `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max` and weighted bare
+fluctuations of every mode at most `C_mat N`: cavity free-energy shift bound `0 ≤ ΔF_PF ≤ O(M)` (Eq.
+(7)) and full-DSE centroid-condensation bound (Eq. (8)), with explicit pathwise and expectation
+summability (excluding divergent-series artifacts) and minimal measurability for the conditioned
+bound. Given the bare basin `c₀ m² - eps`, the gap `[F_PF(m) - F_PF]/N` is at least
+`c₀ m² - C_mat (∑_k α_k)/(2N) - eps`. For `c₀ > 0` and `M > 0` it is positive if this lower bound
+is. For `M = o(N)` the last part is about numbers only: for `c₀ > 0`, `m ≠ 0` and `eps_n → 0`, the
+lower bound `c₀ m² - (C_mat α_max/2) M_n/n - eps_n` is positive for large `n`. -/
 theorem thm_3_1b_free_energy_and_condensation_nogo
     {Ω ι : Type*} [MeasurableSpace Ω] [Countable ι]
     (μ : Measure Ω) [IsProbabilityMeasure μ]
@@ -155,11 +158,13 @@ theorem thm_3_1b_free_energy_and_condensation_nogo
     μ β hbar hβ hhbar hN ω α lam hω hα_nn α_max hα_le hlam_sq γ hγ ν M_dip
     hint_term hsum_x hsum_int hint_ΔS C_mat hC_nn hfluct
 
-/-- Theorem 3.1(c): Non-perturbative two-sided quantum centroid barrier-shift bound
-(Eqs. (9)--(11)) for cavity-only reaction--environment coupling (`V_int(x_C, x_env) = 0`),
-deriving `E_{P̃_env}[B_k^{(n)}] = 0` from an explicit measure-preserving imaginary-time shift
-leaving `envAction` invariant and rotating `B_k^{(n)}` by a nontrivial phase, proving both
-`2 C_env ≤ 1` and `2 C_env > 1` regimes, and deducing the explicit `O(M N_TS / N)` bound. -/
+/-- Theorem 3.1(c): Non-perturbative two-sided quantum centroid barrier-shift bound (Eqs. (9)--(11))
+for cavity-only reaction--environment coupling (`V_int(x_C, x_env) = 0`) and a sub-Gaussian dressed
+environment with constant `C_env`, deriving `E_{P̃_env}[B_k^{(n)}] = 0` from an explicit
+measure-preserving imaginary-time shift leaving `envAction` invariant and rotating `B_k^{(n)}` by a
+nontrivial phase, proving both `2 C_env ≤ 1` and `2 C_env > 1` regimes, and deducing the explicit
+`O(M N_TS / N)` bound from mean-action bounds of this order. If `2 C_env > 1`, the bound also
+contains the larger of the two cumulants `Λ_R(2 C_env - 1)` and `Λ_TS(2 C_env - 1)`. -/
 theorem thm_3_1c_quantum_barrier_bound
     {Ω_C Ω_env ι : Type*} [MeasurableSpace Ω_C] [MeasurableSpace Ω_env] [Countable ι]
     (μ_R μ_TS : Measure Ω_C) [IsProbabilityMeasure μ_R] [IsProbabilityMeasure μ_TS]
@@ -239,10 +244,13 @@ theorem thm_3_1c_gaussian_rpa_norm {M : ℕ}
 
 /-! ## Theorem 3.3: Matrix Dyson Theory, Global GH & PGH Bounds, Static `g_K`, and 3D FP Integrals -/
 
-/-- Theorem 3.3(a) (Part 1): Exact `M × M` Matrix Dyson equation and projected kernel (Eq. (12)),
-diagonal homogeneous spectator Gram reduction to Eq. (13), orthogonal-row deletion/centering
-decomposition with Frobenius/operator-norm and Markov convergence-in-probability bounds, and
-rank-1 uniform-coupling Sherman--Morrison formula with uniform-in-`M` `O(N_TS / N)` collapse. -/
+/-- Theorem 3.3(a) (Part 1): Exact `M × M` Matrix Dyson equation and projected kernel (Eq. (12))
+where `1 + D Λ` is invertible and no mode denominator vanishes, diagonal homogeneous spectator Gram
+reduction to Eq. (13), orthogonal-row deletion/centering decomposition with Frobenius/operator-norm
+bounds for bounded profiles and `λ_k² = α_k/N`, `0 ≤ α_k ≤ α_max`, and a Markov tail bound for
+pairwise uncorrelated fluctuations of bounded variance, and rank-1 uniform-coupling
+Sherman--Morrison formula with uniform-in-`M` `O(N_TS / N)` collapse for `N_TS` concerted dipoles
+and `λ² = α/N` if `|χ_tot| ≥ c_χ N` with `c_χ > 0` and `|1 + M λ² 𝒟(z) χ_tot| ≥ δ > 0`. -/
 theorem thm_3_3a_matrix_dyson_and_screening :
     (∀ {M : ℕ} (MC : ℝ) (ω γ lam μ'_C : Fin M → ℝ) (z Q_C : ℂ) (Λ : Matrix (Fin M) (Fin M) ℂ)
       (q Penv E : Fin M → ℂ),
@@ -330,9 +338,11 @@ theorem thm_3_3a_matrix_dyson_and_screening :
           ((1 + 1 / δ) * (N_TS * μ0' ^ 2 / (‖z‖ * m0 * c_chi))) / (N : ℝ))) :=
   Proofs.thm_3_3a_matrix_dyson_and_screening
 
-/-- Theorem 3.3(a) (Part 2): Global (arbitrary-`Ω_R`) Grote--Hynes upper bounds (Eq. (14))
-for arbitrary non-diagonal `M`-mode spatial profiles and passive linear-response spectators,
-for both general passive matter baths and Markovian matter baths via Loewner monotonicity. -/
+/-- Theorem 3.3(a) (Part 2): Global (arbitrary-`Ω_R`) Grote--Hynes upper bounds (Eq. (14)) for
+damped modes, given positive roots `l0` and `lGH` of the root equations without and with the cavity,
+for arbitrary non-diagonal `M`-mode spatial profiles and passive linear-response spectators
+(`χ_j(λ) ≥ 0` and non-increasing for `λ > 0`), for both general passive matter baths (`λ K_mat(λ)`
+non-decreasing) and Markovian matter baths via Loewner monotonicity. -/
 theorem thm_3_3a_global_grote_hynes
     {M Nspec : ℕ} (MC ω_ts : ℝ) (hMC : 0 < MC) (hω_ts : 0 < ω_ts)
     (ω γ lam v : Fin M → ℝ) (hω : ∀ k, 0 < ω k) (hγ : ∀ k, 0 < γ k)
@@ -365,10 +375,10 @@ theorem thm_3_3a_global_grote_hynes
   Proofs.thm_3_3a_global_grote_hynes
     MC ω_ts hMC hω_ts ω γ lam v hω hγ u χ hχ_pos hχ_anti K_mat l0 lGH hl0 hlGH hroot0 hrootGH
 
-/-- Theorem 3.3(a) (Part 3): Pointwise frequency-domain matrix accretivity bound (Eq. (15))
-and exact-constant global upper bound on the bare-separatrix PGH dissipation functional
-(Eq. (16)), including exact hyperbolic integrals `∫_0^∞ x² sech² x dx = π²/12` and
-`∫_0^∞ x⁴ sech² x dx = 7π⁴/240`. -/
+/-- Theorem 3.3(a) (Part 3): For damped modes and passive spectators: pointwise frequency-domain
+matrix accretivity bound (Eq. (15)) and exact-constant global upper bound on the bare-separatrix PGH
+dissipation functional (Eq. (16)) if the dissipative kernel is measurable, including exact
+hyperbolic integrals `∫_0^∞ x² sech² x dx = π²/12` and `∫_0^∞ x⁴ sech² x dx = 7π⁴/240`. -/
 theorem thm_3_3a_pgh_accretivity_bound
     {M Nspec : ℕ} (MC ω_b : ℝ) (hMC : 0 < MC) (hω_b : 0 < ω_b)
     (ω γ lam v : Fin M → ℝ) (hω : ∀ k, 0 < ω k) (hγ : ∀ k, 0 < γ k)
@@ -396,9 +406,9 @@ theorem thm_3_3a_pgh_accretivity_bound
 
 /-- Theorem 3.3(b): Stiffening static Kirkwood `g_K` no-amplification in identical harmonic
 clusters: exact center-of-mass eigenvalue and oscillator-strength invariance under
-difference-squared ferromagnetic alignment `V_align`, while `g_K` increases solely by
-suppressing single-molecule variance (strictly for `Ncorr ≥ 2`, constant `1` for `Ncorr = 1`),
-plus the parenthetical softening mean-field comparison. -/
+difference-squared ferromagnetic alignment `V_align`, while `g_K` increases solely by suppressing
+single-molecule variance (strictly for `Ncorr ≥ 2`), plus the parenthetical softening mean-field
+comparison. -/
 theorem thm_3_3b_kirkwood_no_amplification
     (Ncorr : ℕ) (hN : 0 < Ncorr) (ω_mol K_dom β : ℝ)
     (hω : 0 < ω_mol) (hK : 0 ≤ K_dom) (hβ : 0 < β) :
@@ -436,7 +446,8 @@ theorem thm_3_3b_kirkwood_no_amplification
   Proofs.thm_3_3b_kirkwood_no_amplification Ncorr hN ω_mol K_dom β hω hK hβ
 
 /-- Theorem 3.3(c) (Part 1): Area-cancelling 3D Fabry--Pérot 2D lattice-sum convergence to the
-continuum weighted mode-density integral (Eq. (17)). -/
+continuum weighted mode-density integral (Eq. (17)), for `W ≥ 0` that is Riemann integrable on
+bounded intervals and lies below a non-increasing `W̄` with `∫_{ω₀}^∞ ω W̄(ω) dω < ∞`. -/
 theorem thm_3_3c_lattice_sum_limit
     (nr I_pol ρ Lz c_light ω0 : ℝ)
     (hnr : 0 < nr) (hI : 0 ≤ I_pol) (hρ : 0 < ρ) (hLz : 0 < Lz)
@@ -457,9 +468,9 @@ theorem thm_3_3c_lattice_sum_limit
   Proofs.thm_3_3c_lattice_sum_limit
     nr I_pol ρ Lz c_light ω0 hnr hI hρ hLz hc hω0 W Wbar hW_bounds hWbar_anti hWbar_int hW_riem
 
-/-- Theorem 3.3(c) (Part 2): Exact closed-form single-branch 3D Fabry--Pérot mode-density
-integrals for the resonant box (Eq. (18)), UV-cutoff Lorentzian (Eq. (19)), full-band
-`ω^{-2}` (Eq. (20)), and adjacent Grote--Hynes `a² / (ω² + a²)` weights. -/
+/-- Theorem 3.3(c) (Part 2): Exact closed-form single-branch 3D Fabry--Pérot mode-density integrals
+for the resonant box (Eq. (18)), UV-cutoff Lorentzian (Eq. (19)), full-band `ω^{-2}` (Eq. (20)), and
+adjacent Grote--Hynes `a² / (ω² + a²)` weights, for cutoffs at or above `ω₀`. -/
 theorem thm_3_3c_closed_form_integrals
     (nr I_pol ρ Lz c_light lam_IR : ℝ)
     (hnr : 0 < nr) (hρ : 0 < ρ) (hLz : 0 < Lz) (hc : 0 < c_light) (hlam_IR : 0 < lam_IR) :
@@ -483,11 +494,12 @@ theorem thm_3_3c_closed_form_integrals
 
 /-! ## Proposition 3.4: Escape Scaling Criteria and Constructive Pathways -/
 
-/-- Proposition 3.4(i): Dark equilibrium scaling criteria (Channels A & B): exact `O(ω_k^{-2})`
-decay of the finite-`P` Matsubara weight sum and multimode weighted sum under uniformly
-bounded cavity damping, explicit `N_TS` scaling factor entering planar linear-response bounds,
-fixed-`(M, N_TS)` large-`N` dilution, and the continuous-time non-implication (`w_k(ω_k) = 1/2`
-at `γ = 0`). -/
+/-- Proposition 3.4(i): Dark equilibrium scaling criteria (Channels A & B): upper bounds of order
+`ω_k^{-2}`, at fixed `P`, `β` and `ħ`, for the finite-`P` Matsubara weight sum and the multimode
+weighted sum under uniformly bounded cavity damping and, for the multimode sum, unweighted
+fluctuation sums of at most `C_C N_TS` per mode (the constant grows with `P`), explicit `N_TS`
+scaling factor entering planar linear-response bounds, fixed-`(M, N_TS)` large-`N` dilution, and the
+continuous-time non-implication (`w_k(ω_k) = 1/2` at `γ = 0`). -/
 theorem prop_3_4i_dark_escape_scaling :
     (∀ (P : ℕ) (β hbar ω γ_max : ℝ) (γ f : Fin P → ℝ),
       0 < β → 0 < hbar → 0 < ω → 0 ≤ γ_max →
@@ -517,10 +529,13 @@ theorem prop_3_4i_dark_escape_scaling :
   Proofs.prop_3_4i_dark_escape_scaling
 
 /-- Proposition 3.4(ii): Non-equilibrium macroscopic polariton excitation (Channel C, Eq. (22)):
-classical equilibrium shifted-displacement equipartition `⟨q̃_{c,k}²⟩ = (β ω_k²)⁻¹`,
-`N`-independent positive driving-field second moment under macroscopic `f_exc = Θ(1)` pumping,
-isolated single-donor `O(1/N)` work allocation bound derived from total energy conservation,
-and continuous-thermostat steady-state `O(M/N)` cavity--bath thermal detuning bounds. -/
+classical equilibrium shifted-displacement equipartition `⟨q̃_{c,k}²⟩ = (β ω_k²)⁻¹`, for a driven
+second moment `c_exc f_exc N` (a hypothesis) the value `α c_exc f_exc` of `λ²` times it, with a
+positive lower bound if `α`, `c_exc` and `f_exc` have positive lower bounds, isolated single-donor
+bound `W_inj/(N-1)` on the mean energy per acceptor, given exact energy balance with a nonnegative
+residual energy, and `O(M/N)` upper bounds on the mean molecular heating for two continuous
+thermostats (the one in `T_cav - T_mol` if all `T_{c,k} ≥ T_mol`), given their steady-state energy
+balance as a hypothesis (`steady_state_balance` derives it). -/
 theorem prop_3_4ii_nonequilibrium_escape :
     (∀ β ω M_shift : ℝ, 0 < β → 0 < ω →
       (∫ q : ℝ, (q + M_shift) ^ 2 * Real.exp (-(β * ω ^ 2 / 2) * (q + M_shift) ^ 2)) /
@@ -550,10 +565,13 @@ theorem prop_3_4ii_nonequilibrium_escape :
 
 /-! ## Section 4.3: Companion Analytical Deductions -/
 
-/-- Section 4.3 (Zero-DSE classical condensation lower bound): Restricting the i.i.d.
-classical partition function `Z_t = E_0[exp(t D² / N)]` to the all-positive-well event
-`{q_i > 0 ∀ i}` yields `ln Z_t ≥ N (t a² - ln 2)`, and convexity of `t ↦ ln Z_t` yields
-`χ_D(Ω_R²/2) ≥ max(0, N (a² - 2 ln 2 / Ω_R²))`. -/
+/-- Section 4.3 (Zero-DSE classical condensation lower bound): Let the single-molecule law have
+`μ₀(0,∞) = 1/2` and `∫_{q>0} q dμ₀ = a/2`. Restricting the i.i.d. classical partition function
+`Z_t = E_0[exp(t D² / N)]`, if it is finite, to the all-positive-well event `{q_i > 0 ∀ i}` yields
+`ln Z_t ≥ N (t a² - ln 2)` for `t ≥ 0`. The second part is about any functions `Z` and `χ_D`: if
+`Z_0 = 1`, `Z_t > 0`, `ln Z_t` is convex on `t ≥ 0`, its derivative at `t = Ω_R²/2` is
+`χ_D(Ω_R²/2) ≥ 0`, and the first bound holds there, then
+`χ_D(Ω_R²/2) ≥ max(0, N (a² - 2 ln 2 / Ω_R²))`. The convexity and the derivative are hypotheses. -/
 theorem sec4_3_zero_dse_condensation_lower_bound :
     (∀ (N : ℕ) (μ0 : Measure ℝ) [IsProbabilityMeasure μ0] (t a : ℝ),
       0 < N → 0 ≤ t →
@@ -576,11 +594,11 @@ theorem sec4_3_zero_dse_condensation_lower_bound :
       max 0 ((N : ℝ) * (a ^ 2 - 2 * Real.log 2 / ΩR ^ 2)) ≤ χ_D (ΩR ^ 2 / 2)) :=
   Proofs.sec4_3_zero_dse_condensation_lower_bound
 
-/-- Section 4.3 (Shifted-field reverse-triangle equilibrium consistency bound): Under
-conditional Gaussian equipartition of the shifted cavity coordinate
-`q̃_c = q_c + (Ω_R / (ω_c √N)) D`, the exact Gaussian first absolute moment is
-`√(2 / π) / (ω_c √β)`, and the reverse triangle inequality yields
-`|m_c - (Ω_R / ω_c) m_D| ≤ √(2 / π) / (ω_c √(β N))`. -/
+/-- Section 4.3 (Shifted-field reverse-triangle equilibrium consistency bound): Under conditional
+Gaussian equipartition of the shifted cavity coordinate `q̃_c = q_c + (Ω_R / (ω_c √N)) D`, the exact
+Gaussian first absolute moment is `√(2 / π) / (ω_c √β)`, and the reverse triangle inequality yields
+`|m_c - (Ω_R / ω_c) m_D| ≤ √(2 / π) / (ω_c √(β N))`. The second part assumes that the first absolute
+moment of `q̃_c` on the joint law has the Gaussian value of the first part. -/
 theorem sec4_3_shifted_field_reverse_triangle :
     (∀ β ω_c : ℝ, 0 < β → 0 < ω_c →
       (∫ q : ℝ, |q| * Real.exp (-(β * ω_c ^ 2 / 2) * q ^ 2)) /
@@ -651,11 +669,12 @@ theorem thm_3_1c_product_factorization
 
 /-- Theorem 3.1(c) companion (per-mode reacting-fluctuation summation and common cumulant bound):
 From the per-mode conditional reacting-unit Matsubara fluctuation bound
-`∑_n w_k(ν_n) ⟨‖M_{k,C}^{(n)}‖²⟩_{mat|Q} ≤ C_C N_TS` with `λ_k² = α_k / N`, derives
-integrability and the aggregate mean-action bound `⟨𝒜⟩_{mat|Q} ≤ (β/2) α_max C_C (M N_TS / N)`,
-then deduces the explicit two-regime barrier-shift bound in `M N_TS / N` using a common
-cumulant bound in the upper-tail regime (uniform constants needed for the asymptotic order
-statement). -/
+`∑_n w_k(ν_n) ⟨‖M_{k,C}^{(n)}‖²⟩_{mat|Q} ≤ C_C N_TS` with `λ_k² = α_k / N`, `0 ≤ α_k ≤ α_max`,
+derives integrability and the aggregate mean-action bound
+`⟨𝒜⟩_{mat|Q} ≤ (β/2) α_max C_C (M N_TS / N)`, then deduces the explicit two-regime barrier-shift
+bound in `M N_TS / N` for a sub-Gaussian dressed environment whose law is invariant under
+imaginary-time shifts that rotate each `B_k^{(n)}` by a nontrivial phase, using a common cumulant
+bound in the upper-tail regime (uniform constants needed for the asymptotic order statement). -/
 theorem thm_3_1c_per_mode_scaling
     {Ω_C Ω_env ι : Type*} [MeasurableSpace Ω_C] [MeasurableSpace Ω_env] [Countable ι]
     (μ_R μ_TS : Measure Ω_C) [IsProbabilityMeasure μ_R] [IsProbabilityMeasure μ_TS]

@@ -36,9 +36,9 @@ namespace PFSystem
 variable (S : PFSystem) (β hbar : ℝ) [Fact (0 < β * hbar)]
 
 /-- A realization of the bare matter Euclidean path measure: a probability space of continuous
-closed paths `x(τ)` in configuration space, whose law is invariant under rotation of imaginary time.
-The positive path measure of `Tr e^{-β H_mat}` for distinguishable nuclei (Feynman--Kac) is of this
-kind. No other property of it is used. -/
+closed paths `x(τ)` in configuration space, with measure-preserving maps `rot a` that rotate imaginary
+time. The positive path measure of `Tr e^{-β H_mat}` for distinguishable nuclei (Feynman--Kac) is of
+this kind. No other property of it is used. -/
 structure MatterLoops where
   /-- Sample space of closed paths. -/
   Ω : Type
@@ -59,10 +59,13 @@ structure MatterLoops where
 
 attribute [instance] MatterLoops.mΩ MatterLoops.prob
 
-/-- A realization of the free path measure of the damped cavity modes: independent centered Gaussian
-closed paths `q_k(τ)` in which the Matsubara component `n` has variance
-`1 / (β (ν_n² + |ν_n| γ̂_k(|ν_n|) + ω_k²))`. `loop_bath_identity` proves that this is what remains of
-an undamped mode and its explicit bath after the bath has been integrated out. -/
+/-- A realization of the free path measure of the damped cavity modes by random square-integrable
+closed paths `q_k(τ)`. The laws are those of the smeared coordinates `∫ q_k f` with continuous `f`.
+For a physical system and `β > 0`, each of them is a centered Gaussian with variance
+`∑_n |f^{(n)}|² / (β (ν_n² + |ν_n| γ̂_k(|ν_n|) + ω_k²))`, and those of different modes are
+independent. Values on a null set of times are not constrained, so neither is the law of `q_k(τ)` at a
+single time. `loop_bath_identity` proves that this law is what remains of an undamped mode and its
+explicit bath after the bath has been integrated out. -/
 structure CavityLoops where
   /-- Sample space. -/
   Ω : Type
@@ -83,7 +86,7 @@ structure CavityLoops where
       gaussianReal 0 (Real.toNNReal (∑' n : ℤ, ‖matsubaraCoeff f n‖ ^ 2 /
         (β * (matsubaraFreq β hbar n ^ 2 +
           |matsubaraFreq β hbar n| * S.γhat k |matsubaraFreq β hbar n| + S.ω k ^ 2))))
-  /-- Different cavity modes are independent. -/
+  /-- The smeared coordinates of different cavity modes are independent. -/
   indep : ∀ f : Fin S.M → C(AddCircle (β * hbar), ℝ),
     @iIndepFun Ω (Fin S.M) mΩ (fun _ => ℝ) (fun _ => inferInstance)
       (fun k w => ∫ t, path k w t * f k t ∂AddCircle.haarAddCircle) law
