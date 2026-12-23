@@ -1,6 +1,6 @@
 # Audit notes
 
-- `CLAIM_MAP.tsv` maps 104 Lean theorems to the paper, one per row. 4 further rows name parts of the paper that are not formalized, with the reason.
+- `CLAIM_MAP.tsv` maps 106 Lean theorems to the paper, one per row. 4 further rows name parts of the paper that are not formalized, with the reason.
 - `AUDIT.md` is made by `scripts/audit.py` from Lean's own `#print axioms` reports. Permitted are `propext`, `Classical.choice` and `Quot.sound`.
 - `FROZEN_STATEMENTS_SHA256SUMS` locks the files in `Defs/`, `Paper/Statements.lean` and `../comparator/Challenge.lean`.
 - `PrintAxioms.lean` prints the statement and the axioms of every mapped theorem.

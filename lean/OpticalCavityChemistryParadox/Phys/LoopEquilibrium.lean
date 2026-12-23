@@ -373,7 +373,8 @@ theorem loop_shifted_displacement_mean (hS : S.IsPhysical) (hβ : 0 < β) (hħ :
     mul_zero]
 
 /-- **Theorem 3.1(b), conditioned bound and first inequality of Eq. (8), continuous imaginary
-time.** The hypotheses are those of `loop_free_energy_bound`: `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`,
+time.** In the last inequality the bound `½ C_mat ∑_k α_k` of Eq. (7) stands in place of `ΔF_PF`.
+The hypotheses are those of `loop_free_energy_bound`: `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`,
 and the bound `C_mat N` on the weighted bare dipole fluctuations of every mode. For an event `E` of
 matter paths with positive probability, `-β⁻¹ ln P_mat(E) = F_mat(E) - F_mat`, and
 `-β⁻¹ ln (loopZRatioOn E / loopZRatio) = F_PF(E) - F_PF`. -/

@@ -361,7 +361,7 @@ with friction `γ_m` at temperature `T_mol` and `M` cavity modes with friction `
 a `C²` potential `U` with bounded sublevel sets. Let `ρ` be a stationary
 probability law, meaning `∫ L f dρ = 0` for every compactly supported `C²` test function `f`, with
 finite kinetic second moments. With the kinetic temperatures `k_B T_i = ⟨p_i²/m_i⟩` and
-`k_B T_{c,k} = ⟨p_{c,k}²⟩`, the exact energy balance holds, and the average molecular heating is at most
+`k_B T_{c,k} = ⟨p_{c,k}²⟩`, the exact energy balance holds, and the average heating of the `n` coordinates is at most
 `(M γ_c)/(n γ_m) T_cav`, and at most `(M γ_c)/(n γ_m) (T_cav - T_mol)` when all `T_{c,k} ≥ T_mol`. -/
 theorem steady_state_balance {n M : ℕ} (hn : 0 < n) (m : Fin n → ℝ) (hm : ∀ i, 0 < m i)
     (U : (Fin n ⊕ Fin M → ℝ) → ℝ) (hU : ContDiff ℝ 2 U)

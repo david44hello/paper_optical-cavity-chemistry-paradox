@@ -4,7 +4,7 @@ The paper's link is on the [front page of this repository](https://github.com/da
 
 This folder contains the Lean 4 formalization of Theorem 3.1, Theorem 3.3 and Proposition 3.4 and of two deductions of Section 4.3. Most of the theorems are stated for the objects of the paper: the multimode Pauli–Fierz Hamiltonian with explicit baths, its ring-polymer path integral and its loops in continuous imaginary time, the equations of motion behind the memory kernel, thermal averages in harmonic clusters, and the modes of a planar cavity. The 19 supporting theorems in `Paper/Statements.lean` are mostly about abstract probability spaces and matrices.
 
-All 102 compared theorems use only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). No result from the literature is assumed. Simulations, numerical quadratures, the benchmark tables (Sections 3.4, 4 and 5) and the open questions of Section 7 are not part of the formalization. Eq. (21) and the remarks on frequency disorder and anharmonic coupling in Theorem 3.3(b) are not formalized either.
+All 106 theorems, each of them compared with `../comparator/Challenge.lean`, use only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). No result from the literature is assumed. Simulations, numerical quadratures, the benchmark tables (Sections 3.4, 4 and 5) and the open questions of Section 7 are not part of the formalization. Eq. (21) and the remarks on frequency disorder and anharmonic coupling in Theorem 3.3(b) are not formalized either.
 
 For a theorem-by-theorem reading guide, exact scope boundaries, and verification details, see [WHAT_TO_READ.md](WHAT_TO_READ.md).
 
@@ -20,7 +20,7 @@ For a theorem-by-theorem reading guide, exact scope boundaries, and verification
 A full build from empty needs up to about 4 GiB of memory per module and prints the following final lines on success:
 
 ```text
-Audited 104 distinct declarations across 104 mapped rows (4 unmapped).
+Audited 106 distinct declarations across 106 mapped rows (4 unmapped).
 PASS AUDIT.md matches the permitted axiom reports.
 PASS Build, source scan and mapped declaration audit.
 ```

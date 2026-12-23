@@ -275,8 +275,8 @@ theorem bead_action_average_bound (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < 
 
 /-- **Theorem 3.1(c), conclusion.** Assume `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`, cavity-only
 coupling, a reaction coordinate that depends on the reacting unit only, two centroid windows of
-positive bare weight, a sub-Gaussian environment with constant `C_env`, and the bound `C_C N_TS` on
-the weighted dipole fluctuations of the reacting unit conditioned on each window. If `2 C_env ≤ 1`,
+positive bare weight, a sub-Gaussian environment with constant `C_env`, and the bound `C_C N_TS`, for
+every mode, on the weighted dipole fluctuations of the reacting unit conditioned on each window. If `2 C_env ≤ 1`,
 then `|ΔΔF‡| ≤ ½ α_max C_C M N_TS / N`. If `2 C_env > 1`, assume also in both windows that
 `e^{(2 C_env - 1) 𝒜}` is integrable and `Λ_Q(2 C_env - 1) ≤ C_Λ M N_TS / N`. Then
 `|ΔΔF‡| ≤ (½ α_max C_C + C_Λ) M N_TS / N`. The theorem is about one system. For a family of systems

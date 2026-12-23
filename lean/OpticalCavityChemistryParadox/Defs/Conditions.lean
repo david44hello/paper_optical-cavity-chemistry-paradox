@@ -46,7 +46,7 @@ structure BeadCondensationFamily (C_mat α_max c0 : ℝ) (𝓜 : Set ℝ) where
     ∫ x, ‖(S n).dipMode (P n) k j x‖ ^ 2 ∂(S n).matterLaw (β n) (hbar n) (P n) ≤ C_mat * (S n).N
   /-- Modes whose centroid polarization is constrained. -/
   K : ∀ n, Finset (Fin (S n).M)
-  /-- Width of the centroid window. -/
+  /-- Half-width of the centroid window. -/
   δ : ℕ → ℝ
   ε : ℕ → ℝ
   tendsto_ε : Tendsto ε atTop (nhds 0)
@@ -178,7 +178,7 @@ structure LoopCondensationFamily (C_mat α_max c0 : ℝ) (𝓜 : Set ℝ) where
       C_mat * (S n).N
   /-- Modes whose centroid polarization is constrained. -/
   K : ∀ n, Finset (Fin (S n).M)
-  /-- Width of the centroid window. -/
+  /-- Half-width of the centroid window. -/
   δ : ℕ → ℝ
   ε : ℕ → ℝ
   tendsto_ε : Tendsto ε atTop (nhds 0)

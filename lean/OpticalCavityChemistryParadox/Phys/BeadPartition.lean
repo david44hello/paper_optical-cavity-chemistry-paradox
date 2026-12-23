@@ -513,7 +513,7 @@ private lemma measurable_cavityBathExponent (S : PFSystem) (β hbar : ℝ)
   fun_prop
 
 /-- Integrating out explicit Caldeira--Leggett baths, one per cavity mode, from the ring polymer of
-the full Hamiltonian (1). The result is the cavity ring polymer with the damping kernel
+the full Hamiltonian (1). The result is the ring polymer of matter and cavity with the damping kernel
 `γ̂(ν) = ∑_α c_α² ν/(m_α ω_α² (ω_α² + ν²))`, times a constant that depends only on the baths, `β`,
 `ħ` and `P`. -/
 theorem bead_bath_identity (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)

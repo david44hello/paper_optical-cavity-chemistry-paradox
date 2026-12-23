@@ -67,10 +67,11 @@ theorem loop_subGaussian_of_gaussian (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0
 
 /-- **Theorem 3.1(c), exponential-moment hypothesis for quartic wells, continuous imaginary time.**
 The bare matter law has the Feynman--Kac form `dμ = c e^{-β ∫ V_C(x(t)) dt} dW` with a continuous
-potential `V_C`, a number `c` and a reference measure `W` on loops. Two more numbers are given:
+potential `V_C`, a number `c` and a reference measure `W` on loops. Here `∫ … dt` is the average
+`(βħ)⁻¹ ∫_0^{βħ}` over the imaginary-time circle. Two more numbers are given:
 `J ≥ c ∫ e^{-(β/2) ∫ V_C} dW`, and a lower bound `p₀ > 0` for the probability of the centroid
-window. Let `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`. If `V_C(x) ≥ a |x_C|⁴ - b` and the dipoles grow
-at most linearly, then `Λ_Q(a₀) ≤ K/N` for large `N`, where `K` depends only on `β`, `ħ`, `M`,
+window. Let `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`. If `V_C(x) ≥ a |x_C|⁴ - b` with `a > 0`, and the
+dipoles grow at most linearly, then `Λ_Q(a₀) ≤ K/N` for large `N`, where `K` depends only on `β`, `ħ`, `M`,
 `α_max`, `a₀`, `a`, `b`, `c₁`, `c₀`, `J` and `p₀`. The theorem does not ask that `W` is a product or
 that `V_C` depends on `x_C` only. In the physical case `W` is the product of the free loops of the
 reacting unit and the law of the environment, and `V_C` and `Q` depend on `x_C` only. Then `J` can

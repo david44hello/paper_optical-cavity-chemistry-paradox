@@ -481,10 +481,12 @@ theorem bead_shifted_displacement_mean (S : PFSystem) (hS : S.IsPhysical) (hβ :
 
 /-- **Theorem 3.1(b).** Conditioned on any measurable event of matter paths with positive bare weight,
 in particular on such a window of centroid polarizations, the cavity raises the free energy:
-`F_PF(E) ≥ F_mat(E) + F_{cav,free}`. The first inequality holds for every measurable event, so it
-orders the two measures. If the centroid polarization has densities with respect to one common
-reference measure, they are ordered at almost every value `m` for that measure. That such densities
-exist is neither assumed nor proved here. -/
+`F_PF(E) ≥ F_mat(E) + F_{cav,free}`. The first inequality holds for every measurable event. So the
+unnormalized measure `E ↦ Z_PF(E) / Z_{cav,free}` is at most the bare measure `E ↦ Z_mat(E)`. If the
+centroid polarization has densities for these two measures with respect to one common reference
+measure, the first density is at most the second at almost every value `m` for that measure. That
+such densities exist is neither assumed nor proved here. The two normalized laws need not be
+ordered, because the division by the total weight can raise the probability of an event. -/
 theorem bead_conditioned_bound (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hZ : S.Zmat β hbar P ≠ ∞) (E : Set (Fin P → S.Conf)) (hE : MeasurableSet E) :
     S.ZPFOn β hbar P E ≤ S.ZcavFree β hbar P * S.ZmatOn β hbar P E ∧

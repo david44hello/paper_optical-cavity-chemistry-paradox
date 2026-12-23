@@ -543,8 +543,8 @@ private lemma integral_quadAction_le (hS : S.IsPhysical) (hβ : 0 < β)
 /-- **Theorem 3.1(c), conclusion, continuous imaginary time.** Let `λ_k² = α_k/N` with
 `0 ≤ α_k ≤ α_max`. The paths of `C` and of the environment are independent, the reaction coordinate
 `Q` depends on `C` only, both centroid windows have positive probability, `C_env` is a sub-Gaussian
-constant of the dressed environment, and `C_C N_TS` bounds the weighted dipole fluctuations of `C`
-conditioned on each of the two windows. If `2 C_env ≤ 1`, then `|ΔΔF‡| ≤ ½ α_max C_C M N_TS / N`. If
+constant of the dressed environment, and `C_C N_TS` bounds, for every mode, the weighted dipole
+fluctuations of `C` conditioned on each of the two windows. If `2 C_env ≤ 1`, then `|ΔΔF‡| ≤ ½ α_max C_C M N_TS / N`. If
 `2 C_env > 1`, one more hypothesis is used in both windows: `e^{(2 C_env - 1) 𝒜}` is integrable and
 `Λ_Q(2 C_env - 1) ≤ C_Λ M N_TS / N`. Then `|ΔΔF‡| ≤ (½ α_max C_C + C_Λ) M N_TS / N`. -/
 theorem loop_barrier_scaling (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)

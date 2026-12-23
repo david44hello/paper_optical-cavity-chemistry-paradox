@@ -246,8 +246,8 @@ the cavity, the relative reduction of the transmission coefficient is at most
 `N_TS · C · M_eff[W_FB]/N` with `C = (1 + γ_max/l₀) μ₀² ρ u_max² / (m₀ ε₀ n_r² ω₀²)`. Here `l₀` is
 the root of the bare problem without the cavity. So `C` is the same for every mirror area, every `M`
 and every `N_TS` as long as these parameters are fixed. By `closed_form_limits` the last factor
-tends to `η_FB(ω_UV)`. Passive means here: `χ_j(λ) ≥ 0` and non-increasing, and `λ K_mat(λ)`
-non-decreasing, for `λ > 0`. -/
+tends to `η_FB(ω_UV)` as the mirror area grows, for `ω_UV ≥ ω₀`. Passive means here: `χ_j(λ) ≥ 0`
+and non-increasing, and `λ K_mat(λ)` non-decreasing, for `λ > 0`. -/
 theorem dark_grote_hynes_scaling {M J : ℕ}
     (ω0 c nr L Lz ρ ε0 ωUV m0 μ0 u_max γ_min γ_max ω_ts l0 lGH : ℝ) (N_TS : ℕ)
     (hω0 : 0 < ω0) (hc : 0 < c) (hnr : 0 < nr) (hL : 0 < L) (hLz : 0 < Lz) (hρ : 0 < ρ)
@@ -298,9 +298,10 @@ theorem dark_grote_hynes_scaling {M J : ℕ}
 
 /-- **Proposition 3.4(i), Channels A and B, bare-separatrix dissipation.** The same scaling for the
 dissipation functional of Eq. (16), for modes, couplings and a reacting unit as there, damping rates
-between `γ_min > 0` and `γ_max`, any passive spectators with measurable response, and a fixed well
-separation `q0` in the unit-mass coordinate. If the separation of the unscaled coordinate is fixed
-instead, `q0²` carries another factor `N_TS`. -/
+between `γ_min > 0` and `γ_max`, any passive spectators with measurable response, and a fixed
+distance `q0` from the barrier top to either well, in the unit-mass coordinate. The wells are at
+`±q0`, so their separation is `2 q0`. If this distance is fixed in the unscaled coordinate instead,
+`q0²` carries another factor `N_TS`. -/
 theorem dark_dissipation_scaling {M J : ℕ}
     (ω0 c nr L Lz ρ ε0 ωUV m0 μ0 u_max γ_min γ_max q0 ω_b : ℝ) (N_TS : ℕ)
     (hω0 : 0 < ω0) (hc : 0 < c) (hnr : 0 < nr) (hL : 0 < L) (hLz : 0 < Lz) (hρ : 0 < ρ)

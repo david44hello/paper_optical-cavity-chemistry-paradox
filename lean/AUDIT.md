@@ -1,6 +1,6 @@
 # Kernel axiom audit
 
-Lean reported dependencies for 104 distinct declarations in 104 mapped rows of CLAIM_MAP.tsv. Rows without a declaration: 4.
+Lean reported dependencies for 106 distinct declarations in 106 mapped rows of CLAIM_MAP.tsv. Rows without a declaration: 4.
 
 The permitted kernel axioms are `propext`, `Classical.choice` and `Quot.sound`. CLAIM_MAP.tsv describes the scope of each statement.
 
@@ -28,7 +28,9 @@ The permitted kernel axioms are `propext`, `Classical.choice` and `Quot.sound`. 
 | `OpticalCavityChemistryParadox.bead_matsubara_identity` | 7 | `Classical.choice`, `Quot.sound`, `propext` |
 | `OpticalCavityChemistryParadox.bead_parseval_bound` | 11 | `Classical.choice`, `Quot.sound`, `propext` |
 | `OpticalCavityChemistryParadox.bead_partition_ratio` | 32 | `Classical.choice`, `Quot.sound`, `propext` |
+| `OpticalCavityChemistryParadox.bead_shifted_centroid_first_moment` | 106 | `Classical.choice`, `Quot.sound`, `propext` |
 | `OpticalCavityChemistryParadox.bead_shifted_displacement_mean` | 13 | `Classical.choice`, `Quot.sound`, `propext` |
+| `OpticalCavityChemistryParadox.bead_shifted_field_reverse_triangle` | 107 | `Classical.choice`, `Quot.sound`, `propext` |
 | `OpticalCavityChemistryParadox.block_hadamard_pairing` | 84 | `Classical.choice`, `Quot.sound`, `propext` |
 | `OpticalCavityChemistryParadox.cavityExponent_complete_square` | 5 | `Classical.choice`, `Quot.sound`, `propext` |
 | `OpticalCavityChemistryParadox.cavityLoops_nonempty` | 18 | `Classical.choice`, `Quot.sound`, `propext` |

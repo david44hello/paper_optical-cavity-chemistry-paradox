@@ -856,7 +856,7 @@ theorem ZbathFree_ne_zero_ne_top {M : ℕ} (bath : Fin M → CavityBathMode)
   sorry
 
 /-- Integrating out explicit Caldeira--Leggett baths, one per cavity mode, from the ring polymer of
-the full Hamiltonian (1). The result is the cavity ring polymer with the damping kernel
+the full Hamiltonian (1). The result is the ring polymer of matter and cavity with the damping kernel
 `γ̂(ν) = ∑_α c_α² ν/(m_α ω_α² (ω_α² + ν²))`, times a constant that depends only on the baths, `β`,
 `ħ` and `P`. -/
 theorem bead_bath_identity (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
@@ -932,10 +932,12 @@ theorem bead_shifted_displacement_mean (S : PFSystem) (hS : S.IsPhysical) (hβ :
 
 /-- **Theorem 3.1(b).** Conditioned on any measurable event of matter paths with positive bare weight,
 in particular on such a window of centroid polarizations, the cavity raises the free energy:
-`F_PF(E) ≥ F_mat(E) + F_{cav,free}`. The first inequality holds for every measurable event, so it
-orders the two measures. If the centroid polarization has densities with respect to one common
-reference measure, they are ordered at almost every value `m` for that measure. That such densities
-exist is neither assumed nor proved here. -/
+`F_PF(E) ≥ F_mat(E) + F_{cav,free}`. The first inequality holds for every measurable event. So the
+unnormalized measure `E ↦ Z_PF(E) / Z_{cav,free}` is at most the bare measure `E ↦ Z_mat(E)`. If the
+centroid polarization has densities for these two measures with respect to one common reference
+measure, the first density is at most the second at almost every value `m` for that measure. That
+such densities exist is neither assumed nor proved here. The two normalized laws need not be
+ordered, because the division by the total weight can raise the probability of an event. -/
 theorem bead_conditioned_bound (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
     (hZ : S.Zmat β hbar P ≠ ∞) (E : Set (Fin P → S.Conf)) (hE : MeasurableSet E) :
     S.ZPFOn β hbar P E ≤ S.ZcavFree β hbar P * S.ZmatOn β hbar P E ∧
@@ -1134,8 +1136,8 @@ theorem bead_action_average_bound (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < 
 
 /-- **Theorem 3.1(c), conclusion.** Assume `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`, cavity-only
 coupling, a reaction coordinate that depends on the reacting unit only, two centroid windows of
-positive bare weight, a sub-Gaussian environment with constant `C_env`, and the bound `C_C N_TS` on
-the weighted dipole fluctuations of the reacting unit conditioned on each window. If `2 C_env ≤ 1`,
+positive bare weight, a sub-Gaussian environment with constant `C_env`, and the bound `C_C N_TS`, for
+every mode, on the weighted dipole fluctuations of the reacting unit conditioned on each window. If `2 C_env ≤ 1`,
 then `|ΔΔF‡| ≤ ½ α_max C_C M N_TS / N`. If `2 C_env > 1`, assume also in both windows that
 `e^{(2 C_env - 1) 𝒜}` is integrable and `Λ_Q(2 C_env - 1) ≤ C_Λ M N_TS / N`. Then
 `|ΔΔF‡| ≤ (½ α_max C_C + C_Λ) M N_TS / N`. The theorem is about one system. For a family of systems
@@ -1408,7 +1410,8 @@ theorem loop_shifted_displacement_mean (hS : S.IsPhysical) (hβ : 0 < β) (hħ :
   sorry
 
 /-- **Theorem 3.1(b), conditioned bound and first inequality of Eq. (8), continuous imaginary
-time.** The hypotheses are those of `loop_free_energy_bound`: `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`,
+time.** In the last inequality the bound `½ C_mat ∑_k α_k` of Eq. (7) stands in place of `ΔF_PF`.
+The hypotheses are those of `loop_free_energy_bound`: `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`,
 and the bound `C_mat N` on the weighted bare dipole fluctuations of every mode. For an event `E` of
 matter paths with positive probability, `-β⁻¹ ln P_mat(E) = F_mat(E) - F_mat`, and
 `-β⁻¹ ln (loopZRatioOn E / loopZRatio) = F_PF(E) - F_PF`. -/
@@ -1544,8 +1547,8 @@ theorem loop_barrier_bound (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
 /-- **Theorem 3.1(c), conclusion, continuous imaginary time.** Let `λ_k² = α_k/N` with
 `0 ≤ α_k ≤ α_max`. The paths of `C` and of the environment are independent, the reaction coordinate
 `Q` depends on `C` only, both centroid windows have positive probability, `C_env` is a sub-Gaussian
-constant of the dressed environment, and `C_C N_TS` bounds the weighted dipole fluctuations of `C`
-conditioned on each of the two windows. If `2 C_env ≤ 1`, then `|ΔΔF‡| ≤ ½ α_max C_C M N_TS / N`. If
+constant of the dressed environment, and `C_C N_TS` bounds, for every mode, the weighted dipole
+fluctuations of `C` conditioned on each of the two windows. If `2 C_env ≤ 1`, then `|ΔΔF‡| ≤ ½ α_max C_C M N_TS / N`. If
 `2 C_env > 1`, one more hypothesis is used in both windows: `e^{(2 C_env - 1) 𝒜}` is integrable and
 `Λ_Q(2 C_env - 1) ≤ C_Λ M N_TS / N`. Then `|ΔΔF‡| ≤ (½ α_max C_C + C_Λ) M N_TS / N`. -/
 theorem loop_barrier_scaling (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
@@ -1616,10 +1619,11 @@ theorem loop_subGaussian_of_gaussian (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0
 
 /-- **Theorem 3.1(c), exponential-moment hypothesis for quartic wells, continuous imaginary time.**
 The bare matter law has the Feynman--Kac form `dμ = c e^{-β ∫ V_C(x(t)) dt} dW` with a continuous
-potential `V_C`, a number `c` and a reference measure `W` on loops. Two more numbers are given:
+potential `V_C`, a number `c` and a reference measure `W` on loops. Here `∫ … dt` is the average
+`(βħ)⁻¹ ∫_0^{βħ}` over the imaginary-time circle. Two more numbers are given:
 `J ≥ c ∫ e^{-(β/2) ∫ V_C} dW`, and a lower bound `p₀ > 0` for the probability of the centroid
-window. Let `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`. If `V_C(x) ≥ a |x_C|⁴ - b` and the dipoles grow
-at most linearly, then `Λ_Q(a₀) ≤ K/N` for large `N`, where `K` depends only on `β`, `ħ`, `M`,
+window. Let `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`. If `V_C(x) ≥ a |x_C|⁴ - b` with `a > 0`, and the
+dipoles grow at most linearly, then `Λ_Q(a₀) ≤ K/N` for large `N`, where `K` depends only on `β`, `ħ`, `M`,
 `α_max`, `a₀`, `a`, `b`, `c₁`, `c₀`, `J` and `p₀`. The theorem does not ask that `W` is a product or
 that `V_C` depends on `x_C` only. In the physical case `W` is the product of the free loops of the
 reacting unit and the law of the environment, and `V_C` and `Q` depend on `x_C` only. Then `J` can
@@ -2078,8 +2082,8 @@ the cavity, the relative reduction of the transmission coefficient is at most
 `N_TS · C · M_eff[W_FB]/N` with `C = (1 + γ_max/l₀) μ₀² ρ u_max² / (m₀ ε₀ n_r² ω₀²)`. Here `l₀` is
 the root of the bare problem without the cavity. So `C` is the same for every mirror area, every `M`
 and every `N_TS` as long as these parameters are fixed. By `closed_form_limits` the last factor
-tends to `η_FB(ω_UV)`. Passive means here: `χ_j(λ) ≥ 0` and non-increasing, and `λ K_mat(λ)`
-non-decreasing, for `λ > 0`. -/
+tends to `η_FB(ω_UV)` as the mirror area grows, for `ω_UV ≥ ω₀`. Passive means here: `χ_j(λ) ≥ 0`
+and non-increasing, and `λ K_mat(λ)` non-decreasing, for `λ > 0`. -/
 theorem dark_grote_hynes_scaling {M J : ℕ}
     (ω0 c nr L Lz ρ ε0 ωUV m0 μ0 u_max γ_min γ_max ω_ts l0 lGH : ℝ) (N_TS : ℕ)
     (hω0 : 0 < ω0) (hc : 0 < c) (hnr : 0 < nr) (hL : 0 < L) (hLz : 0 < Lz) (hρ : 0 < ρ)
@@ -2108,9 +2112,10 @@ theorem dark_grote_hynes_scaling {M J : ℕ}
 
 /-- **Proposition 3.4(i), Channels A and B, bare-separatrix dissipation.** The same scaling for the
 dissipation functional of Eq. (16), for modes, couplings and a reacting unit as there, damping rates
-between `γ_min > 0` and `γ_max`, any passive spectators with measurable response, and a fixed well
-separation `q0` in the unit-mass coordinate. If the separation of the unscaled coordinate is fixed
-instead, `q0²` carries another factor `N_TS`. -/
+between `γ_min > 0` and `γ_max`, any passive spectators with measurable response, and a fixed
+distance `q0` from the barrier top to either well, in the unit-mass coordinate. The wells are at
+`±q0`, so their separation is `2 q0`. If this distance is fixed in the unscaled coordinate instead,
+`q0²` carries another factor `N_TS`. -/
 theorem dark_dissipation_scaling {M J : ℕ}
     (ω0 c nr L Lz ρ ε0 ωUV m0 μ0 u_max γ_min γ_max q0 ω_b : ℝ) (N_TS : ℕ)
     (hω0 : 0 < ω0) (hc : 0 < c) (hnr : 0 < nr) (hL : 0 < L) (hLz : 0 < Lz) (hρ : 0 < ρ)
@@ -2233,7 +2238,7 @@ with friction `γ_m` at temperature `T_mol` and `M` cavity modes with friction `
 a `C²` potential `U` with bounded sublevel sets. Let `ρ` be a stationary
 probability law, meaning `∫ L f dρ = 0` for every compactly supported `C²` test function `f`, with
 finite kinetic second moments. With the kinetic temperatures `k_B T_i = ⟨p_i²/m_i⟩` and
-`k_B T_{c,k} = ⟨p_{c,k}²⟩`, the exact energy balance holds, and the average molecular heating is at most
+`k_B T_{c,k} = ⟨p_{c,k}²⟩`, the exact energy balance holds, and the average heating of the `n` coordinates is at most
 `(M γ_c)/(n γ_m) T_cav`, and at most `(M γ_c)/(n γ_m) (T_cav - T_mol)` when all `T_{c,k} ≥ T_mol`. -/
 theorem steady_state_balance {n M : ℕ} (hn : 0 < n) (m : Fin n → ℝ) (hm : ∀ i, 0 < m i)
     (U : (Fin n ⊕ Fin M → ℝ) → ℝ) (hU : ContDiff ℝ 2 U)
@@ -2250,6 +2255,93 @@ theorem steady_state_balance {n M : ℕ} (hn : 0 < n) (m : Fin n → ℝ) (hm : 
       (1 / (n : ℝ)) * ∑ i, (T i - T_mol) ≤ M * γ_c / (n * γ_m) * T_cav ∧
       ((∀ k, T_mol ≤ Tc k) →
         (1 / (n : ℝ)) * ∑ i, (T i - T_mol) ≤ M * γ_c / (n * γ_m) * (T_cav - T_mol)) := by
+  sorry
+
+end
+
+section
+
+open scoped BigOperators ENNReal
+open MeasureTheory ProbabilityTheory PFSystem
+
+/-- **Theorem 3.1(c), cavity-only coupling in continuous imaginary time.** Let the bare matter law
+have the Feynman--Kac form `dμ = c e^{-β ∫ V(x(t)) dt} dW`, where under the reference measure `W`
+the pair of the paths of `C` and of the environment has a product measure. If `V = V_C + V_env` with
+continuous `V_C`, `V_env` that depend on the coordinates of `C` and of the environment only, then
+both paths are independent under `μ`. -/
+theorem cavityOnlyCoupling_of_feynmanKac {S : PFSystem} {β hbar : ℝ} [Fact (0 < β * hbar)]
+    (X : S.MatterLoops β hbar) (C : Finset (Fin S.N)) {VC VE : S.Conf → ℝ} (hVC : Continuous VC)
+    (hVE : Continuous VE) (hC : DependsOn VC (C : Set (Fin S.N)))
+    (hE : DependsOn VE ((C : Set (Fin S.N))ᶜ)) (hV : ∀ x, S.V x = VC x + VE x) (W : Measure X.Ω)
+    (WC : Measure ((i : {i : Fin S.N // i ∈ C}) → AddCircle (β * hbar) → Fin (S.d i) → ℝ))
+    (WE : Measure ((i : {i : Fin S.N // i ∈ Cᶜ}) → AddCircle (β * hbar) → Fin (S.d i) → ℝ))
+    [SFinite WC] [SFinite WE]
+    (hW : W.map (fun w => (X.pathOn C w, X.pathOn Cᶜ w)) = WC.prod WE)
+    (c : ℝ≥0∞) (hlaw : X.law = c • W.withDensity fun w =>
+      ENNReal.ofReal (Real.exp (-β * ∫ t, S.V (X.path w t) ∂AddCircle.haarAddCircle))) :
+    X.CavityOnlyCoupling C := by
+  sorry
+
+end
+
+section
+
+open scoped BigOperators
+open MeasureTheory ProbabilityTheory
+
+-- `ℝ` has its norm structure on two equal paths. In this section Lean takes the same one as in the library.
+attribute [-instance] InnerProductSpace.toNormedSpace
+
+/-- **Section 4.3, zero-DSE lower bound for the susceptibility.** Let `μ₀(0,∞) = 1/2`,
+`∫_{q>0} q dμ₀ = a/2`, and let `Z_t = E_0[exp(t D²/N)]` with `D = ∑ q_i` be finite for all `t ≥ 0`.
+Then `ln Z_t` is convex on `t ≥ 0`, its derivative at `t > 0` is `χ_D(t) = E_t[D²]/N`, and
+`χ_D(Ω_R²/2) ≥ max(0, N (a² - 2 ln 2 / Ω_R²))`. -/
+theorem zero_dse_susceptibility_bound (N : ℕ) (hN : 0 < N) (μ0 : Measure ℝ)
+    [IsProbabilityMeasure μ0] (a ΩR : ℝ) (hΩ : 0 < ΩR)
+    (hhalf : μ0 (Set.Ioi (0 : ℝ)) = ENNReal.ofReal (1 / 2 : ℝ))
+    (ha : (∫ q in Set.Ioi (0 : ℝ), q ∂μ0) = a / 2)
+    (hq : IntegrableOn (fun q : ℝ => q) (Set.Ioi (0 : ℝ)) μ0)
+    (hZ : ∀ t : ℝ, 0 ≤ t →
+      Integrable (fun x : Fin N → ℝ => Real.exp (t * (∑ i, x i) ^ 2 / (N : ℝ)))
+        (Measure.pi fun _ : Fin N => μ0)) :
+    let P : Measure (Fin N → ℝ) := Measure.pi fun _ => μ0
+    let Z : ℝ → ℝ := fun t => ∫ x, Real.exp (t * (∑ i, x i) ^ 2 / (N : ℝ)) ∂P
+    let χ : ℝ → ℝ := fun t =>
+      (∫ x, (∑ i, x i) ^ 2 / (N : ℝ) * Real.exp (t * (∑ i, x i) ^ 2 / (N : ℝ)) ∂P) / Z t
+    ConvexOn ℝ (Set.Ici (0 : ℝ)) (fun t => Real.log (Z t)) ∧
+      (∀ t : ℝ, 0 < t → HasDerivAt (fun s => Real.log (Z s)) (χ t) t) ∧
+      max 0 ((N : ℝ) * (a ^ 2 - 2 * Real.log 2 / ΩR ^ 2)) ≤ χ (ΩR ^ 2 / 2) := by
+  sorry
+
+end
+
+section
+
+open scoped BigOperators ENNReal
+open MeasureTheory Filter
+
+variable {β hbar : ℝ} {P : ℕ} [NeZero P]
+
+/-- **Section 4.3, first absolute moment.** In the full equilibrium of `P` beads the centroid of the shifted cavity displacement
+`q_k + (λ_k/ω_k) M_k` has the first absolute moment `√(2/π) / (ω_k √β)` of its Gaussian law. -/
+theorem bead_shifted_centroid_first_moment (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
+    (hZ0 : S.Zmat β hbar P ≠ 0) (hZ : S.Zmat β hbar P ≠ ∞) (k : Fin S.M) :
+    Integrable (fun z => |(P : ℝ)⁻¹ * ∑ s, (z.2 s k + S.lam k / S.ω k * S.dip k (z.1 s))|) (S.pfLaw β hbar P) ∧
+      ∫ z, |(P : ℝ)⁻¹ * ∑ s, (z.2 s k + S.lam k / S.ω k * S.dip k (z.1 s))| ∂S.pfLaw β hbar P =
+        Real.sqrt (2 / Real.pi) / (S.ω k * Real.sqrt β) := by
+  sorry
+
+/-- **Section 4.3, reverse triangle bound in equilibrium.** Let `λ_k = Ω_R/√N`, let `m_c` be the mean of `|q̄_k|/√N` and `m_D` the
+mean of the absolute centroid polarization per molecule, both in the full equilibrium of `P` beads. If the dipoles are integrable,
+then `|m_c - (Ω_R/ω_k) m_D| ≤ √(2/π) / (ω_k √(β N))`. Without dipole self-energy, `hZ` and `hint` refer to the changed potential,
+not to the bare matter. -/
+theorem bead_shifted_field_reverse_triangle (S : PFSystem) (hS : S.IsPhysical) (hβ : 0 < β) (hħ : 0 < hbar)
+    (hZ0 : S.Zmat β hbar P ≠ 0) (hZ : S.Zmat β hbar P ≠ ∞) (k : Fin S.M)
+    (hint : ∀ s, Integrable (fun x => S.dip k (x s)) (S.matterLaw β hbar P))
+    (hN : 0 < S.N) {ΩR : ℝ} (hΩ : 0 ≤ ΩR) (hlam : S.lam k = ΩR / Real.sqrt (S.N : ℝ)) :
+    |(∫ z, |(P : ℝ)⁻¹ * ∑ s, z.2 s k| ∂S.pfLaw β hbar P) / Real.sqrt (S.N : ℝ) -
+        ΩR / S.ω k * ∫ z, |S.centroidPolarization P k z.1| ∂S.pfLaw β hbar P| ≤
+      Real.sqrt (2 / Real.pi) / (S.ω k * Real.sqrt (β * (S.N : ℝ))) := by
   sorry
 
 end
