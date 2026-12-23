@@ -66,13 +66,13 @@
 \begin{abstract}
 A decade-long paradox divides polaritonic chemistry: optical microcavity experiments have reported large modifications of ground-state chemical reaction rates under vibrational strong coupling (VSC) in the dark, whereas independent high-precision replications find null effects and single-molecule coupling vanishes as $1/\sqrt{N}$ at fixed collective Rabi splitting $\OmR \sim g\sqrt{N}$. Starting from the untruncated, gauge-invariant $N$-molecule, $M$-mode dispersive Pauli--Fierz Hamiltonian with full dipole self-energy (DSE), anharmonic reaction potentials, disorder, and explicit thermal baths, we establish a unified mathematical and computational framework clarifying this paradox within the nuclear Pauli--Fierz model. First, we prove exact multimode classical equilibrium invariance, derive the non-negative nuclear Matsubara effective action enforcing $0 \le \Delta F_{\PF} \le O(M)$---ruling out extensive centroid-polarization condensation at any fixed nonzero $m$ when $M = o(N)$ (and for $|m| > \sqrt{C_{\mathrm{mat}}\bar{\alpha}\eta/(2c_0)}$ at fixed intensive $\eta = M/N$, under uniform bare-basin stability) without extra conditioned fluctuation assumptions---and establish a non-perturbative two-sided $O(M\NTS / N)$ bound on quantum centroid barrier shifts for cavity-coupled reacting units ($V_{\mathrm{int}}(\mathbf{x}_{\mathcal{C}},\mathbf{x}_{\mathrm{env}})=0$, under explicit reacting-unit fluctuation and dressed-environment sub-Gaussian/exponential-moment hypotheses) even in polar, non-centrosymmetric liquids. Second, under cavity-only reaction--spectator coupling and independent passive linear-response spectators with Markovian cavity damping, we derive an exact $M\times M$ matrix Dyson equation, prove global (arbitrary-$\OmR$) Grote--Hynes upper bounds (by Loewner monotonicity) and an exact-constant global bound on the bare-separatrix Pollak--Grabert--H\"anggi (PGH) dissipation functional (by frequency-domain matrix accretivity), yielding explicit $\omega_k^{-2}$-weighted mode-density factors alongside idealized 3D Fabry--P\'erot continuum integrals ($\etaFP^{\mathrm{box}} \sim 5.6\times 10^{-13}\text{--}2.6\times 10^{-11}$), analyze rank-1 uniform-coupling mutual screening vs.\ full-rank orthogonal modes, and prove why stiffening difference-squared static dipolar alignment (Kirkwood $g_K$) leaves collective oscillator strength invariant in identical harmonic clusters. Third, we formulate escape criteria and demonstrate three constructive $\Theta(1)$ channels: sub-wavelength nanophotonic confinement, concerted multi-dipole transition states ($\NTS \gg 1$), and macroscopic non-equilibrium polariton excitation ($f_{\mathrm{exc}} = \Theta(1)$). Double-precision classical and explicit-photon ring-polymer cavity molecular dynamics test these scaling laws across $4.8$ decades of direct simulation ($N = 1$ to $65{,}536$ molecules, $M = 1$ to $1{,}024$ modes, $P = 1$ to $32$ beads)---corroborated by an independent implementation, two-start condensation checks, Boltzmann-equilibrated fixed-window non-equilibrium controls, and eighteen published experimental and design benchmarks mapped across twelve orders of magnitude in $\Meff/N$.\footnotemark[2]
 \end{abstract}
-{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://mathpreprints.org/WBSHX.TVBPW}{mathpreprints.org/WBSHX.TVBPW} master record and \href{https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/main/timestamps}{timestamp proofs} on GitHub):
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/WBSHX.TVBPW}{mathpreprints.org/WBSHX.TVBPW} and \href{https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.1pt,itemsep=0.05pt,parsep=0pt,partopsep=0pt]\raggedright
-\item \textbf{2026-12-20, 10:28 UTC} --- v1: Zenodo \href{https://doi.org/10.5281/zenodo.25446899}{doi:10.5281/zenodo.25446899} and GitHub \href{https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/v1}{tag v1} (PDF, \LaTeX{} source, and replay archive).
-\item \textbf{2026-12-22, 09:11 UTC} --- v2 (GitHub): \href{https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/v2}{tag v2} (Lean~4 formalization added; mathematics unchanged).
-\item \textbf{2026-12-22, 09:13 UTC} --- v2 (Zenodo \& MathPreprints): \href{https://doi.org/10.5281/zenodo.25519898}{doi:10.5281/zenodo.25519898} (latest: \href{https://doi.org/10.5281/zenodo.25446898}{doi:10.5281/zenodo.25446898} and \href{https://mathpreprints.org/WBSHX.TVBPW/mv2/}{MathPreprints mv2}).
+\item \textbf{2026-12-20, 10:28 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25446899}{doi:10.5281/zenodo.25446899} (latest \href{https://doi.org/10.5281/zenodo.25446898}{25446898}) \textperiodcentered{} \href{https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/v1}{GitHub v1}
+\item \textbf{2026-12-22, 09:27 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25519898}{doi:10.5281/zenodo.25519898} \textperiodcentered{} \href{https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://mathpreprints.org/WBSHX.TVBPW/mv2/}{mv2}
+\item \textbf{2026-12-23, 10:55 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25556454}{doi:10.5281/zenodo.25556454} \textperiodcentered{} \href{https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/v3}{GitHub v3}
 \end{itemize}}}
-{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}). All 102 checked statements (Theorem~\ref{thm:eq}, Theorem~\ref{thm:dyn}, Proposition~\ref{prop:escape}, and both Section~4.3 analytical deductions) are proved unconditionally using only Lean's three standard axioms. No result from the literature and no step of the paper is assumed for the finite-oscillator baths of Equation~\eqref{eq:HPF}. The numerical Fabry--P\'erot ranges in the abstract and Theorem~\ref{thm:dyn}(c), Equation~(21), two remarks in Theorem~\ref{thm:dyn}(b) (frequency disorder and anharmonic coupling), and all simulations and 18 experimental benchmarks (including order-one attainment in channels~A and~B) are not formalized in Lean. Statement conventions: in continuous imaginary time the partition function is defined directly by the path integral (Feynman--Kac as background), conditioning uses positive-probability windows, the single-donor bound assumes a uniform-in-$N$ positive-definiteness margin, Equation~(22) takes the stated second-moment growth as a hypothesis, and steady-state balance assumes a stationary law with finite kinetic energy.}}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/v3/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}; Palomar entry for 24 of the statements: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000096&version=1}). The 106 compared statements (Theorem~\ref{thm:eq}, Theorem~\ref{thm:dyn}, Proposition~\ref{prop:escape}, and both Section~4.3 analytical deductions) are proved under their stated hypotheses using only Lean's three standard axioms. No result from the literature is assumed. Five statements take a step of the paper as a hypothesis, and other statements among the 106 prove these steps: the independence of the paths of the reacting unit and of its environment in Theorem~\ref{thm:eq}(c), for a Feynman--Kac law whose reference measure is a product; the convexity and the derivative of $\ln Z_t$ in Section~4.3, if $Z_t$ is finite for all $t \ge 0$; and the first absolute moment of the centroid of the shifted cavity coordinate in Section~4.3, in the full equilibrium with any number of beads. The same value of this moment for a trapped polarized state is not proved in Lean. The numerical Fabry--P\'erot ranges in the abstract and Theorem~\ref{thm:dyn}(c), Equation~(21), two remarks in Theorem~\ref{thm:dyn}(b) (frequency disorder and anharmonic coupling), and all simulations and 18 experimental benchmarks (including order-one attainment in channels~A and~B) are not formalized in Lean. Statement conventions: in continuous imaginary time the partition function is defined directly by the path integral (Feynman--Kac as background), the dipoles and the reaction coordinate are continuous functions there, conditioning uses positive-probability windows, the quartic-well remark in Theorem~\ref{thm:eq}(c) assumes, in continuous imaginary time, that the isolated reacting unit has a finite partition function at half its potential, the single-donor bound assumes a uniform-in-$N$ positive-definiteness margin, Equation~(22) takes the stated second-moment growth as a hypothesis, the quantum second moment of an uncoupled mode is averaged over imaginary time, and steady-state balance assumes a $C^2$ potential with bounded sublevel sets and a stationary law with finite kinetic energy.}}
 
 \section{Introduction}\label{sec:intro}
 
@@ -210,7 +210,7 @@ where $\lambda_0 \equiv \lambda_{\mathrm{GH},0} > 0$, proving explicit $\omega_k
 \begin{equation}\label{eq:pgh_accretive}
 0 \le \operatorname{Re}\hat{K}_{\mathrm{cav,eff}}^{(\mathcal{C})}(-i\omega) \le \frac{1}{M_{\mathcal{C}}}\sum_{k=1}^M v_{\mathcal{C},k}^2 \,\frac{\gamma_{c,k}^2 + \omega^2}{\gamma_{c,k}\omega_k^2} \qquad \forall\,\omega > 0.
 \end{equation}
-Integrating~\eqref{eq:pgh_accretive} against the uncoupled mass-weighted quartic separatrix velocity transform in the unit-mass coordinate $\tilde{Q}_{\mathcal{C}} = \sqrt{M_{\mathcal{C}}}\,Q_{\mathcal{C}}$ with potential $V(\tilde{Q}_{\mathcal{C}}) = E_b(\tilde{Q}_{\mathcal{C}}^2 - \tilde{q}_0^2)^2$ at $\tilde{q}_0 = 1$ (where $\tilde{Q}_{\mathrm{sep}}(t) = \sqrt{2}\operatorname{sech}(\omega_b t)$ is the standard PGH homoclinic barrier-top bounce trajectory at $E = V(0) = E_b$, carrying an overall $\tilde{q}_0^2 = M_{\mathcal{C}} q_0^2$ factor if the unscaled coordinate $Q_{\mathcal{C}}$ has fixed well separation $q_0$), $|\tilde{v}_{\mathrm{sep},0}(\omega)|^2 = 2\pi^2\omega^2/[\omega_b^2\cosh^2(\pi\omega/(2\omega_b))]$, yields the exact-constant global upper bound on the bare-separatrix dissipation functional
+Integrating~\eqref{eq:pgh_accretive} against the uncoupled mass-weighted quartic separatrix velocity transform in the unit-mass coordinate $\tilde{Q}_{\mathcal{C}} = \sqrt{M_{\mathcal{C}}}\,Q_{\mathcal{C}}$ with potential $V(\tilde{Q}_{\mathcal{C}}) = E_b(\tilde{Q}_{\mathcal{C}}^2 - \tilde{q}_0^2)^2$ at $\tilde{q}_0 = 1$ (where $\tilde{Q}_{\mathrm{sep}}(t) = \sqrt{2}\operatorname{sech}(\omega_b t)$ is the standard PGH homoclinic barrier-top bounce trajectory at $E = V(0) = E_b$, carrying an overall $\tilde{q}_0^2 = M_{\mathcal{C}} q_0^2$ factor if the wells of the unscaled coordinate $Q_{\mathcal{C}}$ stay at $\pm q_0$), $|\tilde{v}_{\mathrm{sep},0}(\omega)|^2 = 2\pi^2\omega^2/[\omega_b^2\cosh^2(\pi\omega/(2\omega_b))]$, yields the exact-constant global upper bound on the bare-separatrix dissipation functional
 \begin{equation}\label{eq:pgh_global}
 0 \le \delta E_{\mathrm{cav}}^{(0)} \equiv \frac{1}{\pi}\int_0^\infty |\tilde{v}_{\mathrm{sep},0}(\omega)|^2 \operatorname{Re}\hat{K}_{\mathrm{cav,eff}}^{(\mathcal{C})}(-i\omega)\,\dd\omega \le \sum_{k=1}^M \frac{v_{\mathcal{C},k}^2}{M_{\mathcal{C}}\omega_k^2}\!\left(\frac{4}{3}\omega_b\gamma_{c,k} + \frac{28}{15}\frac{\omega_b^3}{\gamma_{c,k}}\right).
 \end{equation}
@@ -228,7 +228,7 @@ Evaluating~\eqref{eq:etaFP_gen} for (i) the resonant top-hat window $W_{\mathrm{
 \etaFP^{\mathrm{FB}}(\omega_{\mathrm{UV}}) &= \frac{4\pi n_r^2 \mathcal{I}_{\mathrm{pol}}}{\rho L_z \lambda_{\mathrm{IR}}^2}\ln\!\left(\frac{\omega_{\mathrm{UV}}}{\omega_0}\right), \label{eq:etaFP_fb}\\
 &\quad \left(\text{and }\frac{2\pi n_r^2 \mathcal{I}_{\mathrm{pol}}}{\rho L_z \lambda_{\mathrm{IR}}^2}\frac{a^2}{\omega_0^2}\ln\!\frac{\omega_{\mathrm{UV}}^2+a^2}{\omega_0^2+a^2}\text{ for }W_{\mathrm{GH}}(\omega)=\frac{a^2}{\omega^2+a^2}\mathbf{1}_{[\omega_0,\omega_{\mathrm{UV}}]},\; a^2=\lambda_0^2+\lambda_0\gamma_{\max}\right), \notag
 \end{align}
-where $\mathcal{I}_{\mathrm{pol}} = 1$ for two transverse polarizations with unit spatial mean-square mode profile ($u_k(\mathbf{r}) = \sqrt{2}\sin(n_z\pi z/L_z)\,\mathrm{Re}/\mathrm{Im}[\sqrt{2}e^{i\mathbf{k}_\parallel\cdot\mathbf{r}_\parallel}]$ so $V^{-1}\int |u_k|^2\,\dd^3 r = 1$) per idealized single resonant longitudinal branch whose lower edge is matched to $\omega_0$. (In real metallic/dielectric cavities, mirror penetration phases and optical-length offsets shift the ideal-PEC index $m_0 = 2 n_r L_z/\lambda_{\mathrm{IR}}$ relative to the nominal longitudinal order, so Eqs.~\eqref{eq:etaFP_box}--\eqref{eq:etaFP_fb} serve as idealized single-branch geometric mode-density estimates accurate to an $O(1)$ cavity-mode-index factor.) Across the planar liquid mid-IR Fabry--P\'erot benchmarks (Table~\ref{tab:exp}), these geometric factors are $\etaFP^{\mathrm{box}}(\Delta\omega=\OmR) \in [5.6\times 10^{-13}, 2.6\times 10^{-11}]$ (dark FP: $[5.6\times 10^{-13}, 9.4\times 10^{-12}]$) and single-branch $\etaFP^{\mathrm{FB}}(100\omega_0) \in [3.2\times 10^{-11}, 5.9\times 10^{-9}]$ (dark FP: $\le 8.5\times 10^{-10}$), while summing all positive ideal-PEC longitudinal branches $j = 1,\dots,\lfloor 100 m_0\rfloor$ without subtracting the free-space continuum yields $\frac{4\pi n_r^2}{\rho L_z\lambda_{\mathrm{IR}}^2}\sum_{j=1}^{\lfloor 100 m_0\rfloor}\ln(100 m_0/j) \le 9.13\times 10^{-8}$ (exact $9.122\times 10^{-8}$) across dark FP benchmarks. In Eqs.~\eqref{eq:dyn_bound} and~\eqref{eq:pgh_global}, these geometric mode-density factors enter multiplied by reaction-specific dimensionless dynamical prefactors (depending on $\OmR, \omega_b, \gamma_m, \gamma_c$, plus a turnover conversion for PGH rates) rather than serving as prefactor-free kinetic ceilings.
+where $\mathcal{I}_{\mathrm{pol}} = 1$ for two transverse polarizations with unit spatial mean-square mode profile ($u_k(\mathbf{r}) = \sqrt{2}\sin(n_z\pi z/L_z)\,\mathrm{Re}/\mathrm{Im}[\sqrt{2}e^{i\mathbf{k}_\parallel\cdot\mathbf{r}_\parallel}]$ so $V^{-1}\int |u_k|^2\,\dd^3 r = 1$) per idealized single resonant longitudinal branch whose lower edge is matched to $\omega_0$. (In real metallic/dielectric cavities, mirror penetration phases and optical-length offsets shift the ideal-PEC index $m_0 = 2 n_r L_z/\lambda_{\mathrm{IR}}$ relative to the nominal longitudinal order, so Eqs.~\eqref{eq:etaFP_box}--\eqref{eq:etaFP_fb} serve as idealized single-branch geometric mode-density estimates accurate to an $O(1)$ cavity-mode-index factor.) Across the planar liquid mid-IR Fabry--P\'erot benchmarks (Table~\ref{tab:exp}), these geometric factors are $\etaFP^{\mathrm{box}}(\Delta\omega=\OmR) \in [5.6\times 10^{-13}, 2.6\times 10^{-11}]$ (dark FP: $[5.6\times 10^{-13}, 9.4\times 10^{-12}]$) and single-branch $\etaFP^{\mathrm{FB}}(100\omega_0) \in [3.2\times 10^{-11}, 5.6\times 10^{-9}]$ (dark FP: $\le 8.5\times 10^{-10}$), while summing all positive ideal-PEC longitudinal branches $j = 1,\dots,\lfloor 100 m_0\rfloor$ without subtracting the free-space continuum yields $\frac{4\pi n_r^2}{\rho L_z\lambda_{\mathrm{IR}}^2}\sum_{j=1}^{\lfloor 100 m_0\rfloor}\ln(100 m_0/j) \le 9.13\times 10^{-8}$ (exact $9.122\times 10^{-8}$) across dark FP benchmarks. In Eqs.~\eqref{eq:dyn_bound} and~\eqref{eq:pgh_global}, these geometric mode-density factors enter multiplied by reaction-specific dimensionless dynamical prefactors (depending on $\OmR, \omega_b, \gamma_m, \gamma_c$, plus a turnover conversion for PGH rates) rather than serving as prefactor-free kinetic ceilings.
 \end{enumerate}
 \end{theorem}
 
@@ -258,7 +258,7 @@ Calibrated in our quartic ED simulations over $N/M \le 64$ (Section~\ref{sec:sui
 \begin{equation}\label{eq:escapeC}
 \lambda_k^2 \langle \tilde{q}_{c,k}^2\rangle_{\mathrm{neq}} \propto \frac{1}{N} \cdot (f_{\mathrm{exc}} N) = \Theta(f_{\mathrm{exc}}) = \Theta(1) \quad \text{as } N \to \infty,
 \end{equation}
-whose kinetic effect depends on spectral overlap, excitation lifetime, and reaction coupling (Section~\ref{sec:suite4}). By contrast, for an isolated ($0$-thermostat) single-donor hot excitation ($f_{\mathrm{exc}} = 1/N$) injecting $W_{\mathrm{inj}} = O(1)$ total work, total-energy conservation bounds the \emph{injected work allocated per acceptor} by $W_{\mathrm{inj}}/(N-1) = O(1/N)$ (and bounds the acceptor energy excess by $O(1/N)$ in an isolated strictly harmonic positive-definite full-DSE system initialized at zero temperature or thermal equilibrium with localized donor work injection, even though structured multimode pairings such as block-Hadamard $U=[H,H]$ with $M=N/2$ can concentrate energy into a single paired acceptor while keeping the ensemble average $O(1/N)$). For general asymmetric anharmonic molecules or thermostatted dynamics, transient redistribution of thermal energy between bare molecular, photonic, and bath subsystems can shift bare acceptor energy $\Delta\langle\bar{h}(t)\rangle$ over short finite times beyond $W_{\mathrm{inj}}/N$ without additional symmetry or harmonicity hypotheses; accordingly, our finite-window single-donor double-well test in Section~\ref{sec:suite4} is reported as an empirical finite-window observation. Separately, in a continuous-thermostat steady state with $M$ cavity modes thermostatted at $T_{\mathrm{cav}} = T_{\mathrm{mol}} + \Delta T$ (damping $\gamma_c$) coupled to $N$ molecules thermostatted at $T_{\mathrm{mol}}$ (damping $\gamma_m > 0$), exact steady-state energy balance $\sum_{i=1}^N \gamma_m \kB (T_i - T_{\mathrm{mol}}) = \sum_{k=1}^M \gamma_c \kB (T_{\mathrm{cav}} - T_{c,k})$ combined with non-negativity of cavity kinetic temperature ($T_{c,k} = \langle p_{c,k}^2\rangle/\kB \ge 0$) unconditionally bounds average per-molecule heating by $\overline{\Delta T}_{\mathrm{mol}} \le \frac{M\gamma_c}{N\gamma_m} T_{\mathrm{cav}} = O(M/N)$ (tightening to $\frac{M\gamma_c}{N\gamma_m}\Delta T$ whenever $T_{c,k} \ge T_{\mathrm{mol}}$).
+whose kinetic effect depends on spectral overlap, excitation lifetime, and reaction coupling (Section~\ref{sec:suite4}). By contrast, for an isolated ($0$-thermostat) single-donor hot excitation ($f_{\mathrm{exc}} = 1/N$) injecting $W_{\mathrm{inj}} = O(1)$ total work, total-energy conservation bounds the \emph{injected work allocated per acceptor} by $W_{\mathrm{inj}}/(N-1) = O(1/N)$ (and bounds the acceptor energy excess by $O(1/N)$ in an isolated strictly harmonic full-DSE system that is positive definite with a margin independent of $N$, initialized at zero temperature or thermal equilibrium with localized donor work injection, even though structured multimode pairings such as block-Hadamard $U=[H,H]$ with $M=N/2$ can concentrate energy into a single paired acceptor while keeping the ensemble average $O(1/N)$). For general asymmetric anharmonic molecules or thermostatted dynamics, transient redistribution of thermal energy between bare molecular, photonic, and bath subsystems can shift bare acceptor energy $\Delta\langle\bar{h}(t)\rangle$ over short finite times beyond $W_{\mathrm{inj}}/N$ without additional symmetry or harmonicity hypotheses; accordingly, our finite-window single-donor double-well test in Section~\ref{sec:suite4} is reported as an empirical finite-window observation. Separately, in a continuous-thermostat steady state with $M$ cavity modes thermostatted at $T_{\mathrm{cav}} = T_{\mathrm{mol}} + \Delta T$ (damping $\gamma_c$) coupled to $N$ molecules thermostatted at $T_{\mathrm{mol}}$ (damping $\gamma_m > 0$), exact steady-state energy balance $\sum_{i=1}^N \gamma_m \kB (T_i - T_{\mathrm{mol}}) = \sum_{k=1}^M \gamma_c \kB (T_{\mathrm{cav}} - T_{c,k})$ combined with non-negativity of cavity kinetic temperature ($T_{c,k} = \langle p_{c,k}^2\rangle/\kB \ge 0$) unconditionally bounds average per-molecule heating by $\overline{\Delta T}_{\mathrm{mol}} \le \frac{M\gamma_c}{N\gamma_m} T_{\mathrm{cav}} = O(M/N)$ (tightening to $\frac{M\gamma_c}{N\gamma_m}\Delta T$ whenever $T_{c,k} \ge T_{\mathrm{mol}}$).
 \end{enumerate}
 \end{proposition}
 
@@ -484,9 +484,346 @@ Macroscopic pumping 2D-IR VET ($f_{\mathrm{exc}}=0.5$) & Fixed-win.\ $t\in[2,10]
 \end{table}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
-\bibliographystyle{unsrt}
-\bibliography{refs}
+\begin{thebibliography}{10}
+
+\bibitem{mandal2023_chemrev}
+Arkajit Mandal, Michael~A.D. Taylor, Braden~M. Weight, Eric~R. Koessler,
+  Xinyang Li, and Pengfei Huo.
+\newblock {Theoretical Advances in Polariton Chemistry and Molecular Cavity
+  Quantum Electrodynamics}.
+\newblock {\em Chem. Rev.}, 123:9786--9879, 2023.
+
+\bibitem{campos2023}
+J.~A. Campos-Gonzalez-Angulo, Y.~R. Poh, M.~Du, and J.~Yuen-Zhou.
+\newblock {Swinging between shine and shadow: Theoretical advances on thermally
+  activated vibropolaritonic chemistry}.
+\newblock {\em The Journal of Chemical Physics}, 158:230901, 2023.
+
+\bibitem{thomas2016}
+Anoop Thomas, Jino George, Atef Shalabney, Marian Dryzhakov, Sreejith~J. Varma,
+  Joseph Moran, Thibault Chervy, Xiaolan Zhong, Eloïse Devaux, Cyriaque Genet,
+  James~A. Hutchison, and Thomas~W. Ebbesen.
+\newblock {Ground-State Chemical Reactivity under Vibrational Coupling to the
+  Vacuum Electromagnetic Field}.
+\newblock {\em Angew Chem Int Ed}, 55:11462--11466, 2016.
+
+\bibitem{thomas2019}
+A.~Thomas, L.~Lethuillier-Karl, K.~Nagarajan, R.~M.~A. Vergauwe, J.~George,
+  T.~Chervy, A.~Shalabney, E.~Devaux, C.~Genet, J.~Moran, and T.~W. Ebbesen.
+\newblock {Tilting a ground-state reactivity landscape by vibrational strong
+  coupling}.
+\newblock {\em Science}, 363:615--619, 2019.
+
+\bibitem{lather2019}
+Jyoti Lather, Pooja Bhatt, Anoop Thomas, Thomas~W. Ebbesen, and Jino George.
+\newblock {Cavity Catalysis by Cooperative Vibrational Strong Coupling of
+  Reactant and Solvent Molecules}.
+\newblock {\em Angew Chem Int Ed}, 58:10635--10638, 2019.
+
+\bibitem{pang2020}
+Yantao Pang, Anoop Thomas, Kalaivanan Nagarajan, Robrecht M.~A. Vergauwe, Kripa
+  Joseph, Bianca Patrahau, Kuidong Wang, Cyriaque Genet, and Thomas~W. Ebbesen.
+\newblock {On the Role of Symmetry in Vibrational Strong Coupling: The Case of
+  Charge-Transfer Complexation}.
+\newblock {\em Angewandte Chemie International Edition}, 59:10436, 2020.
+
+\bibitem{sau2021}
+Abhijit Sau, Kalaivanan Nagarajan, Bianca Patrahau, Lucas Lethuillier-Karl,
+  Robrecht M.~A. Vergauwe, Anoop Thomas, Joseph Moran, Cyriaque Genet, and
+  Thomas~W. Ebbesen.
+\newblock {Modifying Woodward--Hoffmann Stereoselectivity Under Vibrational
+  Strong Coupling}.
+\newblock {\em Angewandte Chemie International Edition}, 60:5712, 2021.
+
+\bibitem{hiura2021}
+Hidefumi Hiura and Atef Shalabney.
+\newblock {Vacuum-Field Catalysis: Accelerated Reactions by Vibrational Ultra
+  Strong Coupling}.
+\newblock {\em ChemRxiv}, 2021.
+
+\bibitem{ahn2023}
+Wonmi Ahn, Johan~F. Triana, Felipe Recabal, Felipe Herrera, and Blake~S.
+  Simpkins.
+\newblock {Modification of ground-state chemical reactivity via light--matter
+  coherence in infrared cavities}.
+\newblock {\em Science}, 380:1165--1168, 2023.
+
+\bibitem{imperatore2021}
+Mario~V. Imperatore, John~B. Asbury, and Noel~C. Giebink.
+\newblock {Reproducibility of cavity-enhanced chemical reaction rates in the
+  vibrational strong coupling regime}.
+\newblock {\em The Journal of Chemical Physics}, 154:191103, 2021.
+
+\bibitem{wiesehan2021}
+Garret~D. Wiesehan and Wei Xiong.
+\newblock {Negligible rate enhancement from reported cooperative vibrational
+  strong coupling catalysis}.
+\newblock {\em The Journal of Chemical Physics}, 155:241103, 2021.
+
+\bibitem{muller2024}
+Cyprien Muller, Robert~J. Mayer, Maciej Piejko, Bianca Patrahau, Valentin
+  Bauer, and Joseph Moran.
+\newblock {Measuring Kinetics under Vibrational Strong Coupling: Testing for a
+  Change in the Nucleophilicity of Water and Alcohols}.
+\newblock {\em Angew Chem Int Ed}, 63:e202410770, 2024.
+
+\bibitem{muller2025}
+Cyprien Muller, Maciej Piejko, Sinan Bascil, and Joseph Moran.
+\newblock {The Diels--Alder Reaction as a Mechanistic Probe for Vibrational
+  Strong Coupling}.
+\newblock {\em Angew Chem Int Ed}, 64:e202509391, 2025.
+
+\bibitem{simpkins2024}
+Michael~A. Michon and Blake~S. Simpkins.
+\newblock {Impact of Cavity Length Non-uniformity on Reaction Rate Extraction
+  in Strong Coupling Experiments}.
+\newblock {\em J. Am. Chem. Soc.}, 146:30596--30606, 2024.
+
+\bibitem{michon2026}
+Michael~A. Michon and Blake~S. Simpkins.
+\newblock {Systematic errors in extracavity and cavity-coupled chemical
+  reaction kinetics arising from pathlength instability and nonuniformity}.
+\newblock {\em ChemRxiv}, 2026.
+
+\bibitem{xiang2020}
+Bo~Xiang, Raphael~F. Ribeiro, Matthew Du, Liying Chen, Zimo Yang, Jiaxi Wang,
+  Joel Yuen-Zhou, and Wei Xiong.
+\newblock {Intermolecular vibrational energy transfer enabled by microcavity
+  strong light--matter coupling}.
+\newblock {\em Science}, 368:665--667, 2020.
+
+\bibitem{chen2022}
+Teng-Teng Chen, Matthew Du, Zimo Yang, Joel Yuen-Zhou, and Wei Xiong.
+\newblock {Cavity-enabled enhancement of ultrafast intramolecular vibrational
+  redistribution over pseudorotation}.
+\newblock {\em Science}, 378:790--794, 2022.
+
+\bibitem{li2020_origin}
+Tao~E. Li, Abraham Nitzan, and Joseph~E. Subotnik.
+\newblock {On the origin of ground-state vacuum-field catalysis: Equilibrium
+  consideration}.
+\newblock {\em The Journal of Chemical Physics}, 152:234107, 2020.
+
+\bibitem{campos2020}
+Jorge~A. Campos-Gonzalez-Angulo and Joel Yuen-Zhou.
+\newblock {Polaritonic normal modes in transition state theory}.
+\newblock {\em The Journal of Chemical Physics}, 152:161101, 2020.
+
+\bibitem{du2023_pgh}
+Matthew Du, Yong~Rui Poh, and Joel~Y. Yuen-Zhou.
+\newblock {Vibropolaritonic Reaction Rates in the Collective Strong Coupling
+  Regime: Pollak--Grabert--H{\"a}nggi Theory}.
+\newblock {\em The Journal of Physical Chemistry C}, 127:5230, 2023.
+
+\bibitem{lindoy2024}
+Lachlan~P. Lindoy, Arkajit Mandal, and David~R. Reichman.
+\newblock {Investigating the collective nature of cavity-modified chemical
+  kinetics under vibrational strong coupling}.
+\newblock {\em Nanophotonics}, 13:2617--2633, 2024.
+
+\bibitem{perez2025_jcp}
+Juan~B. P{\'e}rez-S{\'a}nchez, Arghadip Koner, Sricharan Raghavan-Chitra, and
+  Joel~Y. Yuen-Zhou.
+\newblock {CUT-E as a 1/ N expansion for multiscale molecular polariton
+  dynamics}.
+\newblock {\em The Journal of Chemical Physics}, 162:064101, 2025.
+
+\bibitem{lenk2022}
+Katharina Lenk, Jiajun Li, Philipp Werner, and Martin Eckstein.
+\newblock {Collective theory for an interacting solid in a single-mode cavity}.
+\newblock {\em arXiv preprint}, 2022.
+
+\bibitem{romanroche2022}
+Juan Rom{\'a}n-Roche and David Zueco.
+\newblock {Effective theory for matter in non-perturbative cavity QED}.
+\newblock {\em SciPost Physics Lecture Notes}, page~50, 2022.
+
+\bibitem{arnardottir2020}
+Krist{\'i}n~B. Arnard{\'o}ttir, Antti~J. Moilanen, Artem Strashko, P{\"a}ivi
+  T{\"o}rm{\"a}, and Jonathan Keeling.
+\newblock {Multimode Organic Polariton Lasing}.
+\newblock {\em Phys. Rev. Lett.}, 125:233603, 2020.
+
+\bibitem{lydick2024}
+Nathanial Lydick, Jiaqi Hu, and Hui Deng.
+\newblock {Dimensional dependence of a molecular-polariton mode number}.
+\newblock {\em Journal of the Optical Society of America B}, 41:C247, 2024.
+
+\bibitem{sun2024}
+Kaihong Sun and Raphael~F. Ribeiro.
+\newblock {Theoretical formulation of chemical equilibrium under vibrational
+  strong coupling}.
+\newblock {\em Nature Communications}, 15:2405, 2024.
+
+\bibitem{li2024_mesoscale}
+Tao~E. Li.
+\newblock {Vibrational polaritons with broken in-plane translational symmetry}.
+\newblock {\em The Journal of Chemical Physics}, 161:064308, 2024.
+
+\bibitem{li2021_acie}
+Tao~E. Li, Abraham Nitzan, and Joseph~E. Subotnik.
+\newblock {Collective Vibrational Strong Coupling Effects on Molecular
+  Vibrational Relaxation and Energy Transfer: Numerical Insights via Cavity
+  Molecular Dynamics Simulations}.
+\newblock {\em Angewandte Chemie International Edition}, 60:15533--15540, 2021.
+
+\bibitem{yang2021_jpcl}
+Pei-Yun Yang and Jianshu Cao.
+\newblock {Quantum Effects in Chemical Reactions under Polaritonic Vibrational
+  Strong Coupling}.
+\newblock {\em The Journal of Physical Chemistry Letters}, 12:9531--9538, 2021.
+
+\bibitem{wang2022_vsc}
+Derek~S. Wang, Johannes Flick, and Susanne~F. Yelin.
+\newblock {Chemical reactivity under collective vibrational strong coupling}.
+\newblock {\em The Journal of Chemical Physics}, 157:224304, 2022.
+
+\bibitem{perez2024_prr}
+Juan~B. P{\'e}rez-S{\'a}nchez, Federico Mellini, Noel~C. Giebink, and Joel
+  Yuen-Zhou.
+\newblock {Collective polaritonic effects on chemical dynamics suppressed by
+  disorder}.
+\newblock {\em Phys. Rev. Research}, 6:013222, 2024.
+
+\bibitem{pollak2025}
+Eli Pollak and Jianshu Cao.
+\newblock {The effect of an optical cavity on diabatic tunneling in an ensemble
+  of symmetric double-well systems}.
+\newblock {\em The Journal of Chemical Physics}, 163:234111, 2025.
+
+\bibitem{ying2026}
+Wenxiang Ying and Abraham Nitzan.
+\newblock {Excitation-Density-Controlled Regimes of Collective Light--Matter
+  Dynamics}.
+\newblock {\em The Journal of Physical Chemistry Letters}, 17:8663--8669, 2026.
+
+\bibitem{lindoy2023}
+Lachlan~P. Lindoy, Arkajit Mandal, and David~R. Reichman.
+\newblock {Quantum dynamical effects of vibrational strong coupling in chemical
+  reactivity}.
+\newblock {\em Nat Commun}, 14:2733, 2023.
+
+\bibitem{ke2024}
+Yaling Ke and Jeremy~O. Richardson.
+\newblock {Quantum nature of reactivity modification in vibrational polariton
+  chemistry}.
+\newblock {\em The Journal of Chemical Physics}, 161:054104, 2024.
+
+\bibitem{mondal2026}
+M.~Elious Mondal, Sebastian Montillo~Vega, and Pengfei Huo.
+\newblock {A macroscopic condensation theory for vibrational strong coupling
+  effects}.
+\newblock {\em Nat Commun}, 17:8592, 2026.
+
+\bibitem{sidler2026}
+Dominik Sidler, Michael Ruggenthaler, and Angel Rubio.
+\newblock {Collectively-Modified Intermolecular Electron Correlations: The
+  Connection of Polaritonic Chemistry and Spin Glass Physics}.
+\newblock {\em Chem. Rev.}, 126:4--27, 2026.
+
+\bibitem{fiechter2026}
+Marit~R. Fiechter and Mark~Kamper Svendsen.
+\newblock {On intermolecular interactions in the Hamiltonian used in
+  polaritonic chemistry}.
+\newblock {\em The Journal of Chemical Physics}, 165:054106, 2026.
+
+\bibitem{rokaj2018}
+Vasil Rokaj, Davis~M Welakuh, Michael Ruggenthaler, and Angel Rubio.
+\newblock {Light--matter interaction in the long-wavelength limit: no
+  ground-state without dipole self-energy}.
+\newblock {\em J. Phys. B: At. Mol. Opt. Phys.}, 51:034005, 2018.
+
+\bibitem{andolina2019}
+Gian~Marcello Andolina, F.~M.~D. Pellegrino, Vittorio Giovannetti, Allan~H.
+  MacDonald, and Marco Polini.
+\newblock {Cavity quantum electrodynamics of strongly correlated electron
+  systems: A no-go theorem for photon condensation}.
+\newblock {\em Phys. Rev. B}, 100:121109, 2019.
+
+\bibitem{anderson1955}
+T.~W. Anderson.
+\newblock {The integral of a symmetric unimodal function over a symmetric
+  convex set and some probability inequalities}.
+\newblock {\em Proc. Amer. Math. Soc.}, 6:170--176, 1955.
+
+\bibitem{grote1980}
+Richard~F. Grote and James~T. Hynes.
+\newblock {The stable states picture of chemical reactions. II. Rate constants
+  for condensed and gas phase reaction models}.
+\newblock {\em The Journal of Chemical Physics}, 73:2715--2732, 1980.
+
+\bibitem{pollak1989}
+Eli Pollak, Hermann Grabert, and Peter H{\"a}nggi.
+\newblock {Theory of activated rate processes for arbitrary frequency dependent
+  friction: Solution of the turnover problem}.
+\newblock {\em The Journal of Chemical Physics}, 91:4073--4087, 1989.
+
+\bibitem{craig2004}
+Ian~R. Craig and David~E. Manolopoulos.
+\newblock {Quantum statistics and classical mechanics: Real time correlation
+  functions from ring polymer molecular dynamics}.
+\newblock {\em The Journal of Chemical Physics}, 121:3368--3373, 2004.
+
+\bibitem{li2022_trpmd}
+Tao~E. Li, Abraham Nitzan, Sharon Hammes-Schiffer, and Joseph~Eli Subotnik.
+\newblock {Quantum Simulations of Vibrational Strong Coupling via Path
+  Integrals}.
+\newblock {\em The Journal of Physical Chemistry Letters}, 13:3890, 2022.
+
+\bibitem{autore2018}
+Marta Autore, Peining Li, Irene Dolado, Francisco~Javier Alfaro-Mozaz,
+  Rub{\'e}n Esteban, Ainhoa Atxabal, Fèlix Casanova, Luis~E. Hueso, Pablo
+  Alonso-Gonz{\'a}lez, Javier Aizpurua, Alexey~Y. Nikitin, Sa{\"u}l V{\'e}lez,
+  and Rainer Hillenbrand.
+\newblock {Boron nitride nanoresonators for phonon-enhanced molecular
+  vibrational spectroscopy at the strong coupling limit}.
+\newblock {\em Light: Science \& Applications}, 7:17172, 2018.
+
+\bibitem{yoo2021_nanogap}
+Govind Dayal, Ikki Morichika, and Satoshi Ashihara.
+\newblock {Vibrational Strong Coupling in Subwavelength Nanogap Patch Antenna
+  at the Single Resonator Level}.
+\newblock {\em J. Phys. Chem. Lett.}, 12:3171--3175, 2021.
+
+\bibitem{yoo2021_natphot}
+Daehan Yoo, Fernando de~Le{\'o}n-P{\'e}rez, Matthew~A. Pelton, In-Ho Lee,
+  Daniel~A. Mohr, Markus~B. Raschke, Joshua~David Caldwell, Luis
+  Mart{\'i}n-Moreno, and Sang-Hyun Oh.
+\newblock {Ultrastrong plasmon--phonon coupling via epsilon-near-zero
+  nanocavities}.
+\newblock {\em Nature Photonics}, 15:125, 2021.
+
+\bibitem{athanasiou2026}
+Stavros Athanasiou, Olivier J.~F. Martin, Francisco~J. Garc{\'i}a-Vidal, and
+  Johannes Feist.
+\newblock {Hyperbolic Nanocavities for Single-Molecule Vibrational Strong
+  Coupling}, 2026.
+
+\bibitem{benz2016}
+Felix Benz, Mikołaj~K. Schmidt, Alexander Dreismann, Rohit Chikkaraddy, Yao
+  Zhang, Angela Demetriadou, Cloudy Carnegie, Hamid Ohadi, Bart de~Nijs,
+  Rub{\'e}n Esteban, Javier Aizpurua, and Jeremy~J. Baumberg.
+\newblock {Single-molecule optomechanics in ``picocavities''}.
+\newblock {\em Science}, 354:726, 2016.
+
+\bibitem{bylinkin2021}
+Andrei Bylinkin, Martin Schnell, Marta Autore, Francesco Calavalle, Peining Li,
+  Javier Taboada-Guti{\'e}rrez, Song Liu, James~Howard Edgar, Fèlix Casanova,
+  Luis~E. Hueso, Pablo Alonso-Gonz{\'a}lez, Alexey~Y. Nikitin, and Rainer
+  Hillenbrand.
+\newblock {Real-space observation of vibrational strong coupling between
+  propagating phonon polaritons and organic molecules}.
+\newblock {\em Nature Photonics}, 15:197, 2021.
+
+\bibitem{bowles2025}
+Jessica Bowles, Jaime de~la Fuente~Diez, Damien Laage, Johannes Richardi,
+  Rodolphe Vuilleumier, and Riccardo Spezia.
+\newblock {Liquid water under vibrational strong coupling: An extended cavity
+  Born--Oppenheimer molecular dynamics study}.
+\newblock {\em The Journal of Chemical Physics}, 163:044104, 2025.
+
+\end{thebibliography}
 
 \end{document}
