@@ -1,0 +1,1657 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{placeins}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\usepackage{xurl}
+
+\hypersetup{
+  pdftitle={Optical-Cavity Chemistry Paradox Resolved: Bulk Shifts Dilute Away, Leaving Three Escape Routes},
+  pdfauthor={Dave Goel}
+}
+
+\captionsetup{font=small,labelfont=bf}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openquestion}{Open Question}[section]
+\newtheorem{conjecture}[openquestion]{Conjecture}
+
+\newcommand{\runin}[1]{\par\medskip\noindent\textbf{#1}\ }
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\NTS}{N_{\mathrm{TS}}}
+\newcommand{\Meff}{M_{\mathrm{eff}}}
+\newcommand{\Neff}{N_{\mathrm{eff}}}
+\newcommand{\etaFP}{\eta_{\mathrm{FP}}}
+\newcommand{\OmR}{\Omega_{\mathrm{R}}}
+\newcommand{\PF}{\mathrm{PF}}
+\newcommand{\DSE}{\mathrm{DSE}}
+
+\title[Optical-Cavity Chemistry Paradox Resolved]{Optical-Cavity Chemistry Paradox Resolved: Bulk Shifts Dilute Away, Leaving Three Escape Routes}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82C31; Secondary 81V80, 82B10, 81V55}
+\keywords{vibrational strong coupling, polaritonic chemistry, Pauli--Fierz Hamiltonian, dipole self-energy, Grote--Hynes theory, Pollak--Grabert--H\"anggi theory, ring-polymer molecular dynamics, cavity QED}
+
+\begin{document}
+
+\vspace*{-1.5em}
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.6\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25446899}{December 20, 2026, 10:28 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/WBSHX.TVBPW}{mathpreprints.org/WBSHX.TVBPW}
+\end{center}
+\vspace{-0.2\baselineskip}
+
+\begin{abstract}
+Some experiments report that two mirrors tuned to a molecular vibration change reaction rates in the dark by factors of 1.5 to 10 or more, and others find no effect. How large can the effect be? In the Pauli--Fierz model for the atomic nuclei, with many light modes and full dipole self-energy, we prove that a cavity with few modes per molecule cannot noticeably polarize an unpolarized liquid. Under stated conditions, the shift of a quantum barrier is at most of the order of the number of modes per molecule, times the number of molecules reacting together. For a single molecule that feels the others only through the light, Grote--Hynes theory gives a number: all modes of a typical cavity with low losses, up to a hundred times the frequency of the vibration, together slow its reaction by less than one part in $10^9$. In simulations, the effect of one mode fades as molecules are added. Three possible routes to a large effect are nanometer-sized cavities, molecules crossing the barrier together, and light that excites a finite fraction of them.\footnotemark[2]
+\end{abstract}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/WBSHX.TVBPW}{mathpreprints.org/WBSHX.TVBPW} and \href{https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.1pt,itemsep=0.05pt,parsep=0pt,partopsep=0pt]\raggedright
+\item \textbf{2026-12-20, 10:28 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25446899}{doi:10.5281/zenodo.25446899} (latest \href{https://doi.org/10.5281/zenodo.25446898}{25446898}) \textperiodcentered{} \href{https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/v1}{GitHub v1}
+\item \textbf{2026-12-22, 09:27 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25519898}{doi:10.5281/zenodo.25519898} \textperiodcentered{} \href{https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://mathpreprints.org/WBSHX.TVBPW/mv2/}{mv2}
+\item \textbf{2026-12-23, 10:55 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25556454}{doi:10.5281/zenodo.25556454} \textperiodcentered{} \href{https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/v3}{GitHub v3}
+\item \textbf{2026-12-24, 00:20 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25584333}{doi:10.5281/zenodo.25584333} \textperiodcentered{} \href{https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/v4}{GitHub v4}
+\end{itemize}}}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/v3/lean} (checked with \texttt{lake comparator} and \texttt{nanoda}~0.4.32; Palomar entry for 24 of the statements: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000096&version=1} ). All 106 compared statements (Theorems~\ref{thm:eq} and~\ref{thm:dyn}, Propositions~\ref{prop:escape} and~\ref{prop:mixing}, and both Section~4.3 analytical deductions) are proved under their stated hypotheses using only Lean's three standard axioms, with no literature results assumed. Five statements take a step of this paper as a hypothesis, and other statements among the 106 prove those steps: path independence of the reacting unit and environment in Theorem~\ref{thm:eq}(c) (for a product-reference Feynman--Kac law); convexity and derivative of $\ln Z_t$ in Section~4.3 (for finite $Z_t$ at all $t \ge 0$); and the shifted cavity centroid's first absolute moment in Section~4.3 (in full equilibrium for any bead count; the corresponding bound for a trapped polarized state is not proved in Lean). Not formalized in Lean: Propositions~\ref{prop:electrons} and~\ref{prop:fixedtime}, the relative error in Proposition~\ref{prop:mixing}(a), the numerical cavity values (including the $10^{-9}$ figure in the abstract), the constant $4$ in the explicit bound after Theorem~\ref{thm:dyn} (the Lean statement has $16$), Equation~(21), the remarks in Appendix~\ref{app:special} on frequency disorder and anharmonic coupling, and all simulations and 18 experimental benchmarks (including order-one attainment in channels~A and~B). Statement conventions: continuous imaginary time defines the partition function directly by the path integral (Feynman--Kac as background) with continuous dipoles and reaction coordinate and positive-probability conditioning windows; the quartic-well remark after Theorem~\ref{thm:eq} assumes a finite isolated partition function at half the potential; the single-donor bound assumes a uniform-in-$N$ positive-definiteness margin; Equation~(22) assumes the stated second-moment growth; the uncoupled quantum second moment is averaged over imaginary time; and steady-state balance assumes a $C^2$ potential with bounded sublevel sets and a stationary law of finite kinetic energy.}}
+\section{Introduction}\label{sec:intro}
+
+Put a liquid between two mirrors that are a few micrometers apart, and tune the distance until a standing light wave has the same frequency as a vibration of the molecules. If the molecules are dense enough, light and vibration mix. The infrared line splits into two, by the collective Rabi splitting $\OmR$, and one speaks of vibrational strong coupling~\cite{mandal2023_chemrev,campos2023}. Since 2016 several groups have reported that chemical reactions run at a different speed in such a cavity, even in the dark, where no light is sent in. The reported factors for rates lie between about 1.5 and 10, and in one report they reach $10^2$ to $10^4$~\cite{hiura2021}. There are also reports on equilibrium constants and branching ratios~\cite{thomas2016,thomas2019,lather2019,pang2020,sau2021,ahn2023}.
+
+Careful later experiments found no effect of the coupling. Two of them repeated earlier reports, on the hydrolysis of cyanate~\cite{imperatore2021} and on an ester solvolysis~\cite{wiesehan2021}. Another tested benzhydrylium ions in water and alcohols, with uncertainties of 1 to 5 percent. Some rates were higher in the cavity, by at most 23 percent, but without a trend that followed the coupling~\cite{muller2024}. A Diels--Alder reaction showed no substantial change either~\cite{muller2025}. Small errors in the mirror distance can imitate a change of the rate~\cite{simpkins2024}, and in 2026 the laboratory of one of the positive reports repeated its reaction and traced the effect back to such errors~\cite{michon2026}. On the other hand, experiments that pump the cavity with infrared pulses do see a strong effect, namely energy transfer between and within molecules~\cite{xiang2020,chen2022}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_known_and_new.pdf}
+\caption{\textbf{Reported changes of the rate, and the largest change that our bound allows.} Each point is a study in a planar cavity in the dark. The vertical axis is $|k_{\mathrm{in}}/k_{\mathrm{out}}-1|$ for the rates inside and outside the cavity. The horizontal axis is $\Meff\NTS/N$: the number $\Meff$ of light modes in resonance, times the number $\NTS$ of molecules that react together (one for the points), divided by the number $N$ of all molecules. (a)~Previously known. At nearly the same ratio, some studies report a large change (orange) and others find no effect of the coupling (blue). The filled square is Muller 2024, drawn at $23\%$, its largest single change. The open squares are drawn at $5\%$. This is our assumption of a typical precision and not a limit from the studies. The arrows mean ``no change seen''. The open square on the right stands for two studies that nearly coincide, Imperatore 2021 and Michon 2026. (b)~This paper. Green bars show the largest slowing down that Theorem~\ref{thm:dyn} allows in an idealized version of a study: a single molecule reacts and feels the others only through the light (assumptions in Table~\ref{tab:exp}). They stand at four of the studies that report a slower reaction, and Michon 2026 repeated one of these. Where there is no bar, we have no bound. The highest point, for example, is a faster reaction. A smaller cavity (A) and a concerted reaction (B) move the bound up along the diagonal. Pumping with light (C) leaves the dark, and then the ratio does not matter. The height of the dashed line has no meaning. Pang 2020, on an equilibrium constant, and Michon 2024, on the method, report no rate and are not shown. The report of $10^2$ to $10^4$~\cite{hiura2021} is not shown either (Section~\ref{sec:exp}).}
+\label{fig:known}
+\end{figure}
+
+Theory has made the positive reports hard to understand. In the cavities of these experiments, $10^{11}$ to $10^{12}$ molecules share each light mode. The splitting $\OmR$ is a collective effect of all of them, and one molecule alone couples to the light only with a strength of order $\OmR/\sqrt N$. How, then, should a single reacting molecule notice the cavity~\cite{li2020_origin,campos2020,du2023_pgh,lindoy2024,perez2025_jcp}? Figure~\ref{fig:known} shows this conflict.
+
+\runin{Earlier work.} In classical equilibrium the coupling to the modes has no effect at all, if one keeps the dipole self-energy, the energy term that grows with the square of the total dipole~\cite{li2020_origin}. In transition state theory the effect is negligible for isotropic solutions~\cite{campos2020}, even when all modes of the cavity are counted~\cite{lydick2024}. Pollak--Grabert--H\"anggi theory for one mode~\cite{du2023_pgh} and an expansion in $1/N$~\cite{perez2025_jcp} show how the effect is diluted by the number of molecules, and the same was found for tunneling~\cite{kansanen2023,pollak2025}. Lindoy, Mandal and Reichman~\cite{lindoy2024} studied two simple quantum models from few to many molecules. They found no change of the rate in the collective regime in equilibrium, but possible changes out of equilibrium. A larger effect is possible if the reactant couples directly to a solvent that is itself strongly coupled~\cite{mandal2022_collective}.
+
+Related work treats chemical equilibrium and reactions with quantum nuclei~\cite{sun2024,yang2021_jpcl}, quantum dynamics for few molecules~\cite{lindoy2023,ke2024}, and disorder~\cite{perez2024_prr}. We name further work where we use it.
+
+\runin{Open points.} First, a planar cavity has a continuum of modes. Their sum had been estimated in transition state theory, but it had not been bounded for rates beyond it. Second, for quantum nuclei the size of the effect was open. Li, Nitzan and Subotnik derived the exact effective potential for one mode and wrote that they knew of no symmetry that would tell whether and how it depends on the number of molecules~\cite{li2020_origin}. Third, two recent proposals look for a collective way around the dilution, namely a condensation of the whole liquid~\cite{mondal2026} and a spin-glass phase of the electrons~\cite{sidler2026}.
+
+\subsection*{Results}
+
+We work with the nuclear Pauli--Fierz Hamiltonian for $N$ molecules and $M$ cavity modes, with the full self-energy and with losses. The recurring quantity is the ratio
+\[
+\frac{M\,\NTS}{N} = \frac{\text{light modes} \times \text{molecules that react together}}{\text{all molecules}} .
+\]
+It comes from a simple count. A molecule pulls on a light mode with a strength proportional to $N^{-1/2}$, and the mode pulls back with the same strength. In the theorems $M$ counts all modes. When we compare experiments, as in Figure~\ref{fig:known}, we count only the modes in resonance with the vibration and call their number $\Meff$.
+
+\begin{enumerate}[label=(\arabic*),leftmargin=1.9em,itemsep=3pt]
+\item \textbf{Equilibrium (Theorem~\ref{thm:eq}).} Classical equilibrium does not change, for any number of modes, as was known. For quantum nuclei the cavity raises the free energy of an ordinary liquid by an amount between zero and a constant times $M$. If there are few modes per molecule, it therefore cannot noticeably polarize a liquid that is unpolarized without it. If the reacting molecules feel the others only through the cavity, a quantum barrier moves by at most a constant times $M\NTS/N$, under conditions that we state. This also holds in polar liquids. The reason is a symmetry: in equilibrium no moment of imaginary time is special, so the pull of all the other molecules averages out. Under our conditions this answers the question of Li, Nitzan and Subotnik. The bound on the free energy remains true if the electrons are treated as well, as identical fermions (Proposition~\ref{prop:electrons}).
+\item \textbf{Rates (Theorem~\ref{thm:dyn}).} When the other molecules respond linearly and act on the reaction only through the light, we bound the slowing down of the reaction in Grote--Hynes theory and the energy that a barrier crossing loses to the cavity. Both bounds hold for all modes together and for every coupling strength. For a planar cavity the first bound becomes explicit. The concentration and the Rabi splitting cancel in it: in a diluted liquid fewer molecules share a mode, but the square of the splitting is smaller by the same factor. In the studies for which we evaluate it, all modes up to a hundred times the frequency of the vibration slow a single reacting molecule, with an effective charge $e$ and a mass of $1$\,u, by a fraction of at most $4\times10^{-10}$, times the factor $1+\gamma_{\max}/\lambda_0$ for the damping. This factor is at most $2$ if no mode loses its light faster than the molecule leaves the top of the barrier. The reported fractions lie between $0.33$ and $0.8$, which is at least several hundred million times more. This limits a slowing down only, and Grote--Hynes theory has no explanation for reports of a faster reaction. It is also a statement about an idealized version of the experiments. In the real ones the reactant also touches molecules that are coupled to the light, and what they pass on is not in this number. Without linear response, but for one mode and equal molecules, the transmission coefficient of our simulations, roughly the share of barrier crossings that are not reversed, changes by at most a constant times $1/N$ at any fixed time (Proposition~\ref{prop:fixedtime}).
+\item \textbf{Three channels (Proposition~\ref{prop:escape}).} The same ratio shows where a cavity can matter. (A)~In a cavity of nanometer size few molecules share a mode. (B)~In a concerted reaction many molecules cross the barrier together. (C)~Light that excites a fixed fraction of the molecules in phase drives a field whose strength does not depend on $N$. We do not claim that there are no others. In our simulations of a single reacting molecule, the transmission coefficient doubles in the dark only with weak friction, and only if at most $16$ molecules share a mode. We know of no reaction rate measured in this range, and such a measurement would be the most direct test of our picture.
+\item \textbf{Simulations and experiments (Sections~\ref{sec:sim} and~\ref{sec:exp}).} We simulate up to 65,536 molecules with classical nuclei, and up to 4,096 with quantum nuclei and quantum light, and a second, independent program checks the central results. The effect of a single mode falls about as $1/N$, until it disappears in the noise. If the numbers of modes and molecules grow together, the effect persists. This holds for transmission coefficients, both classical and in an approximate quantum dynamics, and for quantum barriers. Each of the three channels brings back a clear effect. Leaving out the self-energy produces a phase transition that is not there in the full model. Finally we place 18 published studies on the axis of the ratio above.
+\end{enumerate}
+
+The word ``resolved'' in the title refers to this model. If a single molecule reacts and feels the others only through the modes of a planar cavity in the dark, Grote--Hynes theory allows only a slowing down that is far smaller than the reported changes. Our simulations point the same way, but they measure transmission coefficients at a fixed time and not rate constants, and an exact quantum rate is not covered (Open Question~\ref{oq:realtime}). The null results agree with this picture. In three of them the solvent was coupled, and there we have simulations but no theorem. The pulsed experiments are consistent with channel~(C). We do not explain what the individual positive experiments saw. Such an effect would need a mechanism that we do not bound, such as direct coupling between reactant and solvent, or a cause outside the reaction.
+
+Section~\ref{sec:model} introduces the model, Section~\ref{sec:theorems} contains the theorems, and Section~\ref{sec:discussion} discusses the limitations of our results and four open problems.
+\section{The model}\label{sec:model}
+
+We consider $N$ molecules with nuclear coordinates $\mathbf{x}_i \in \mathbb{R}^{d_i}$ and momenta $\mathbf{p}_i$, where one of the coordinates may be a reaction coordinate. They move on their electronic ground state with Hamiltonians $H_{\mathrm{mol},i}$ and an interaction $V_{\mathrm{int}}$ between the molecules. The cavity has $M$ modes with frequencies $\omega_k > 0$, couplings $\lambda_k = (\varepsilon_0 n_r^2 V_k)^{-1/2}$, where $V_k$ is the mode volume, and real mode profiles $u_k$ with $|u_k| \le u_{\max}$. The profiles are normalized so that the mean of $u_k^2$ over the cavity is one. Between ideal mirrors $u_{\max} = 2$. Each mode loses energy to a linear Caldeira--Leggett bath $H_{\mathrm{cav\text{-}bath},k}$ with its counterterm.
+
+In the dipole gauge, and with the full dipole self-energy~\cite{rokaj2018,andolina2019}, the nuclear Pauli--Fierz Hamiltonian is
+\begin{equation}\label{eq:HPF}
+H_{\PF} = H_{\mathrm{mat}}(\mathbf{x},\mathbf{p}) + \sum_{k=1}^M \left[\frac{p_{c,k}^2}{2} + \frac{\omega_k^2}{2}\!\left(q_{c,k} + \frac{\lambda_k}{\omega_k} M_k(\mathbf{x})\right)^{\!2}\right] + \sum_{k=1}^M H_{\mathrm{cav\text{-}bath},k}(q_{c,k}),
+\end{equation}
+where
+\begin{equation}\label{eq:Hmat}
+H_{\mathrm{mat}}(\mathbf{x},\mathbf{p}) = \sum_{i=1}^N H_{\mathrm{mol},i}(\mathbf{x}_i,\mathbf{p}_i) + V_{\mathrm{int}}(\mathbf{x}_1,\dots,\mathbf{x}_N), \qquad M_k(\mathbf{x}) \equiv \sum_{i=1}^N u_k(\mathbf{r}_i)\,\mu_{i,k}(\mathbf{x}_i).
+\end{equation}
+Here $\mu_{i,k}$ is the component of the dipole of molecule $i$ along the polarization of mode $k$, so that random orientations and static frequency disorder are included. The self-energy is the term $\frac12\lambda_k^2 M_k^2$ in the square. Much of what follows rests on the fact that the cavity enters only through this completed square.
+
+We let $N$ grow at fixed density and at a fixed collective Rabi splitting in each mode, which means
+\begin{equation}\label{eq:OmR_scale}
+\Omega_{\mathrm{R},k}^2 \equiv \lambda_k^2 \sum_{i=1}^N u_k(\mathbf{r}_i)^2 \frac{(\mu'_{i,k})^2}{m_i} = \Theta(1) \quad \Longrightarrow \quad \lambda_k^2 = \frac{\alpha_k}{N}, \qquad \alpha_k = \Theta(1),
+\end{equation}
+because the sum is of order $N$. Here $\mu'_{i,k}$ is the derivative of the dipole along the vibration of molecule $i$ that couples to the light, and $m_i$ is the mass of this vibration. We write $\alpha_{\max}$ for a common upper bound of the $\alpha_k$, and $\bar\alpha = M^{-1}\sum_k \alpha_k$ for their mean.
+
+In a planar cavity with mirror distance $L_z$, refractive index $n_r$ and mirror area $A$, the modes are labeled by a longitudinal index $n_z$, an in-plane wavevector $\mathbf{k}_\parallel$ and one of two polarizations. Their frequencies are $\omega_{n_z}(k_\parallel) = \bigl[(n_z\pi c/(n_r L_z))^2 + (c/n_r)^2 k_\parallel^2\bigr]^{1/2}$. For molecules at density $\rho$ we have $N = \rho A L_z$ and $\lambda_k^2 = (\varepsilon_0 n_r^2 A L_z)^{-1} = \rho/(\varepsilon_0 n_r^2 N)$.
+\section{Bounds on what a cavity can do}\label{sec:theorems}
+
+\runin{Why the effect dilutes.} The theorems of this section make one simple count precise. A molecule pulls on a light mode with a strength proportional to $N^{-1/2}$, and the mode pulls back on the molecule with the same strength. So the molecule feels an echo of its own motion of order $1/N$. With $M$ modes the echo grows to $M/N$, and if $\NTS$ molecules move together, it grows to $M\NTS/N$. The mode also carries the pull of all the other molecules. This force has the size $N^{-1/2}$, which is much more than $1/N$, but it knows almost nothing about the reacting molecule, and on average it vanishes. In equilibrium the reason is a symmetry. No moment of imaginary time is special, so every oscillating part of the total dipole has mean zero, even in a polar liquid, and the self-energy removes the constant part. What the others leave behind is of second order, and this is again $1/N$ for each mode.
+
+This is a picture and not a proof. A reader who is mostly interested in the chemistry can look at the ratio in~\eqref{eq:thm1c_anderson}, at the explicit bound~\eqref{eq:explicit} and at Section~\ref{sec:thm3}, and then go on to Section~\ref{sec:sim}. Appendix~\ref{app:checks} compares the main formulas with direct numerical evaluations.
+
+\subsection{Equilibrium: free energies and barriers}\label{sec:thm1}
+
+In plain words, the theorem of this section says three things. Classical equilibrium does not change. For quantum nuclei, the free energy of the liquid rises by at most a constant times $M$. And the quantum barrier of a unit of $\NTS$ reacting molecules moves by at most a constant times $M\NTS/N$. The second and the third statement need conditions, and we now prepare them.
+
+Let $\beta = (\kB T)^{-1}$. We assume that $Z_{\PF} = \mathrm{Tr}\,e^{-\beta H_{\PF}}$ is finite, and we write $F = -\beta^{-1}\ln Z$ for every free energy. Without coupling, that is for $\lambda_k = 0$, the partition function is the product $Z_{\mathrm{mat}} Z_{\mathrm{cav,free}}$. Averages over the bare matter are denoted by $\langle\cdot\rangle_{\mathrm{mat}}$.
+
+For quantum nuclei we use closed paths $\mathbf{x}(\tau)$ in imaginary time, $0 \le \tau \le \beta\hbar$. We treat the nuclei as distinguishable, so that the path measure is positive. The collective dipole along a path has the Fourier coefficients
+\[
+M_k^{(n)}[\mathbf{x}] = \frac{1}{\beta\hbar}\int_0^{\beta\hbar} e^{i\nu_n\tau} M_k(\mathbf{x}(\tau))\,\dd\tau, \qquad \nu_n = \frac{2\pi n}{\beta\hbar}, \quad n \in \mathbb{Z},
+\]
+and $M_k^{(0)}$ is called its centroid. A ring polymer with $P$ beads is the discrete version, with a mean over the beads in place of the integral and with $\tilde\nu_n = \frac{2P}{\beta\hbar}\sin(\pi n/P)$ in place of $\nu_n$. The theorem holds in both settings. The bath of mode $k$ enters through a damping kernel $\hat\gamma_{c,k} \ge 0$ with $\nu\hat\gamma_{c,k}(\nu) \to 0$ as $\nu \to 0^+$.
+
+We also need free energies at a given polarization. For a mode $k$ and a number $m$, let $Z_{\mathrm{mat}}(m)$ and $Z_{\PF}(m)$ be the path integrals restricted to paths whose centroid $M_k^{(0)}/N$ lies in a small window around $m$, with a width that goes to zero as $N$ grows, and let $F_{\mathrm{mat}}(m)$ and $F_{\PF}(m)$ be the corresponding free energies. In the same way, $\langle\cdot\rangle_{\mathrm{mat}\mid Q}$ and $F(Q)$ refer to paths on which the centroid of a reaction coordinate lies in a small window around $Q$.
+
+The last piece of notation is for the barrier. We want to separate the echo of the reacting molecules from the pull of all the others. So we split the molecules into a reacting unit $\mathcal{C}$ of $\NTS$ molecules, which cross the barrier together along a coordinate $Q_{\mathcal{C}}$ of their own, and an environment that contains all the others. The collective dipole splits accordingly, $M_k = M_{k,\mathcal{C}} + M_{k,\mathrm{env}}$, and for $n \ne 0$ we set
+\[
+A_k^{(n)} = \bigl(\tfrac{\beta}{2}\lambda_k^2 w_k(\nu_n)\bigr)^{1/2} M_{k,\mathcal{C}}^{(n)}, \qquad B_k^{(n)} = \bigl(\tfrac{\beta}{2}\lambda_k^2 w_k(\nu_n)\bigr)^{1/2} M_{k,\mathrm{env}}^{(n)}, \qquad \mathcal{A} = \sum_{k=1}^M\sum_{n\ne0}|A_k^{(n)}|^2,
+\]
+with weights $0 \le w_k < 1$ that are given in~\eqref{eq:dSeff}. These are the Fourier components of the two dipoles, measured by how strongly the cavity acts on them. The cavity changes the law $\mathbb{P}_{\mathrm{mat,env}}$ of the bare environment into the dressed law $\dd\tilde{\mathbb{P}}_{\mathrm{env}} \propto e^{-\sum|B_k^{(n)}|^2}\,\dd\mathbb{P}_{\mathrm{mat,env}}$. We are interested in the shift $\Delta\Delta F^\ddagger_{\mathrm{QM}}$ of the barrier $F(Q^\ddagger) - F(Q_R)$, where $Q_R$ is the reactant well and $Q^\ddagger$ the barrier top. We keep both points fixed when the cavity is added.
+
+\begin{theorem}[Equilibrium with full self-energy]\label{thm:eq}
+Consider the Hamiltonian~\eqref{eq:HPF} with the scaling~\eqref{eq:OmR_scale} and $\alpha_k \le \alpha_{\max}$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=3pt]
+\item \textbf{Classical nuclei.} For all $N$ and $M$, all potentials, any disorder and any coupling strength, the equilibrium law of the matter and all classical free-energy barriers are the same as without a cavity:
+\begin{equation}\label{eq:cl_inv}
+P_{\PF}^{\mathrm{cl}}(\mathbf{x},\mathbf{p}) \equiv P_{\mathrm{mat}}^{\mathrm{cl}}(\mathbf{x},\mathbf{p}), \qquad \Delta F_{\PF}^{\mathrm{cl}} \equiv 0, \qquad \Delta\Delta F^\ddagger_{\mathrm{cl}} \equiv 0.
+\end{equation}
+\item \textbf{Quantum free energy and polarization.} Integrating out the modes and their baths gives exactly
+\begin{equation}\label{eq:Z_matsubara}
+Z_{\PF} = Z_{\mathrm{cav,free}} \int \mathcal{D}\mathbf{x}(\tau) \exp\!\left(-\frac{1}{\hbar} S_{\mathrm{mat}}[\mathbf{x}] - \frac{1}{\hbar}\Delta S_{\mathrm{eff}}[\mathbf{x}]\right),
+\end{equation}
+where the action induced by the cavity is non-negative and contains no zero-frequency term:
+\begin{equation}\label{eq:dSeff}
+\Delta S_{\mathrm{eff}}[\mathbf{x}] = \frac{\beta\hbar}{2}\sum_{k=1}^M \lambda_k^2 \sum_{n\neq 0} w_k(\nu_n)\bigl|M_k^{(n)}\bigr|^2, \qquad
+w_k(\nu) = \frac{\nu^2 + |\nu|\hat{\gamma}_{c,k}(|\nu|)}{\omega_k^2 + \nu^2 + |\nu|\hat{\gamma}_{c,k}(|\nu|)} \in [0,1).
+\end{equation}
+Moreover $\langle q_{c,k} + (\lambda_k/\omega_k)M_k\rangle_{\PF} = 0$, and $F_{\PF}(m) \ge F_{\mathrm{mat}}(m) + F_{\mathrm{cav,free}}$ for every $m$. Suppose that
+\begin{enumerate}[label=\textup{(H\arabic*)},leftmargin=2.6em,topsep=2pt]
+\item\label{H1} \emph{(ordinary fluctuations of the dipole)} $\sum_{n\ne0} w_k(\nu_n)\langle|M_k^{(n)}|^2\rangle_{\mathrm{mat}} \le C_{\mathrm{mat}} N$ for every mode, with $C_{\mathrm{mat}}$ independent of $k$ and $N$.
+\end{enumerate}
+Then the shift $\Delta F_{\PF} = F_{\PF} - F_{\mathrm{mat}} - F_{\mathrm{cav,free}}$ of the total free energy satisfies
+\begin{equation}\label{eq:nogo_F}
+0 \le \Delta F_{\PF} \le \frac{1}{2}\sum_{k=1}^M \lambda_k^2 \sum_{n\neq 0} w_k(\nu_n)\bigl\langle|M_k^{(n)}|^2\bigr\rangle_{\mathrm{mat}} \le \frac{C_{\mathrm{mat}}\bar{\alpha}}{2}\, M .
+\end{equation}
+Suppose in addition that the bare matter is not polarized by itself, in the sense that
+\begin{enumerate}[label=\textup{(H\arabic*)},leftmargin=2.6em,topsep=2pt,resume]
+\item\label{H2} \emph{(no ferroelectric liquid)} $[F_{\mathrm{mat}}(m) - F_{\mathrm{mat}}]/N \ge c_0 m^2 - o(1)$ with some $c_0 > 0$ independent of $N$, uniformly in $m$.
+\end{enumerate}
+Then
+\begin{equation}\label{eq:nogo_min}
+\frac{F_{\PF}(m) - F_{\PF}}{N} \ge \frac{F_{\mathrm{mat}}(m) - F_{\mathrm{mat}}}{N} - \frac{\Delta F_{\PF}}{N} \ge c_0 m^2 - \frac{C_{\mathrm{mat}}\bar\alpha}{2}\,\frac{M}{N} - o(1).
+\end{equation}
+If $M = o(N)$, the right-hand side is positive for every fixed $m \ne 0$ and large $N$. If $M/N \to \eta > 0$, it is positive for $|m| > \sqrt{C_{\mathrm{mat}}\bar{\alpha}\eta/(2c_0)}$ and large $N$, where $\bar\alpha$ now is the limit of the mean. For these $m$ the cavity cannot create a macroscopic centroid polarization at any fixed coupling strength.
+\item \textbf{Quantum barrier.} Suppose that the reacting unit and the environment interact only through the cavity, $V_{\mathrm{int}}(\mathbf{x}_{\mathcal{C}},\mathbf{x}_{\mathrm{env}}) = 0$, and that
+\begin{enumerate}[label=\textup{(H\arabic*)},leftmargin=2.6em,topsep=2pt,resume]
+\item\label{H3} \emph{(ordinary fluctuations in the reacting unit)} $\sum_{n\ne0} w_k(\nu_n)\langle|M_{k,\mathcal{C}}^{(n)}|^2\rangle_{\mathrm{mat}\mid Q} \le C_{\mathcal{C}}\NTS$ for $Q = Q_R$ and $Q = Q^\ddagger$, with $C_{\mathcal{C}}$ independent of $k$, $M$, $N$ and $\NTS$;
+\item\label{H4} \emph{(Gaussian-like environment)} $\mathbb{E}_{\tilde{\mathbb{P}}_{\mathrm{env}}}\bigl[\exp(-2\operatorname{Re}\sum_{k,n} A_k^{(n)*}B_k^{(n)})\bigr] \le \exp(2C_{\mathrm{env}}\mathcal{A})$ for every path of the reacting unit, with $C_{\mathrm{env}}$ independent of $M$, $N$ and $\NTS$.
+\end{enumerate}
+If $2C_{\mathrm{env}} \le 1$, then
+\begin{equation}\label{eq:thm1c_anderson}
+-\frac{1}{\beta}\langle\mathcal{A}\rangle_{\mathrm{mat}\mid Q_R} \le \Delta\Delta F^\ddagger_{\mathrm{QM}} \le \frac{1}{\beta}\langle\mathcal{A}\rangle_{\mathrm{mat}\mid Q^\ddagger}, \qquad \frac1\beta\langle\mathcal{A}\rangle_{\mathrm{mat}\mid Q} \le \frac{\alpha_{\max}C_{\mathcal{C}}}{2}\,\frac{M\NTS}{N}.
+\end{equation}
+If $2C_{\mathrm{env}} > 1$, then with $\Lambda_Q = \beta^{-1}\ln\langle e^{(2C_{\mathrm{env}}-1)\mathcal{A}}\rangle_{\mathrm{mat}\mid Q} \ge 0$, whenever these numbers are finite,
+\begin{equation}\label{eq:thm1c_gen}
+-\frac{1}{\beta}\langle\mathcal{A}\rangle_{\mathrm{mat}\mid Q_R} - \Lambda_{Q^\ddagger} \le \Delta\Delta F^\ddagger_{\mathrm{QM}} \le \frac{1}{\beta}\langle\mathcal{A}\rangle_{\mathrm{mat}\mid Q^\ddagger} + \Lambda_{Q_R}.
+\end{equation}
+Hence $|\Delta\Delta F^\ddagger_{\mathrm{QM}}| = O(M\NTS/N)$ at fixed temperature in the first case, and in the second case if
+\begin{enumerate}[label=\textup{(H\arabic*)},leftmargin=2.6em,topsep=2pt,resume]
+\item\label{H5} $\Lambda_{Q_R}$ and $\Lambda_{Q^\ddagger}$ are $O(M\NTS/N)$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\runin{Relation to earlier work.} Part~(a) is known, including for multiple modes~\cite{li2020_origin}, and baths with counterterms do not change the argument. The action in part~(b) was found by Li, Nitzan and Subotnik~\cite[Appendix~A]{li2020_origin} for one lossless mode and finitely many beads, and the weight $\nu^2/(\nu^2+\omega^2)$ also appears in the theory of Lenk et al.~\cite{lenk2022}. Rom\'an-Roche and Zueco~\cite{romanroche2022} derived an effective action for many modes, in another gauge. New here are the inequalities~\eqref{eq:nogo_F} and~\eqref{eq:nogo_min}. Earlier no-go theorems for a phase transition treat atoms~\cite{bialynicki1979} and, at zero temperature, electrons in one uniform mode~\cite{andolina2019}, or matter in one uniform mode at any temperature~\cite{romanroche2022}. For the barrier, part~(c) answers the question of Li, Nitzan and Subotnik that we quoted in the introduction, under its hypotheses. The symmetry behind it is translation in imaginary time. For tunneling out of metastable wells coupled to one mode, Kansanen~\cite{kansanen2023} found a correction of order $1/N$ in a semiclassical calculation.
+
+\runin{When the hypotheses hold.} Since $w_k < 1$ and the term $n = 0$ takes the mean away, Parseval's identity bounds the sum in~\ref{H1} by the variance of $M_k$. So~\ref{H1} holds in any liquid with short-range correlations, polar or not. Hypothesis~\ref{H2} excludes matter that is ferroelectric without a cavity. Both may hold uniformly in $\beta$, and then~\eqref{eq:nogo_min} also covers the limit $T \to 0$.
+
+Hypothesis~\ref{H4} is a uniform sub-Gaussian bound on the dipole of the dressed environment. In plain words, very large fluctuations are as rare as in a Gaussian law, for all $N$ and $M$ alike. It holds with $2C_{\mathrm{env}} \le 1$ for a Gaussian environment, such as a liquid in the random-phase approximation. With the covariance matrices $(\mathbf{G}_n)_{kk'} = \beta\lambda_k\lambda_{k'}\sqrt{w_kw_{k'}}\,\langle M_{k,\mathrm{env}}^{(n)}M_{k',\mathrm{env}}^{(-n)}\rangle_{\mathrm{mat}}$ one finds $2C_{\mathrm{env}} = \sup_{n\ne0}\|\mathbf{G}_n(\mathbf{I}+\mathbf{G}_n)^{-1}\|$, which is below one for every finite system and may come close to one when $M$ grows. It holds with $2C_{\mathrm{env}} = 1$ whenever the variables $B_k^{(n)}$ have a symmetric log-concave law under the bare measure $\mathbb{P}_{\mathrm{mat,env}}$, by Anderson's theorem~\cite{anderson1955}. Hypothesis~\ref{H5} holds at fixed $M$ and $\NTS$ for the quartic wells $V(q) = E_b(q^2-1)^2$ of our simulations if the dipole grows at most linearly, $|\mu(q)| \le c_1|q| + c_2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:eq}]
+\emph{Part (a).} The bath coordinates enter only through the combinations $y_{k\alpha} - c_{k\alpha}q_{c,k}/(m_{k\alpha}\omega_{k\alpha}^2)$. We integrate them out by a shift, and the counterterm makes the result independent of $q_{c,k}$ and $\mathbf{x}$. We then replace $q_{c,k}$ by $\tilde q_{c,k} = q_{c,k} + (\lambda_k/\omega_k)M_k(\mathbf{x})$. This change of variables has Jacobian one, and the cavity energy becomes $\frac12\omega_k^2\tilde q_{c,k}^2$, which no longer contains $\mathbf{x}$. This proves~\eqref{eq:cl_inv}.
+
+\emph{Part (b).} We expand $q_{c,k}(\tau) = \sum_n q_{c,k}^{(n)}e^{-i\nu_n\tau}$ and integrate out the baths. For each $k$ and $n$ the remaining cavity action is
+\[
+\frac{\beta\hbar}{2}\Bigl[\bigl(\nu_n^2 + |\nu_n|\hat{\gamma}_{c,k}(|\nu_n|) + \omega_k^2\bigr)|q_{c,k}^{(n)}|^2 + 2\omega_k\lambda_k\operatorname{Re}\bigl(q_{c,k}^{(n)*} M_k^{(n)}\bigr) + \lambda_k^2 |M_k^{(n)}|^2\Bigr].
+\]
+Completing the square in $q_{c,k}^{(n)}$ leaves $\frac{\beta\hbar}{2}\lambda_k^2 w_k(\nu_n)|M_k^{(n)}|^2$, and $w_k(0) = 0$. This is~\eqref{eq:Z_matsubara} and~\eqref{eq:dSeff}. The mean of the shifted coordinate vanishes, because for $n = 0$ the action contains $q_{c,k}^{(0)} + (\lambda_k/\omega_k)M_k^{(0)}$ only through its square.
+
+Since $\Delta S_{\mathrm{eff}} \ge 0$ on every path and the path measure is positive, the factor $e^{-\Delta S_{\mathrm{eff}}/\hbar}$ is at most one. This gives $\Delta F_{\PF} \ge 0$ and, on the paths in a window around $m$, also $F_{\PF}(m) \ge F_{\mathrm{mat}}(m) + F_{\mathrm{cav,free}}$. For the upper bound we use Jensen's inequality,
+\[
+e^{-\beta\Delta F_{\PF}} = \bigl\langle e^{-\Delta S_{\mathrm{eff}}/\hbar}\bigr\rangle_{\mathrm{mat}} \ge \exp\bigl(-\langle\Delta S_{\mathrm{eff}}\rangle_{\mathrm{mat}}/\hbar\bigr),
+\]
+and then~\ref{H1} together with $\lambda_k^2 = \alpha_k/N$. This is~\eqref{eq:nogo_F}. Finally we subtract $F_{\PF} = F_{\mathrm{mat}} + F_{\mathrm{cav,free}} + \Delta F_{\PF}$ from the lower bound for $F_{\PF}(m)$, and~\ref{H2} gives~\eqref{eq:nogo_min}.
+
+\emph{Part (c).} Without a direct interaction, the paths of the reacting unit and of the environment are independent under the bare measure. We compare $Z_{\PF}(Q)$ with the partition function $Z_{\PF}^{(\setminus\mathcal{C})}(Q)$ of a system in which only the environment couples to the cavity. Its free energy differs from $F_{\mathrm{mat}}(Q)$ by a constant that does not depend on $Q$ and therefore drops out of the barrier. Since $|A+B|^2 = |A|^2 + |B|^2 + 2\operatorname{Re}A^*B$, the ratio is
+\begin{equation}\label{eq:Zratio}
+\frac{Z_{\PF}(Q)}{Z_{\PF}^{(\setminus\mathcal{C})}(Q)} = \left\langle e^{-\mathcal{A}} \; \mathbb{E}_{\tilde{\mathbb{P}}_{\mathrm{env}}}\!\left[\exp\!\left(-2\operatorname{Re}\sum_{k,\,n\neq 0} A_k^{(n)*} B_k^{(n)}\right)\right]\right\rangle_{\mathrm{mat}\mid Q}.
+\end{equation}
+
+Now the symmetry enters. The dressed law of the environment is invariant under a shift of imaginary time by $\delta$, and such a shift multiplies $B_k^{(n)}$ by $e^{i\nu_n\delta}$. Since only $n \ne 0$ occurs in~\eqref{eq:Zratio}, it follows that $\mathbb{E}_{\tilde{\mathbb{P}}_{\mathrm{env}}}[B_k^{(n)}] = 0$. This holds in every equilibrium liquid, even in a polar one with $\langle\mu\rangle \ne 0$. By Jensen's inequality the inner expectation is at least $1$, and a second use of Jensen's inequality gives
+\[
+F_{\PF}(Q) - F_{\PF}^{(\setminus\mathcal{C})}(Q) \le \frac1\beta\langle\mathcal{A}\rangle_{\mathrm{mat}\mid Q}.
+\]
+In the other direction,~\ref{H4} bounds the ratio~\eqref{eq:Zratio} by $\langle e^{(2C_{\mathrm{env}}-1)\mathcal{A}}\rangle_{\mathrm{mat}\mid Q}$. If $2C_{\mathrm{env}} \le 1$, this is at most $1$, and the difference of the free energies is non-negative. If $2C_{\mathrm{env}} > 1$, the difference is at least $-\Lambda_Q$. We take these bounds at $Q^\ddagger$ and at $Q_R$ and subtract, which proves~\eqref{eq:thm1c_anderson} and~\eqref{eq:thm1c_gen}. The bound on $\beta^{-1}\langle\mathcal{A}\rangle$ is~\ref{H3} with $\lambda_k^2 = \alpha_k/N$.
+\end{proof}
+
+\begin{remark}[Direct coupling between solute and solvent]\label{rem:solvent}
+Part~(c) excludes a direct interaction between the reacting unit and its surroundings. If there is one, the cavity can also act on the reaction through the solvent, as in the model of Mandal, Li and Huo~\cite{mandal2022_collective}. A bound would then need control over how the correlations of the solvent decay away from the solute. We look at this case numerically in Section~\ref{sec:suite1}, and it is part of Open Question~\ref{oq:realtime}.
+\end{remark}
+
+\subsection{Reaction rates in linear response}\label{sec:thm2}
+
+Free energies do not determine a rate. We now ask how the cavity acts on the motion across the barrier when all other molecules respond linearly. For the reacting molecule the cavity is then one more source of friction. What friction does to a reaction depends on how much of it is already there.
+
+\runin{Two kinds of friction.} With strong friction, a molecule is kicked back and forth on top of the barrier. A cavity adds to the friction and slows the reaction. This is the regime of Grote--Hynes theory, and there we bound the slowing down. With weak friction, a molecule that has crossed the barrier still has too much energy and often returns. A cavity can take up this energy, and then it speeds up the reaction. This is the regime of energy diffusion. The quantity to bound is now the energy that a molecule loses to the cavity on its way across the barrier.
+
+Part~(a) of the theorem below contains these two bounds. Part~(b) asks whether a solvent of aligned molecules can play the role of many molecules that react together, and part~(c) counts the modes of a planar cavity.
+
+\runin{Notation.} Let the reacting unit $\mathcal{C}$ consist of $\NTS$ equal dipoles that move together. Its mass is $M_{\mathcal{C}} = \NTS m_0$, and it couples to mode $k$ with strength
+\[
+v_k = \lambda_k u_k(\mathbf{r}_{\mathcal{C}})\,\NTS\,\mu_0', \qquad \mathbf{v}_{\mathcal{C}} = (v_1,\dots,v_M)^T .
+\]
+It interacts with the other $N - \NTS$ molecules, the spectators, only through the cavity. The modes have constant damping rates $0 < \gamma_{\min} \le \gamma_{c,k} \le \gamma_{\max}$ and frequencies $\omega_k \ge \omega_{\min} > 0$. We use Laplace transforms $\hat f(z) = \int_0^\infty e^{-zt}f(t)\,\dd t$. Spectator $j$ responds to the mode field $\hat E_k = \omega_k\hat q_{c,k} + \lambda_k\hat M_k$ with a scalar susceptibility $\hat\chi_j$, so that $\hat\mu_j = -\hat\chi_j\sum_k\lambda_k u_k(\mathbf{r}_j)\hat E_k$. We collect the modes and the spectators in the matrices
+\[
+\mathbf{D}(z) = \operatorname{diag}\!\left(\frac{z^2+z\gamma_{c,k}}{z^2+z\gamma_{c,k}+\omega_k^2}\right), \qquad \Lambda_{kk'}(z) = \lambda_k\lambda_{k'}\sum_{j\notin\mathcal{C}} u_k(\mathbf{r}_j)\,u_{k'}(\mathbf{r}_j)\,\hat\chi_j(z).
+\]
+
+\begin{theorem}[Rates with many modes]\label{thm:dyn}
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=3pt]
+\item \textbf{Memory kernel and two bounds.} Eliminating the modes and the spectators gives a generalized Langevin equation for $Q_{\mathcal{C}}$ with the additional memory kernel
+\begin{equation}\label{eq:matrix_dyson}
+\hat{K}_{\mathrm{cav}}(z) = \frac{1}{z M_{\mathcal{C}}}\, \mathbf{v}_{\mathcal{C}}^T \left[\mathbf{I} + \mathbf{D}(z)\mathbf{\Lambda}(z)\right]^{-1} \mathbf{D}(z)\,\mathbf{v}_{\mathcal{C}} .
+\end{equation}
+If $\mathbf{\Lambda}(z)$ is diagonal, the modes do not mix, and
+\begin{equation}\label{eq:scalar_dyson}
+\hat{K}_{\mathrm{cav}}(z) = \frac{1}{z M_{\mathcal{C}}}\sum_{k=1}^M \frac{v_k^2\,D_{kk}(z)}{1 + D_{kk}(z)\Lambda_{kk}(z)} .
+\end{equation}
+
+\emph{Grote--Hynes bound.} Suppose that $\hat\chi_j(\lambda)$ is non-negative and non-increasing for $\lambda > 0$, and that $\lambda\hat K_{\mathrm{mat}}(\lambda)$ is non-decreasing for the friction $\hat K_{\mathrm{mat}}$ of the bare solvent. Let $\omega^\ddagger$ be the barrier frequency, and let $\lambda_0$ and $\lambda_{\mathrm{GH}}$ be positive roots of the Grote--Hynes equation~\cite{grote1980} without and with the cavity. Then the transmission coefficients $\kappa_{\mathrm{GH}} = \lambda_{\mathrm{GH}}/\omega^\ddagger$ and $\kappa_{\mathrm{GH},0} = \lambda_0/\omega^\ddagger$ satisfy, for every coupling strength,
+\begin{equation}\label{eq:dyn_bound}
+0 \le \frac{\kappa_{\mathrm{GH},0} - \kappa_{\mathrm{GH}}}{\kappa_{\mathrm{GH},0}} \le \frac{\lambda_0\hat{K}_{\mathrm{cav}}(\lambda_0)}{\lambda_0^2} \le \frac{1}{M_{\mathcal{C}}\lambda_0^2}\sum_{k=1}^M v_k^2\, \frac{\lambda_0^2+\lambda_0\gamma_{c,k}}{\lambda_0^2+\lambda_0\gamma_{c,k}+\omega_k^2} .
+\end{equation}
+If the solvent friction is a constant $\gamma_m \ge 0$, the denominator $\lambda_0^2$ in front of both upper bounds may be replaced by the larger $\omega^{\ddagger2}$.
+
+\emph{Dissipation bound.} Suppose instead that the spectators are passive, $\omega\operatorname{Im}\hat\chi_j(-i\omega) \ge 0$ for $\omega > 0$. Then
+\begin{equation}\label{eq:pgh_accretive}
+0 \le \operatorname{Re}\hat{K}_{\mathrm{cav}}(-i\omega) \le \frac{1}{M_{\mathcal{C}}}\sum_{k=1}^M v_k^2 \,\frac{\gamma_{c,k}^2 + \omega^2}{\gamma_{c,k}\,\omega_k^2} \qquad \text{for all } \omega > 0 .
+\end{equation}
+Let the barrier be quartic, $V = E_b(\tilde Q^2 - \tilde q_0^2)^2$, in the unit-mass coordinate $\tilde Q = \sqrt{M_{\mathcal{C}}}\,Q_{\mathcal{C}}$, with barrier frequency $\omega_b$. On the separatrix $\tilde Q(t) = \sqrt2\,\tilde q_0\operatorname{sech}(\omega_b t)$ of the uncoupled motion, with velocity transform $\tilde v_{\mathrm{sep}}(\omega)$, the energy lost to the cavity is
+\begin{equation}\label{eq:pgh_global}
+\delta E_{\mathrm{cav}}^{(0)} \equiv \frac{1}{\pi}\int_0^\infty |\tilde{v}_{\mathrm{sep}}(\omega)|^2 \operatorname{Re}\hat{K}_{\mathrm{cav}}(-i\omega)\,\dd\omega \le \tilde q_0^2\sum_{k=1}^M \frac{v_k^2}{M_{\mathcal{C}}\,\omega_k^2}\left(\frac{4}{3}\,\omega_b\gamma_{c,k} + \frac{28}{15}\,\frac{\omega_b^3}{\gamma_{c,k}}\right).
+\end{equation}
+\item \textbf{Static alignment of harmonic molecules does not help.} Let the spectators form clusters of $N_{\mathrm{corr}}$ identical harmonic oscillators of mass one and frequency $\omega_{\mathrm{mol}}$, with the same mode profile inside a cluster, and let $V_{\mathrm{align}} = \frac{K}{2N_{\mathrm{corr}}}\sum_{i<j}(x_i-x_j)^2$ with $K \ge 0$ align them. Let the reaction involve a single molecule. In classical equilibrium and for $N_{\mathrm{corr}} \ge 2$, the Kirkwood factor
+\[
+g_K = \frac{\langle(\sum_i x_i)^2\rangle}{N_{\mathrm{corr}}\langle x_i^2\rangle} = \frac{N_{\mathrm{corr}}}{1 + (N_{\mathrm{corr}}-1)\,\omega_{\mathrm{mol}}^2/(\omega_{\mathrm{mol}}^2+K)}
+\]
+grows strictly with $K$, from $1$ at $K = 0$, but only because $\langle x_i^2\rangle$ shrinks. The frequency of the center of mass, the collective oscillator strength per molecule and the response of the cluster to the cavity do not depend on $K$.
+\item \textbf{Counting modes in a planar cavity.} Let $W \ge 0$ be a weight on $[\omega_0,\infty)$ that is Riemann integrable on compact intervals and bounded by a non-increasing function $\bar W$ with $\int_{\omega_0}^\infty\omega\bar W(\omega)\,\dd\omega < \infty$. Consider the modes of one longitudinal branch with lower edge $\omega_0$ and with both polarizations, in a square cavity of side $L_{xy}$, and set $\Meff[W] = \sum_k W(\omega_k)$. Then the mirror area cancels, and
+\begin{equation}\label{eq:etaFP_gen}
+\etaFP[W] \equiv \lim_{L_{xy}\to\infty}\frac{\Meff[W]}{N} = \frac{n_r^2}{\pi \rho L_z c^2}\int_{\omega_0}^{\infty} \omega\, W(\omega)\,\dd\omega .
+\end{equation}
+With $\lambda_{\mathrm{IR}} = 2\pi c/\omega_0$ and $\eta_* = 4\pi n_r^2/(\rho L_z\lambda_{\mathrm{IR}}^2)$, the band $[\omega_0,\omega_0+\Delta\omega]$ with weight one, a Lorentzian of width $\Gamma$ cut off at $\omega_{\max}$, and the weight $(\omega_0/\omega)^2$ up to a cutoff $\omega_{\mathrm{UV}}$ give
+\begin{align}
+\etaFP^{\mathrm{box}} &= \eta_*\!\left[\frac{\Delta\omega}{\omega_0} + \frac{1}{2}\left(\frac{\Delta\omega}{\omega_0}\right)^{\!2}\right], \label{eq:etaFP_box}\\
+\etaFP^{\mathrm{Lor}} &= \eta_*\!\left[\frac{\Gamma}{\omega_0}\arctan\frac{\omega_{\max}-\omega_0}{\Gamma} + \frac{\Gamma^2}{2\omega_0^2}\ln\!\left(1 + \frac{(\omega_{\max}-\omega_0)^2}{\Gamma^2}\right)\right], \label{eq:etaFP_lor}\\
+\etaFP^{\mathrm{FB}} &= \eta_*\ln\frac{\omega_{\mathrm{UV}}}{\omega_0} . \label{eq:etaFP_fb}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+Both bounds in part~(a) weigh a mode by $\omega_k^{-2}$, so that each single mode far above the molecular vibration counts little. In one branch their sum grows only like a logarithm. This is why the full-band number $\etaFP^{\mathrm{FB}}$ is the relevant one for them. That planar cavities have far fewer polariton states than molecular states is well known~\cite{vurgaftman2020,arnardottir2020}, and part~(c) gives the weighted ratios in closed form. The two bounds hold for every spatial arrangement of the molecules. We evaluate the first one for real cavities below, and we use the second one only for its scaling (Proposition~\ref{prop:escape}). For the Grote--Hynes rate the proof shows more: at given couplings $\lambda_k$, the spectators can only make the effect of the cavity smaller. For a single mode, the collective dilution of the Pollak--Grabert--H\"anggi (PGH) rate was found by Du, Poh and Yuen-Zhou~\cite{du2023_pgh}, and one molecule in a cavity was treated by Li, Mandal and Huo~\cite{li2021_natcommun} and by Lindoy, Mandal and Reichman~\cite{lindoy2022}. In the full PGH theory~\cite{pollak1989} the separatrix itself depends on the coupling, and turning lost energy into a rate needs one more step. The bound~\eqref{eq:pgh_global} is about the uncoupled separatrix only.
+
+\runin{Idea of the proof.} The full proof is in Appendix~\ref{app:special}. For $\lambda > 0$, the quantity $\lambda\hat K_{\mathrm{cav}}(\lambda)$ is a quadratic form in the inverse of the positive matrix $\mathbf{D}(\lambda)^{-1} + \mathbf{\Lambda}(\lambda)$. The first term comes from the modes and the second from the spectators. Both decrease with $\lambda$, and inversion reverses the order of positive matrices. So the spectators can only make the kernel smaller, and $\lambda\hat K_{\mathrm{cav}}(\lambda)$ grows with $\lambda$. Subtracting the two Grote--Hynes equations then gives~\eqref{eq:dyn_bound}. At an imaginary argument the matrix is no longer positive, but it has a positive Hermitian part, to which passive spectators can only add. This gives~\eqref{eq:pgh_accretive}, and an integral over the separatrix gives~\eqref{eq:pgh_global}.
+
+\runin{What this means for a real cavity.} The Grote--Hynes bound can be written without any property of the liquid. Let $m$ be the mass and $q = |\mathrm{d}\mu/\mathrm{d}Q|$ the effective charge of one reacting molecule along its reaction coordinate, and let $r_q = q^2/(4\pi\varepsilon_0mc^2)$ be the classical radius that belongs to them. For one branch of modes between ideal mirrors, up to the frequency $\omega_{\mathrm{UV}}$, the bound~\eqref{eq:dyn_bound} becomes
+\begin{equation}
+\frac{\kappa_{\mathrm{GH},0} - \kappa_{\mathrm{GH}}}{\kappa_{\mathrm{GH},0}} \le 4\NTS\left(1 + \frac{\gamma_{\max}}{\lambda_0}\right)\frac{r_q}{L_z}\,\ln\frac{\omega_{\mathrm{UV}}}{\omega_0} , \tag{$\dagger$}\label{eq:explicit}
+\end{equation}
+in the limit of a large mirror area, wherever the molecule sits and however it is oriented (Appendix~\ref{app:special}). Here $\lambda_0$ is the rate at which the molecule leaves the top of the barrier without the cavity, and $\gamma_{\max}$ is the largest loss rate of a mode. The factor in brackets is close to one if the light stays in the cavity for much longer than the molecule needs to leave the barrier.
+
+The concentration, the Rabi splitting and the refractive index have canceled. Apart from the damping factor and the cutoff, only the mirror distance is left of the cavity. For a unit charge and a mass of $1$\,u (one atomic mass unit), $r_q = 1.55\times10^{-18}$\,m. A heavier mass makes $r_q$ smaller, and a larger charge makes it larger, as $q^2/m$. With mirrors a few micrometers apart and a cutoff at $100\,\omega_0$, the bound is therefore of order $10^{-12}$ to $10^{-11}$ for a single reacting molecule, apart from the damping factor. 
+
+A real cavity has all branches. For $n_z \ge 1$ the logarithms add up to at most $\omega_{\mathrm{UV}}n_rL_z/(\pi c)$, so that the mirror distance cancels, and the branch $n_z = 0$ adds a few percent if $\lambda_0 \ge \omega_0/50$ (Appendix~\ref{app:special}). This holds for planar cavities. In a cavity that is small in all three directions only few molecules share a mode, and the effect can be large (Section~\ref{sec:thm3}). At the parameters of the studies in Section~\ref{sec:exp} for which we evaluate the bound, the whole cavity gives at most $4\times10^{-10}$ up to the same cutoff, again without the damping factor. That factor now belongs to the most lossy of all the modes that we count, and the number grows in proportion to the cutoff. Most of these modes are also there without mirrors. So this is a bound on the whole coupling to the light, and not on the change that the mirrors make.
+
+The bound holds for a reaction that feels the strongly coupled molecules only through the cavity, and it limits a slowing down only. In a real liquid the reactant also touches molecules that are coupled to the light, and what they pass on is not included.
+
+\runin{When modes mix.} The simple form~\eqref{eq:scalar_dyson} needs mode profiles that are orthogonal over the spectators. For molecules at independent random places and with random directions this is true on average, and the deviation is of the size $\sqrt{M\ln M/N}$ (Appendix~\ref{app:special}). In a planar cavity this is small, because $M/N$ is small. We do not prove it for the correlated positions in a real liquid. The two bounds of part~(a) do not need it. One case matters for simulations. If all molecules are placed at the same point of every mode, so that $u_k \equiv 1$, then $\mathbf{\Lambda}$ has rank one and the modes screen each other. The kernel of $M$ equal modes then stays of order $\NTS/N$ however large $M$ is, at every $z > 0$ at which the spectators respond (Proposition~\ref{prop:mixing}(b), which also treats complex $z$). A simulation of this kind misses the effect of having many modes, as we show in Section~\ref{sec:suite1}.
+
+\subsection{Three channels for a large effect}\label{sec:thm3}
+
+The bounds also say where a cavity can matter. Either the ratio $M\NTS/N$ is not small, or the system is not in the dark. For the first case we have a guide, which is not a theorem. We expect a change of order one when
+\begin{equation}\label{eq:escapeA}
+\frac{N}{\Meff \NTS} \lesssim \mathcal{C}^*_{\mathrm{model}},
+\end{equation}
+where the constant depends on the reaction, on $\OmR$ and on the friction. There are two ways to get there: a small cavity, which we call channel~(A), and a concerted reaction, channel~(B). A concerted step of a fixed size does not help if $N$ grows and $M$ does not. Light from outside is channel~(C). These channels are the escape routes of the title.
+
+\begin{proposition}[Scaling of three escape channels]\label{prop:escape}
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=3pt]
+\item \textbf{In the dark: small cavities (A) and concerted reactions (B).} Let the height and the frequency of the barrier and the friction of the solvent be fixed. Then the bounds~\eqref{eq:dyn_bound} and~\eqref{eq:pgh_global} grow linearly in $\NTS$, and in a planar cavity they scale like $\NTS\,\etaFP^{\mathrm{FB}}(\omega_{\mathrm{UV}})$. If instead every molecule of the unit adds its own barrier, so that the height grows like $\NTS$, the bound~\eqref{eq:pgh_global} grows like $\NTS^2$. The bound of Theorem~\ref{thm:eq}(c) scales like $M\NTS/N$. For a fixed number of beads, bounded damping and unweighted dipole fluctuations of order $\NTS$, its Matsubara sum also falls off like $\omega_k^{-2}$ for high modes. In continuous imaginary time,~\ref{H3} alone does not imply such a decay.
+\item \textbf{With light: macroscopic pumping (C).} In classical dynamics the force of mode $k$ depends on the shifted coordinate $\tilde q_{c,k} = q_{c,k} + (\lambda_k/\omega_k)M_k$. In equilibrium $\langle\tilde q_{c,k}^2\rangle = \kB T/\omega_k^2$, for every $N$ and even if the matter is polarized. (For an uncoupled quantum mode it is $\frac{\hbar}{2\omega_k}\coth\frac{\beta\hbar\omega_k}{2}$, which does not depend on $N$ either.) Suppose now that a fixed fraction $f_{\mathrm{exc}}$ of the molecules is excited in phase, and that $\langle\tilde q_{c,k}^2\rangle = c(f_{\mathrm{exc}})\,N$ with some $c > 0$ independent of $N$. Then the second moment of the driving field does not depend on $N$,
+\begin{equation}\label{eq:escapeC}
+\lambda_k^2 \langle \tilde{q}_{c,k}^2\rangle = \alpha_k\, c(f_{\mathrm{exc}}) = \Theta(1) \quad \text{as } N \to \infty,
+\end{equation}
+and it acts on every molecule with $u_k(\mathbf{r}_i)\mu'_{i,k} \ne 0$. Two weaker ways of driving the system fail:
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]
+\item \emph{One excited molecule.} Consider an isolated harmonic system, at rest or in thermal equilibrium, whose energy is at least $\sigma$ times the sum of the bare energies, with $0 < \sigma \le 1$ independent of $N$. If one donor receives the mean work $W_{\mathrm{inj}}$ from a momentum kick, then at all later times the excess energy of the other molecules is, on average over them, at most $W_{\mathrm{inj}}/(\sigma(N-1))$.
+\item \emph{A hot cavity.} Let the modes be kept at $T_{\mathrm{cav}}$ with damping $\gamma_c$ and the molecules at $T_{\mathrm{mol}}$ with damping $\gamma_m$. In the steady state the mean kinetic temperature of the molecules rises by at most $\frac{M\gamma_c}{N\gamma_m}T_{\mathrm{cav}}$, and by at most $\frac{M\gamma_c}{N\gamma_m}(T_{\mathrm{cav}} - T_{\mathrm{mol}})$ if the kinetic temperature of no mode is below $T_{\mathrm{mol}}$.
+\end{itemize}
+\end{enumerate}
+\end{proposition}
+
+The proof is in Appendix~\ref{app:special}. The first part follows from the bounds above, and the second from equipartition and conservation of energy.
+
+How $c(f_{\mathrm{exc}})$ depends on the fraction is a matter of preparation. If a fraction $f_{\mathrm{exc}}$ of the molecules receives the same momentum kick, as in our simulations, the collective mode gets an amplitude proportional to $f_{\mathrm{exc}}\sqrt N$, and in the harmonic approximation $c \propto f_{\mathrm{exc}}^2$. If a pulse excites all molecules evenly, $c$ is proportional to the energy per molecule. Kicks with random phases do not add up to a macroscopic field. Whether the field in~\eqref{eq:escapeC} changes a reaction still depends on its spectrum, on its lifetime and on the coupling. We do not claim that these three channels are the only ones. The direct solvent coupling of Remark~\ref{rem:solvent}, for example, lies outside our bounds.
+
+\subsection{Electrons, and rates at a fixed time}\label{sec:further}
+
+Two limitations of the theorems can be pushed back. The first concerns the electrons. Theorem~\ref{thm:eq} treats the nuclei as distinguishable particles on one electronic surface, because its proof needs a positive measure on their paths. The bound on the total free energy does not need this.
+
+\begin{proposition}[Electrons and nuclei]\label{prop:electrons}
+Let $H_{\mathrm{mat}}$ be the full Hamiltonian of the electrons and nuclei with their Coulomb forces, on the space with the exchange symmetry of the identical particles. Let each $M_k$ be a real function of all positions that is symmetric in the identical particles, such as the total dipole along mode $k$. Let every mode have a bath of finitely many oscillators, and let~\eqref{eq:HPF} define $H_{\PF}$ as a sum of quadratic forms that are bounded below. If the partition functions and the averages $\langle M_k^2\rangle_{\mathrm{mat}}$ are finite, then
+\[
+0 \le \Delta F_{\PF} \le \frac12\sum_{k=1}^M\lambda_k^2\,\operatorname{Var}_{\mathrm{mat}}(M_k), \qquad \operatorname{Var}_{\mathrm{mat}}(M_k) = \langle M_k^2\rangle_{\mathrm{mat}} - \langle M_k\rangle_{\mathrm{mat}}^2 .
+\]
+In particular $\Delta F_{\PF} \le \frac12C\bar\alpha\,M$ if $\lambda_k^2 = \alpha_k/N$ and $\operatorname{Var}_{\mathrm{mat}}(M_k) \le CN$ for every mode.
+\end{proposition}
+
+\begin{proof}
+Write $H_{\PF} = H_{\mathrm{mat}} + H_c$, where $H_c$ contains the modes, their baths and the coupling. The Golden--Thompson inequality~\cite{golden1965,thompson1965}, which also holds for operators of this kind~\cite{ruskai1972}, gives
+\[
+Z_{\PF} \le \mathrm{Tr}\bigl[e^{-\beta H_{\mathrm{mat}}/2}\,e^{-\beta H_c}\,e^{-\beta H_{\mathrm{mat}}/2}\bigr] .
+\]
+The matter enters $H_c$ only through its positions $\mathbf{X}$. For fixed $\mathbf{X}$ we shift $q_{c,k}$ by $(\lambda_k/\omega_k)M_k(\mathbf{X})$, and we shift each bath oscillator by the corresponding amount, so that the counterterms keep their form. This turns $H_c$ into the Hamiltonian of the empty cavity with its baths. The trace over the modes and baths is therefore $Z_{\mathrm{cav,free}}$ for every $\mathbf{X}$, and the right-hand side is $Z_{\mathrm{mat}}Z_{\mathrm{cav,free}}$. Since $H_c$ commutes with exchanges of identical particles, all this holds on the space with the given symmetry. This proves the lower bound.
+
+For the upper bound we first note that a constant can be added to $M_k$. It is absorbed by a shift of $q_{c,k}$ and of the baths, and neither $Z_{\PF}$ nor $Z_{\mathrm{mat}}$ changes. So we may assume that $\langle M_k\rangle_{\mathrm{mat}} = 0$. The Gibbs variational principle with the uncoupled state gives
+\[
+\Delta F_{\PF} \le \sum_{k=1}^M\Bigl(\omega_k\lambda_k\langle q_{c,k}\rangle\langle M_k\rangle_{\mathrm{mat}} + \tfrac12\lambda_k^2\langle M_k^2\rangle_{\mathrm{mat}}\Bigr) = \frac12\sum_{k=1}^M\lambda_k^2\langle M_k^2\rangle_{\mathrm{mat}} . \qedhere
+\]
+\end{proof}
+
+Both inequalities in the proof are standard tools. For large systems they have a simple consequence. Let the $\alpha_k$ be bounded, let $M = o(N)$, and let the dipole of the bare liquid have a variance of order $N$, as in a liquid with short-range correlations. Then the free energy per molecule, with the free energy of the empty cavity subtracted, has the same limit with and without the coupling. Suppose that this holds in a whole region of temperatures and of other parameters of $H_{\mathrm{mat}}$. Then the two limits agree there as functions of the parameters, and the coupling cannot cause a phase transition that shows in them. The energy of a few molecules may still change, since a change of order one in the total is allowed.
+
+The second limitation concerns the rates. Theorem~\ref{thm:dyn} assumes linear response. For weak friction, where a cavity speeds up a reaction, it bounds the energy that a molecule loses to the cavity, but not the rate. For classical molecules with their full anharmonic motion there is a bound at every fixed time. Let the molecules have mass one, the double wells $V(x) = E_b(x^2-1)^2$, the dipole $\mu(x) = x$ and no direct interaction, and let one mode with $u \equiv 1$ couple them at a fixed splitting $\OmR$. The molecules and the mode follow Langevin dynamics at temperature $T$ with friction constants $\gamma_m > 0$ and $\gamma_c > 0$. The initial law is the equilibrium law under the condition $x_1(0) = 0$, so that molecule~$1$ sits at the top of its barrier. Let
+\[
+\kappa_N(t) = \frac{\langle\dot x_1(0)\,\theta(x_1(t))\rangle}{\langle\dot x_1(0)\,\theta(\dot x_1(0))\rangle}
+\]
+be its transmission coefficient, where $\theta$ is the step function, and let $\kappa_\infty(t)$ be the same quantity without a cavity.
+
+\begin{proposition}[Rates at a fixed time]\label{prop:fixedtime}
+For every $t > 0$ there is a number $C(t)$ such that $|\kappa_N(t) - \kappa_\infty(t)| \le C(t)/N$ for all $N \ge 1$.
+\end{proposition}
+
+The proof is in Appendix~\ref{app:special}. The force of the light on one molecule has the size $N^{-1/2}$, and one could fear a change of the same size. The proof finds a second factor $N^{-1/2}$, because the field of all the others is nearly independent of the reacting molecule and has mean zero. The proposition covers the quantity that we simulate with one mode and equal molecules in Section~\ref{sec:suite1}, for weak and for strong friction. It does not tell us how large $C(t)$ is. In the simulations with weak friction, $N(\kappa_N-\kappa_\infty)$ levels off near one. We have no bound that is uniform in $t$, so it is not a statement about the rate constant itself.
+\section{Simulations}\label{sec:sim}
+
+The theorems give upper bounds. We now look at a nonlinear model that is simple enough to simulate with many molecules and many modes, and we ask three things. Does the model respond to a cavity at all? What happens when molecules are added? And do the three channels of Section~\ref{sec:thm3} really work?
+
+\runin{The model.} Each molecule moves in the double well $V(q) = E_b(q^2-1)^2$ and has the dipole $\mu(q) = q$, as in Proposition~\ref{prop:fixedtime}. We use units with $\kB T = 1$ and mass $1$. Unless we say otherwise, the barrier is $E_b = 5\,\kB T$. A molecule then vibrates in its well with the frequency $\omega_0 = \sqrt{8E_b} \approx 6.3$, and the barrier has the frequency $\omega^\ddagger = \sqrt{4E_b} \approx 4.5$. When we change $N$, we keep the collective splitting $\OmR$ fixed. We measure the transmission coefficient $\kappa(t)$ of Section~\ref{sec:further}: one molecule starts on top of the barrier, everything else starts in equilibrium, and we check which side the molecule is on after a time $t$. We write $\Delta\kappa$ for the value with the cavity minus the value without it. The barrier is low enough for a molecule to cross back later, so $\kappa(t)$ has no exact plateau. It is a transmission coefficient at a given time and not a rate constant, and we always compare runs at the same time.
+
+We simulate weak and strong friction. As explained at the start of Section~\ref{sec:thm2}, a cavity speeds up the reaction in the first case and slows it in the second, to which the bound~\eqref{eq:dyn_bound} applies.
+
+We have two independent implementations. The second uses a different integrator and different random numbers, and it reproduces the central results. Appendix~\ref{app:concordance} describes the methods, the errors and the tests, and it compares the two implementations. Appendix~\ref{app:tables} lists the results of the runs. Numbers in parentheses are standard errors of the last digits.
+
+\subsection{Classical molecules}\label{sec:suite1}
+
+We begin with classical nuclei and classical light.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_classical.pdf}
+\caption{\textbf{Classical simulations: the effect of one mode shrinks as molecules are added, and it stays if modes are added in step.} Weak friction in blue, strong friction in orange in (a) and (b). (a)~Resonance for a few molecules. (b)~Size of the shift for one mode and $N$ molecules, at $t = 40$ (weak friction) and $t = 6$ (strong friction). The dashed line is $1/N$. For more molecules than shown here the shift is not resolved (Table~\ref{tab:sizes}). (c)~Weak friction, $M$ modes with $M/N$ fixed and random mode profiles. The dashed line is one mode. Its last point has the error $0.028$ and agrees with the value without a cavity. (d)~Weak friction, 64 modes and 256 molecules, from the second implementation. These values are means over earlier times, $t = 12$ to $16$, and therefore a little higher than those in (c). If all molecules see the same mode profile, the 64 modes act together like a single mode. Points that would cover each other are drawn a little to the side.}
+\label{fig:master}
+\end{figure}
+
+\runin{A single molecule.} The model responds strongly to a cavity when nothing is diluted (Figure~\ref{fig:master}(a)). For one molecule with weak friction, $\kappa$ rises from $0.075$ to $0.38$, peaking when the cavity is tuned to $\omega_c = 5.5$, a little below the vibrational frequency in the well. This is an increase by a factor of five. With strong friction the cavity slows the reaction. The effect grows as the frequency of the mode decreases and reaches $-44\%$ at the lowest frequency that we tried.
+
+\runin{More molecules.} Now we add molecules to the same mode (Figure~\ref{fig:master}(b)). With weak friction the shift falls from $\Delta\kappa = 0.30$ for one molecule to $0.017(1)$ for $64$ and $0.011(2)$ for $128$ molecules. From $N = 256$ to $N = 65{,}536$ it is not resolved. For a few molecules it falls more slowly than $1/N$, but then $N\Delta\kappa$ levels off near one. This is consistent with Proposition~\ref{prop:fixedtime}, which requires $N\Delta\kappa$ to stay bounded for all $N$. The simple curve $1/(N+2.3)$ describes the shift from one molecule on, and a law $1/\sqrt N$ is excluded, also for $N \ge 16$ alone (Table~\ref{tab:sizes} and Appendix~\ref{app:sizes}). With strong friction, the shift is $-0.122(1)$ for one molecule. It falls somewhat faster than $1/N$ and is resolved up to $N = 16$, where it is $-0.004(1)$.
+
+\runin{More modes.} A real cavity has many modes. If we add modes in step with the molecules, the effect is not diluted (Figure~\ref{fig:master}(c)). With one mode for every four molecules, $\kappa$ is $0.235(2)$ for the smallest system, $N = 4$. From $N = 16$ to $N = 4{,}096$ it stays at $0.22$. With fewer modes, $M/N = 1/8$, $1/16$ and $1/64$, it is constant from $N = 64$ on as well (Table~\ref{tab:modes}). So it is the ratio $M/N$ that counts, as in the bounds.
+
+It also matters that the modes are different (Figure~\ref{fig:master}(d) and Table~\ref{tab:shapes}). Sixty-four orthogonal modes raise $\kappa$ from $0.085(7)$ to $0.239(8)$. If all molecules sit at the same position in every mode, the same $64$ modes give $0.098(8)$, which we cannot distinguish from the value without the cavity. The modes then screen each other. Proposition~\ref{prop:mixing}(b) shows this in linear response, and here we see it in a nonlinear system. A simulation that couples all molecules equally to all modes will therefore miss the effect of having many modes.
+
+\runin{Disorder and solvent.} Random orientations of the molecules and different wells for the spectators do not stop the decrease with $N$. We also coupled the cavity to the solvent only, and the reacting molecule to its six nearest solvent molecules, a case that Theorem~\ref{thm:eq}(c) does not cover (Remark~\ref{rem:solvent}). The largest shift is $+0.034(20)$, for the smallest system (Table~\ref{tab:shapes}). These runs neither show nor exclude an effect that is passed on by the solvent.
+
+\subsection{Quantum nuclei and quantum light}\label{sec:suite2}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_quantum.pdf}
+\caption{\textbf{Quantum simulations: with one mode the effect fades as molecules are added, and with a fixed number of modes per molecule it stays.} (a)~Shift of the free-energy barrier for $\OmR = 2$ and $\omega_c = 5.5$, without losses. Dashed lines fall as $1/N$ from the first point. The value for $N = 4{,}096$ is zero within its error and is not shown. (b)~Shift of the transmission coefficient from ring-polymer dynamics with 16 beads. Two larger sizes with large errors are in Table~\ref{tab:qrates}. (c)~The same for one molecule with two thermostats. RP-CMD leaves the internal modes of the ring free, and TRPMD damps them. Points that would cover each other are drawn a little to the side.}
+\label{fig:quantum}
+\end{figure}
+
+We now replace every coordinate, of the molecules and of the light, by a ring of $P$ beads. For quantities in equilibrium this becomes exact as $P$ grows.
+
+\runin{The barrier.} The free energy of a molecule depends on the centroid of its ring. We compute the shift $\Delta\Delta F^\ddagger_{\mathrm{QM}}$ that the cavity causes in the free-energy difference between the top of the barrier and the well. One bead means classical mechanics, and the shift is zero, as Theorem~\ref{thm:eq}(a) says. In the limit of many beads it is $0.066\,\kB T$ for one molecule. This lowers the Boltzmann factor of the barrier by about 6\%. The shift then falls with the number of molecules (Figure~\ref{fig:quantum}(a) and Table~\ref{tab:barrier}). The fitted exponent is $-1.0010(55)$ for $N = 1$ to $256$, and $-1.0021(84)$ for stronger quantum effects ($\beta\hbar\omega_0 = 7.9$, or about $1{,}640\,\mathrm{cm}^{-1}$ at room temperature). A second calculation, which needs no dynamics, confirms this. The product of $N$ and the shift changes by less than $1\%$ between one molecule and the limit of large $N$, for every number of beads that we tried. With one mode for every four molecules, the shift changes only from $0.0172\,\kB T$ for $N = 4$ to $0.0163\,\kB T$ for $N = 16$, and it stays there for $N = 64$. This agrees with the scaling $M\NTS/N$ of Theorem~\ref{thm:eq}(c), although we have not proved hypothesis~(H4) for this liquid.
+
+\runin{The transmission coefficient.} Rates need quantum dynamics, and here we have only approximations. In the first one, the rings of the molecules and of the light move by classical mechanics, and only their centroids feel friction~\cite{craig2004,li2022_trpmd}. We call it RP-CMD, for ring-polymer cavity molecular dynamics. It is not centroid molecular dynamics. Here the cavity raises $\kappa$ for one molecule from $0.046(2)$ to $0.129(2)$. The number of molecules and modes matters in the same way as for classical molecules (Figure~\ref{fig:quantum}(b) and Table~\ref{tab:qrates}). With one mode, the shift falls from $0.083(4)$ for one molecule to $0.055(3)$ for $4$ and $0.023(4)$ for $16$. From $64$ molecules on, where it is $0.010(6)$, it is not resolved. With one mode for every four molecules, the shift levels off, as for classical molecules. It is $0.055(3)$ for the smallest system, $N = 4$, and $0.048(4)$ and $0.049(4)$ for $16$ and $64$ molecules.
+
+How large the enhancement is depends on the method. If the internal modes of the rings are damped as well, as in thermostatted ring-polymer molecular dynamics (TRPMD), $\kappa$ is already $0.134(2)$ without the cavity, and the cavity adds only $0.008(3)$ (Figure~\ref{fig:quantum}(c)). At the four other frequencies that we tried, the increase lies between $0.005$ and $0.012$, each with an error of about $0.003$, and no resonance is visible. We therefore do not claim that the exact quantum rate of a single molecule is enhanced. What we can say is how the enhancement in RP-CMD depends on the numbers of molecules and modes.
+
+\subsection{The self-energy prevents a false phase transition}\label{sec:suite3}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_condensation.pdf}
+\caption{\textbf{In our model, leaving out the dipole self-energy produces a dipole order that the full model does not have.} Circles are classical, triangles have 16 beads. (a)~Every run is done twice, from a disordered start (filled) and from a polarized one (open). The barrier is $E_b = 1.5\,\kB T$. The green line is the bound~\eqref{eq:zero_dse} for classical particles. (b)~The same model at the strongest coupling, with the same symbols. With the self-energy a polarized liquid melts, and without it a disordered one polarizes. Its molecules are then pushed beyond the minima of their wells at $q = \pm1$, so $m_D$ can be larger than one.}
+\label{fig:dse}
+\end{figure}
+
+The condensation proposed in~\cite{mondal2026} comes from a model without the dipole self-energy. We do not repeat that calculation. We ask a simpler question: what does the self-energy do in our model? To see this, we remove it and compare.
+
+Let $D_s$ be the total dipole at bead $s$ and $\bar D = P^{-1}\sum_s D_s$ its centroid. We look at the susceptibility $\chi_D = \langle\bar D^2\rangle/N$ and at the polarization per molecule $m_D = \langle|\bar D|\rangle/N$. In an ordinary liquid $\chi_D$ does not grow with $N$, and $m_D$ falls like $1/\sqrt N$.
+
+\runin{Without the self-energy the liquid must polarize.} For classical particles there is a short proof. Let $\mathbb{E}_0$ be the average without a cavity. Integrating out the mode leaves the weight $\exp(tD^2/N)$ with $t = \OmR^2/2$, and we write $Z_t$ for the partition function. The event that all molecules are in the right well has the probability $2^{-N}$. Given this event, the mean dipole per molecule is $a = \mathbb{E}_0|q|$, and Jensen's inequality gives $\ln(Z_t/Z_0) \ge N(ta^2 - \ln 2)$. The function $\ln Z_t$ is convex, and its derivative is $\chi_D$. A convex function is at least as steep at $t$ as on average between $0$ and $t$. Hence
+\[
+\chi_D \ge \frac1t\ln\frac{Z_t}{Z_0} \ge N\left(a^2 - \frac{2\ln 2}{\OmR^2}\right). \tag{$*$}\label{eq:zero_dse}
+\]
+For $E_b = 1.5\,\kB T$ we have $a = 0.846$. For $\OmR/\omega_0 > 0.41$ the susceptibility therefore grows at least in proportion to $N$. The disordered state already becomes unstable at $\OmR/\omega_0 = 0.32$ for classical particles and at $0.36$ for $16$ beads.
+
+\runin{With the self-energy the liquid stays unpolarized.} By Theorem~\ref{thm:eq}(a) the cavity does not change the classical distribution of the molecules at any coupling, and by part~(b) the quantum corrections cannot polarize the liquid either. A simulation can still go wrong here, because it can be trapped in its initial state. We therefore choose a low barrier, $E_b = 1.5\,\kB T$, and run each case twice, starting once disordered and once fully polarized. With the self-energy both starts give the susceptibility of the liquid without a cavity at every coupling, $0.835$ for classical particles and $0.655$ for $16$ beads. Without it, both starts give $1{,}400$ for classical particles at the strongest coupling (Figure~\ref{fig:dse}(a) and Table~\ref{tab:suscept}). Figure~\ref{fig:dse}(b) and Table~\ref{tab:melting} show the same for three sizes. A polarized liquid melts down to the $1/\sqrt N$ noise of independent molecules if the self-energy is there, and a disordered one polarizes completely if it is not.
+
+The false transition would also change the reaction, because the polarized neighbors push a molecule to their own side (Appendix~\ref{app:selfenergy}).
+
+\runin{The field that a molecule feels.} Polarized matter alone does not create a driving field, because in equilibrium the shifted field does not notice the polarization. The force of mode $k$ on the molecules depends only on the shifted coordinate $\tilde q_c = q_c + (\lambda/\omega_c)D$. In classical equilibrium this coordinate is Gaussian with the variance $\kB T/\omega_c^2$, whatever the molecules do. For quantum particles the same holds for its centroid, for any number of beads. Therefore
+\[
+m_{Q,\mathrm{shifted}} = \frac{1}{\sqrt N}\bigl\langle|\tilde q_c^{(0)}|\bigr\rangle = \sqrt{\frac{2}{\pi N}}\,\frac{\sqrt{\kB T}}{\omega_c} .
+\]
+Our runs confirm this, even when a high barrier keeps an initially polarized state from relaxing before the run ends (Figure~\ref{fig:appendix}(b)). To push molecules over the barrier, something has to drive the field out of equilibrium, and this is the idea of channel~(C). How the fluctuations of the field change the recrossing of the barrier is a separate question, which only the transmission coefficient answers.
+
+\subsection{The three channels}\label{sec:suite4}
+
+Now we test the three channels of Proposition~\ref{prop:escape}, and then a hot cavity without pumping.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_three_channels.pdf}
+\caption{\textbf{Each of the three channels has a clear effect in our model, and the effect of a hotter cavity fades like $1/N$.} (a)~Change of $\kappa$ in percent for one mode and weak friction. The line encloses the changes above $+100\%$. The standard error of an entry is at most $5$. (b)~$\NTS$ of $256$ molecules cross the barrier together ($\OmR = 1.5$). For comparison, one molecule reacts in a solvent that is aligned up to the Kirkwood factor $g_K$ (first implementation: $\OmR = 2.5$). (c)~Energy that the molecules without a kick gain between $t = 2$ and $10$. (d)~Warming of a molecule, in units of $\kB T$ and multiplied by $N$, if the bath of the mode is held at $1.5$ times the temperature of the molecules. The line is the bound of Proposition~\ref{prop:escape}(ii). We do not use the open point, because its heat balance is off by $2.5$ standard errors (Table~\ref{tab:hot}).}
+\label{fig:escape}
+\end{figure}
+
+\runin{Channel A: few molecules in each mode.} Figure~\ref{fig:escape}(a) shows how much $\kappa$ changes, for different couplings and numbers of molecules per mode. The largest value, reached for a single molecule, is $5.5$ times the value without a cavity. For the couplings that we tried, the coefficient doubles only if at most $16$ molecules share a mode. With $64$ molecules the largest change is $+51\%$, and by Proposition~\ref{prop:fixedtime} it must vanish when more and more molecules are added. With strong friction, the changes are smaller (Table~\ref{tab:channelA}). This is far from the $10^{11}$ to $10^{12}$ molecules per mode in a planar cavity.
+
+\runin{Channel B: many molecules cross together.} We let $\NTS$ of $256$ molecules cross the barrier as one unit. The unit moves along the coordinate $u = \NTS^{-1/2}\sum_{i\in\mathcal{C}}q_i$ in the same double well for every $\NTS$, so the height and the frequency of the barrier do not change. Each molecule then moves only a fraction $1/\sqrt{\NTS}$ of the distance a single molecule would have to travel. The shift grows from zero for $\NTS = 1$ to $0.155(14)$ for $\NTS = 64$, raising $\kappa$ to $3.1(2)$ times its value without the cavity (Figure~\ref{fig:escape}(b) and Table~\ref{tab:channelB}). This shows what a concerted step would do. It does not show that a real reaction has such a step.
+
+It is not enough that the surroundings are aligned. We let one molecule react next to a solvent that couples to the cavity and whose molecules are held parallel, up to a Kirkwood factor of $g_K = 52$. The shift is $-0.03(3)$. In a second test the reacting molecule itself couples to the cavity, with $g_K = 5.4$, and the shift is $0.004(13)$. Theorem~\ref{thm:dyn}(b) explains why for harmonic clusters: alignment changes the static fluctuations, but not the oscillator strength of the collective mode.
+
+\runin{Channel C: pumping with light.} We give half of the molecules the same kick at $t = 0$, with a mean energy of $8\,\kB T$ each, and measure the energy that the other half gains (Figure~\ref{fig:escape}(c) and Table~\ref{tab:channelC}). It is $0.156\,\kB T$ for $N = 1{,}024$, $4{,}096$ and $16{,}384$. There is no dilution. If only one molecule is kicked, or none, we find no gain. The kicks must have the same sign, since random ones would not add up to a net field.
+
+Pumping also helps the others to react. In a second series, the probability that an unkicked molecule crosses the barrier within a time of $15$ is $0.021$ at $N = 4{,}096$ if a single molecule is kicked, and $0.052$ if half of them are. This series does not start in equilibrium, and the initial condition alone already drives a small field (Appendix~\ref{app:channels}). Our conclusion therefore rests on the first series.
+
+\runin{Heating the cavity is not enough.} If the light is only hotter than the molecules, without any phase relation to them, the effect is diluted again (Figure~\ref{fig:escape}(d) and Table~\ref{tab:hot}). With the bath of the mode held at $1.5$ times the temperature of the molecules, a molecule warms by about $0.46\,\kB T/N$. This is below the bound of Proposition~\ref{prop:escape}(ii), which is $\kB T/N$ here.
+\section{The experiments on one map}\label{sec:exp}
+
+How far are the published experiments from the region in which a cavity can matter? We collected eighteen studies. Eleven measured a reaction, or studied the errors of such a measurement, in a planar cavity filled with a liquid in the dark. Two pumped such a cavity with infrared pulses. Five are about much smaller resonators, and none of these measured a reaction rate in the dark. Figure~\ref{fig:exp} shows them all, Table~\ref{tab:exp} lists the eleven dark studies, and Appendix~\ref{app:benchmarks} contains the parameters of all.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig6_experiments.pdf}
+\caption{\textbf{Eighteen published studies: reports with and without a change lie at the same place.} The horizontal axis is the number of resonant light modes per molecule. For planar cavities it is computed from~\eqref{eq:etaFP_box}. For the three nanocavities (triangles) we only assume an order of magnitude. Ahn 2023, Michon 2024 and Michon 2026 share one point, and Lather 2019 and Wiesehan 2021 nearly do, so they are drawn side by side. Michon 2024 studied systematic errors and reports no rate of its own. Benz 2016 is an experiment with visible light and without a measured splitting, so it is marked on the lower edge. The dotted line, at one mode for a hundred molecules, is a generous guide from our model (Figure~\ref{fig:escape}(a)) and not a proved threshold.}
+\label{fig:exp}
+\end{figure}
+
+\runin{How we place a study.} For a planar cavity we count the modes within one Rabi splitting above the lower edge of the resonant branch, with equation~\eqref{eq:etaFP_box}. This needs the published frequency, splitting, concentration and mirror distance, and the refractive index of the liquid. The formula assumes ideal mirrors. Light enters real mirrors a little, which shifts the modes, so the result is an estimate that is good to a factor of order one. We do not fit the reported changes of the rate to properties of the liquids, because errors in the path length affect the published values in different ways~\cite{simpkins2024,michon2026}.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{The eleven studies in the dark.} The last two columns belong to an idealized version of each study, in which the reactant feels the other molecules only through the light. They give the largest slowing down of a single reacting molecule that~\eqref{eq:dyn_bound} allows, for an effective charge $e$, a mass of $1$\,u and modes up to $100\,\omega_0$: first for one branch of modes, then for all branches with $n_z \ge 1$ (the branch $n_z = 0$ would add at most about $3\%$ if $\lambda_0 \ge \omega_0/50$). Both have to be multiplied by $1+\gamma_{\max}/\lambda_0$. Where even the idealized version is not covered, we give the reason. Muller 2024 saw single changes of up to $23\%$, without a trend that followed the coupling. Michon 2024 studied how errors in the mirror distance imitate a change of the rate, and we place it at the parameters of Ahn 2023.}
+\label{tab:exp}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+ & & Molecules & \multicolumn{2}{r@{}}{Largest slowing (fraction of the rate)} \\
+\cmidrule(l){4-5}
+Study & Reported & per mode & one branch & all branches \\
+\midrule
+Thomas 2016~\cite{thomas2016} & rate $\times\,0.22$ & $4.1\times10^{11}$ & $4.7\times10^{-12}$ & $1.5\times10^{-10}$ \\
+Thomas 2019~\cite{thomas2019} & rate $\times\,0.29$ & $2.4\times10^{11}$ & $4.7\times10^{-12}$ & $1.4\times10^{-10}$ \\
+Sau 2021~\cite{sau2021} & rate $\times\,0.67$ & $2.4\times10^{11}$ & $4.7\times10^{-12}$ & $3.0\times10^{-10}$ \\
+Ahn 2023~\cite{ahn2023} & rate $\times\,0.20$ to $0.50$ & $1.1\times10^{11}$ & $3.7\times10^{-12}$ & $3.9\times10^{-10}$ \\
+Michon 2024~\cite{simpkins2024} & study of systematic errors & $1.1\times10^{11}$ & $3.7\times10^{-12}$ & $3.9\times10^{-10}$ \\
+Michon 2026~\cite{michon2026} & no change after correction & $1.1\times10^{11}$ & $3.7\times10^{-12}$ & $3.9\times10^{-10}$ \\
+Lather 2019~\cite{lather2019} & rate $\times$ about $10$ & $1.5\times10^{12}$ & \multicolumn{2}{r@{}}{faster, solvent coupled} \\
+Wiesehan 2021~\cite{wiesehan2021} & no change found & $1.7\times10^{12}$ & \multicolumn{2}{r@{}}{solvent coupled} \\
+Imperatore 2021~\cite{imperatore2021} & no change found & $1.1\times10^{11}$ & \multicolumn{2}{r@{}}{coupled liquid takes part} \\
+Muller 2024~\cite{muller2024} & no trend, at most $+23\%$ & $5.6\times10^{11}$ & \multicolumn{2}{r@{}}{coupled liquid takes part} \\
+Pang 2020~\cite{pang2020} & equilibrium constant shifted & $1.8\times10^{12}$ & \multicolumn{2}{r@{}}{not a rate} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\runin{The dark cavities.} All eleven studies lie between $5.6\times10^{-13}$ and $9.4\times10^{-12}$ modes per molecule (Table~\ref{tab:planar}). The studies that report a change and those that find none are at the same place. So neither the number of molecules nor the splitting tells the two groups apart. In three cases a null study used nearly the same system as an earlier positive one: Wiesehan and Xiong~\cite{wiesehan2021} repeated the work of Lather et al.~\cite{lather2019}, Imperatore, Asbury and Giebink~\cite{imperatore2021} that of Hiura and Shalabney~\cite{hiura2021}, and Michon and Simpkins~\cite{michon2026} the reaction of Ahn et al.~\cite{ahn2023}.
+
+\runin{What the bound says about them.} In four studies a reaction became slower in the cavity, and the reactant itself was coupled to the light~\cite{thomas2016,thomas2019,sau2021,ahn2023}. The Grote--Hynes bound does not cover these experiments as they are, because the reactant also touches molecules of its own kind, and the light couples to them as well. It covers an idealized version of each experiment, in which the reactant feels the other molecules only through the light. For a charge $e$ and a mass of $1$\,u, all branches of modes together then slow a single molecule by a fraction of at most $3.9\times10^{-10}$ (Table~\ref{tab:exp}). This number has to be multiplied by the factor $1+\gamma_{\max}/\lambda_0$ for the damping, which is at most $2$ if no mode loses its light faster than the molecule leaves the top of the barrier. Most of the counted modes are also there without mirrors, so the bound is generous for the change that the mirrors make. The reported fractions lie between $0.33$ and $0.8$. To reach them in the idealized version, more than $10^9$ molecules would have to cross the barrier together, if the factor for the damping is close to one and if the height and the frequency of the barrier stay the same. In any of the eleven cavities, the same formula gives at most $5.5\times10^{-10}$ for a single molecule.
+
+What the idealized version leaves out is the direct contact. If the cavity changes the neighbors of a reactant, they can pass this change on, and for this we have no bound.
+
+For the other studies even the idealized version is not covered. Grote--Hynes theory cannot explain a faster reaction, which is what Lather et al.~\cite{lather2019} report. There and in the work of Wiesehan and Xiong~\cite{wiesehan2021} the light couples to the solvent and not to the reactant. In two more studies~\cite{imperatore2021,muller2024} it couples to a liquid that is solvent and reaction partner at the same time. Pang et al.~\cite{pang2020} report an equilibrium constant. For this our statement is Theorem~\ref{thm:eq}: the constant does not change in classical mechanics, and part~(c) limits what quantum nuclei can add if the reacting pair feels the liquid only through the cavity. This second bound is much weaker than the last column of Table~\ref{tab:exp}, because it counts all modes without a weight. In the cavity of Ahn et al.\ these are $3.1\times10^{-4}$ modes per molecule up to $100\,\omega_0$.
+
+What follows for the positive reports? If they are right, the mechanism is one that we do not bound. Direct contact between the reactant and other molecules that are coupled to the light is the most obvious candidate. Exact quantum dynamics is not covered either (Open Question~\ref{oq:realtime}). If the change has another cause, such as an error in the path length, our results do not say which one.
+
+\runin{The pulsed experiments.} Two studies pump a planar cavity with infrared pulses~\cite{xiang2020,chen2022}. They have $2.2\times10^{-11}$ and $2.6\times10^{-11}$ modes per molecule. This is hardly more than in the dark cavities, and still they see energy move between or within molecules. In these experiments an infrared pulse excites many molecules in phase. This is consistent with channel~(C), in which the number of modes per molecule does not matter, if the pulse reaches a sufficient fraction of the molecules. We have not estimated this fraction.
+
+\runin{The nanocavities.} Resonators of boron nitride~\cite{autore2018}, metallic gaps~\cite{yoo2021_nanogap} and coaxial cavities~\cite{yoo2021_natphot} have reached strong coupling in far smaller volumes. We do not know how many oscillators take part in them. To show the direction, we placed these three studies at $10^5$, $10^4$ and $10^3$ oscillators. Two more mark the single-molecule limit: a design for boron nitride~\cite{athanasiou2026} and an atomic-scale gap studied with visible light~\cite{benz2016}. All of this is spectroscopy or theory. In our simulations of a single reacting molecule with weak friction, the transmission coefficient doubles in the dark only if at most $16$ molecules share a mode.
+
+Three further studies are not on the map. The report with the largest factors, $10^2$ to $10^4$~\cite{hiura2021}, is a preprint on two reactions with water, in a cavity tuned to the O--H vibration of the water. We did not evaluate its cavity separately. Imperatore, Asbury and Giebink reproduced its splitting, so it belongs close to their point. The preprint reports faster reactions in which the coupled water itself takes part, and for these we have no bound. The Diels--Alder reaction of~\cite{muller2025} showed no substantial change. We cannot place it, because the spectrum of its cavities could be observed only above $2000\,\mathrm{cm}^{-1}$. The experiment of~\cite{bylinkin2021} uses waves that travel along an extended layer, so that no number of molecules per mode can be given.
+\section{Discussion}\label{sec:discussion}
+
+The Rabi splitting is large because all molecules contribute to it. The force on a single molecule is small for the same reason, since the light is shared by all. Our bounds make this precise for many modes at once. In the planar cavities used in the experiments, the number of modes near the molecular vibration is far too small compared with the number of molecules to make up for this dilution. This settles the matter for the mechanisms that the theorems cover, and it leaves others open. The picture agrees with what Lindoy, Mandal and Reichman~\cite{lindoy2024} found for two simple quantum models.
+
+\runin{Condensation.} Mondal, Montillo Vega and Huo~\cite{mondal2026} propose that a liquid under strong coupling condenses into a macroscopic quantum state, and that this is behind the reported changes. Their Hamiltonian has one mode and contains neither counter-rotating terms nor the dipole self-energy. Kansanen and Heikkil\"a~\cite{kansanen2024} find a transition in a model of bistable molecules, and they point out that they neglect the self-energy. In the full model, Theorem~\ref{thm:eq}(b) excludes a macroscopic polarization of the nuclear centroids, as long as there are few modes per molecule and the liquid is unpolarized without the cavity. The simulations of Section~\ref{sec:suite3} show both sides: without the self-energy our model liquid polarizes, and with it a polarized start melts. We have not repeated the calculation in~\cite{mondal2026}, which uses another order parameter.
+
+\runin{Electrons.} Sidler, Ruggenthaler and Rubio~\cite{sidler2026} keep the self-energy. They map the correlations of the electrons in many molecules to a spin glass, and their results suggest a transition that is caused by the cavity, if the fluctuations of the interaction are strong enough. Proposition~\ref{prop:electrons} limits what such a transition can be in the exact theory. If there are few modes per molecule and the dipole of the liquid has a variance of order $N$, the coupling does not change the free energy per molecule in the limit of a large system. This does not exclude changes in the correlations of the electrons that cost no free energy per molecule, and it does not exclude effects on a few molecules.
+
+\runin{Pumped and excited molecules.} Wang, Flick and Yelin~\cite{wang2022_vsc} simulated the dissociation of up to $10{,}000$ aligned molecules at a fixed collective coupling, and the rate changed with their number. In their main simulations every molecule starts with more energy than it needs to dissociate, and the cavity starts empty. This is far from equilibrium, so our bounds do not apply to it. It is closer to channel~(C).
+
+\runin{Simulations.} Our simulations extend earlier studies of collective relaxation, dissociation and excitation density~\cite{li2021_acie,wang2022_vsc,ying2026} to the crossing of a barrier with full self-energy and disorder. They agree with the null result for liquid water in~\cite{bowles2025}, and they follow the resonance with quantized light, found for few molecules in~\cite{ke2024}, to larger numbers.
+
+\runin{Limitations.} Five restrictions should be kept in mind.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt]
+\item We use the dipole approximation with mode profiles that vary in space, and linear losses. Within about a nanometer of a metal tip the near field needs a fuller description, which can strengthen the coupling in channel~(A).
+\item We keep the direct interaction $V_{\mathrm{int}}$ fixed when we compare the liquid with and without the modes. Mirrors also change the electrostatic forces between the molecules, and these belong together with the self-energy of all modes~\cite{fiechter2026,li2020_origin}. This change is not in our bounds.
+\item Our quantum simulations of rates use ring polymers. These contain zero-point motion, tunneling and quantized light, but they are not exact quantum dynamics, and their result depends on the thermostat of the internal modes (Section~\ref{sec:suite2}).
+\item The simulations use a symmetric double well with a linear dipole and harmonic solvent coordinates. We chose this simple potential to test the dependence on $N$ and $M$, not to describe a particular reaction.
+\item Except in Proposition~\ref{prop:electrons}, the nuclei move on one electronic surface. Conical intersections and electron transfer are not covered.
+\end{enumerate}
+
+\subsection*{Open problems}
+
+The first problem asks for the theorem that is still missing. Theorem~\ref{thm:eq}(c) bounds a barrier in imaginary time, Theorem~\ref{thm:dyn} bounds rates in linear response, and Proposition~\ref{prop:fixedtime} is about classical motion. An exact quantum rate is none of these.
+
+\begin{openquestion}[Exact quantum rates]\label{oq:realtime}
+Can the bound of Theorem~\ref{thm:eq}(c) be carried over to real time? More precisely, is the change of the Kubo-transformed flux--side correlation function, and with it of the exact quantum rate, of order $\Meff\NTS/N$ for an anharmonic system with the Hamiltonian~\eqref{eq:HPF}, also with a direct interaction between reactant and solvent?
+\end{openquestion}
+
+For equal classical molecules and one mode, the order $1/N$ is proved at every fixed time, but we have no bound on the constant that is uniform in time. A rate constant is a property of long times. One way to define it uses the side of the barrier on which a molecule sits. If crossings are rare, the side behaves like a process with two states and the same rate $k$ in both directions. Its correlation decays like $e^{-2kt}$, so the integral $\tau$ of the correlation is close to $1/(2k)$. We therefore take $1/(2\tau)$ as the rate constant here, and we expect the same law for it.
+
+\begin{conjecture}[Classical rate constants with one mode]\label{conj:classical}
+In the setting of Proposition~\ref{prop:fixedtime}, but in full equilibrium, let
+\[
+\tau_N = \int_0^\infty\bigl\langle\operatorname{sign}x_1(0)\,\operatorname{sign}x_1(t)\bigr\rangle\,\dd t ,
+\]
+and let $\tau_\infty$ be the same quantity without a cavity. Then $N(\tau_N - \tau_\infty)$ has a finite limit as $N \to \infty$.
+\end{conjecture}
+
+Electrons are included in Proposition~\ref{prop:electrons}, but only for the free energy of the whole liquid. A reaction needs more.
+
+\begin{openquestion}[Barriers with electrons]\label{oq:electrons}
+Let the electrons be treated as identical fermions, and let a unit of $\NTS$ molecules react that feels the others only through the cavity. Is the shift of its free-energy barrier still of order $M\NTS/N$? The proof of Theorem~\ref{thm:eq}(c) uses a positive measure on paths, which is in general not available for fermions.
+\end{openquestion}
+
+The last problem is for the laboratory. Channel~(A) has been reached in spectroscopy, but we know of no measurement of a reaction rate in the dark in such a cavity.
+
+\begin{openquestion}[Kinetics in nanocavities]\label{oq:exp}
+Does a reaction change its rate in the dark inside a mid-infrared nanocavity in which only $10$ to $1{,}000$ molecules share a mode, for example in a plasmonic gap or in a resonator of hexagonal boron nitride?
+\end{openquestion}
+
+In our simulations with weak friction, the transmission coefficient increases by up to $152\%$ for $16$ molecules per mode and by up to $51\%$ for $64$. With strong friction, and a mode at the frequency of the barrier, it changes by less than $2\%$ already for $8$ molecules. So the answer will also depend on the friction of the solvent.
+\appendix
+\section{Simulation methods}\label{app:concordance}
+
+Table~\ref{tab:protocols} lists the parameters of all runs, and the rest of this appendix describes the methods.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Parameters of the simulations,} in units with $\kB T = 1$ and mass $1$. The frictions $\gamma_m$ and $\gamma_c$ belong to the molecules and to the modes. A length of $a+b$ means that the run first reaches equilibrium for a time $a$ and is then measured for a time $b$. Two entries belong to classical and to quantum runs, in this order. ``Sampling'' marks runs in which strong friction is used only to reach equilibrium. All quantum runs have $\hbar = 1$ and $P = 16$ if the text does not say otherwise.}
+\label{tab:protocols}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lccccccr@{}}
+\toprule
+Runs & $E_b$ & $\omega_c$ & $\OmR$ & $\gamma_m,\ \gamma_c$ & Step & Length & Trajectories \\
+\midrule
+Weak friction, $N \le 1{,}024$ & $5$ & $5.5$ & $1.5$ & $0.04,\ 0.4$ & $0.01$ & $40$ & $1.3\times10^6$ to $6.5\times10^4$ \\
+\quad $N = 4{,}096$ & $5$ & $5.5$ & $1.5$ & $0.04,\ 0.4$ & $0.01$ & $40$ & $2{,}048$ and $1{,}024$ \\
+\quad the two largest sizes & $5$ & $5.5$ & $1.5$ & $0.04,\ 0.4$ & $0.01$ & $20$ & $1{,}024$ and $512$ \\
+Strong friction, $N \le 256$ & $5$ & $4.47$ & $4$ & $3,\ 0.25$ & $0.01$ & $6$ & $1.3\times10^6$ to $2.6\times10^5$ \\
+\quad larger sizes & $5$ & $4.47$ & $4$ & $3,\ 0.25$ & $0.01$ & $6$ & $8{,}192$ to $1{,}024$ \\
+Cavity coupled to the solvent & $5$ & $5.5$ & $2.5$ & $0.02,\ 0.4$ & $0.01$ & $40$ & $8{,}192$ and $4{,}096$ \\
+Quantum barrier & $5$ & $5.5$ & $2$ & no losses & $0.01$ & $5+5$ & $4{,}096$ to $64$ \\
+Quantum rate, $N \le 64$ & $5$ & $5.5$ & $1.5$ & $0.04,\ 0.4$ & $0.01$ & $4+30$ & $4.5\times10^5$ to $6.6\times10^4$ \\
+\quad larger sizes & $5$ & $5.5$ & $1.5$ & $0.04,\ 0.4$ & $0.01$ & $4+30$ & $1{,}024$ and $512$ \\
+\quad the largest size, $N = 4{,}096$ & $5$ & $5.5$ & $1.5$ & $0.04,\ 0.4$ & $0.01$ & $4+15$ & $256$ \\
+Two starts & $1.5$ & $3.46$ & $0$ to $5.2$ & sampling & $0.005$ & $100+30$ & $128$ and $64$ \\
+Three sizes, with self-energy & $1.5$ & $3.46$ & $5.2$ & sampling & $0.005$ & $100+20$, $80+15$ & $128$, $64$ \\
+\quad without self-energy & $1.5$ & $3.46$ & $5.2$ & sampling & $0.005$ & $40+10$, $30+7.5$ & $128$, $64$ \\
+Rate at strong coupling & $5$ & $5.5$ & $4.5$ & $0.04,\ 0.4$ & $0.005$ & $20$ & $4{,}096$ and $2{,}048$ \\
+Shifted field & $5$ & $6.32$ & $6.32$ & sampling & $0.005$ & $10+5$, $6+3$ & $128$ to $32$ \\
+(A) Few molecules per mode & $5$ & $5.5$ & $0.5$ to $3$ & $0.04,\ 0.4$ & $0.01$ & $40$ & $\ge 2.6\times10^5$ \\
+(B) Concerted crossing & $5$ & $5.5$ & $1.5$ & $0.04,\ 0.4$ & $0.01$ & $40$ & $8{,}192$ \\
+\quad aligned solvent & $5$ & $5.5$ & $2.5$ & $0.02,\ 0.4$ & $\le 0.01$ & $30$ & $4{,}096$ \\
+(C) Kicks, energy & $5$ & $6.32$ & $1.5$ & $0.04,\ 0.4$ & $0.005$ & $10$ & $512$ to $128$ \\
+\quad kicks, crossing & $5$ & $5.5$ & $1.5$ & $0.03,\ 0.15$ & $0.01$ & $15$ & $512$ and $256$ \\
+Hot cavity & $5$ & $6.32$ & $1.5$ & $0.2,\ 0.4$ & $0.005$ & $80+80$ & $256$ and $128$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\runin{Classical rates.} The reacting molecule starts at $q_1 = 0$. The other molecules are drawn from the Boltzmann distribution of the double well by rejection sampling on the interval $[-2.3,2.3]$, outside of which the weight is below $10^{-30}$. The shifted coordinate of each mode is drawn from its exact Gaussian distribution, which by Theorem~\ref{thm:eq}(a) does not depend on the molecules. Each trajectory has a partner in which the reacting molecule starts with the opposite initial velocity. This reduces the noise. We integrate the Langevin equation with the BAOAB splitting in double precision.
+
+\runin{Several modes.} The frequencies of $M$ modes lie between $5.5$ and $6.26$, with equal steps in $\omega_k^2$, as in a planar cavity. The first implementation draws the cosine profiles of the modes at random. For each pair $(N,M)$ with $N \le 1{,}024$ we use at least $32$ draws, and the error is the scatter between them. For $N = 4{,}096$ there is one draw, and the error does not include the spread between different draws. The second implementation uses exact plane waves, with a random shift for each group of trajectories, or the rows of a Hadamard matrix. Its error for plane waves does not include the spread between the shifts.
+
+\runin{Disorder and solvent.} In the runs with disorder, every molecule has a random orientation in space, and the barrier heights of the spectators have a standard deviation of $0.75\,\kB T$, which also spreads their frequencies. In the runs with a solvent, the reacting molecule has no dipole. It is coupled to six solvent molecules by the potential $\frac12k_c\sum_{j\le6}(x_j-c_sq)^2$ with $k_c = 2.5$ and $c_s = 0.35$. The solvent molecules are harmonic with the frequency $5.5$, and only they couple to the cavity. In the runs with an aligned solvent, $256$ harmonic molecules form clusters of $1$, $4$, $16$ or $64$, held together by the energy of Theorem~\ref{thm:dyn}(b). The reacting molecule is coupled to the mean coordinate $\bar x$ of one cluster by the potential $2(\bar x-q)^2$.
+
+\runin{Quantum runs.} The free motion of the rings is integrated exactly in normal modes. To reach equilibrium, all normal modes are coupled to a Langevin thermostat, the internal ones with twice their free frequency as friction and the centroids with the friction $2$. For a rate, the centroid of the reacting molecule is held at zero during this preparation, while everything else relaxes. Then it gets a velocity $v$ from the Maxwell distribution, and $\kappa(t)$ is the mean of $v\,\theta(\bar q_1(t))$ divided by the mean of $v\,\theta(v)$, where $\bar q_1$ is the centroid. With a preparation of $12$ in place of $4$ time units, the shift for one molecule is $0.077(4)$ in RP-CMD and $0.010(3)$ in TRPMD, and $\kappa$ for $16$ molecules with $4$ modes is $0.094(4)$. These values agree with those of the shorter preparation within $1.5$ standard errors. During the measurement only the centroids feel the friction of Table~\ref{tab:protocols} in RP-CMD, and in TRPMD the internal modes are damped with half of their free frequency as well~\cite{craig2004,li2022_trpmd}. The barrier shift is computed by thermodynamic integration over the strength of the action~\eqref{eq:dSeff}, at the four points of the Gauss--Legendre rule, with the centroid of the reacting molecule held on top of the barrier or in the well and with the same random numbers in both cases. The errors of the fitted exponents are statistical. With several modes, each group of runs draws its own random mode profiles, except for $N = 256$, where there is one draw and the barrier run has the shorter length $4+4$. The rate run with $N = 4{,}096$ is compared with a run without the cavity at the same time, $t = 15$.
+
+\runin{Beads and time step.} We repeated central classical runs with time steps $0.02$, $0.01$ and $0.005$. For one molecule with weak friction, $\kappa(40)$ is $0.378(1)$, $0.378(1)$ and $0.376(1)$ with the cavity, and $0.073(1)$, $0.0746(4)$ and $0.075(1)$ without it. With strong friction, $\kappa(6)$ is $0.556(1)$, $0.557(1)$ and $0.558(1)$ with the cavity, and $0.678(1)$, $0.6788(6)$ and $0.678(1)$ without it. For $256$ molecules and $64$ modes, time steps $0.01$ and $0.005$ give $0.214(6)$ and $0.216(5)$. The second implementation compared these two steps in five runs with weak friction, and all pairs agree within $1.2$ standard errors.
+
+The barrier shift for one mode can be computed without a time step. Free rings are drawn exactly and weighted with the potential. For $N = 1$ this gives the shift directly. For $N = 4$, $16$ and $64$ the other molecules are drawn from their equilibrium distribution, and for $N \to \infty$ they act as a Gaussian environment. All our simulated barrier shifts for one mode agree with this calculation within $1.8$ standard errors. Between $16$ and $128$ beads the shift itself falls by $4\%$ (Table~\ref{tab:barrier}). With $32$ in place of $16$ beads the shifts for $M = N/4$ fall by $2$ to $3\%$, and with $32$ beads, halving the time step changes the shift for $N = 64$ by $-0.2(7)\%$.
+
+For the transmission coefficient of one molecule in RP-CMD, the shift is $0.083(4)$. With $32$ beads it is $0.084(5)$, and with half the time step it is $0.090(5)$. After we had fixed all numbers of this paper, one more set of quantum runs with other random numbers ended. All $25$ values that can be compared agree ($\chi^2 = 20.3$ on $25$ degrees of freedom). This set gives a shift of $0.083(2)$ in RP-CMD and $0.010(2)$ in TRPMD, and neither $32$ beads nor half the time step changes them by more than $1.5$ standard errors.
+
+\runin{Errors.} For a transmission coefficient we first average the two trajectories with opposite initial velocities. The error is the standard error of the mean over these pairs, which are independent of each other. So $1{,}024$ trajectories count as $512$ values. For averages in equilibrium, each run is first averaged over its time window. The error is the standard error of the mean over the independent runs, so correlations in time do not matter. All shifts $\Delta\kappa$ of one series use the same run without the cavity. Its error is part of the error of each shift, and the shifts of a series are therefore not independent of each other. Runs that differ only in the coupling, the frequency or the time step use the same random numbers. For strong friction their errors are therefore strongly correlated.
+
+\runin{Without the self-energy.} For the rate we have to choose one of the two polarized states, since the average over both has no mean force. We start the spectators in the right well.
+
+\runin{Kicks.} In the first series of channel~(C), all molecules start in equilibrium in the right well, and the field is drawn from its exact distribution. Half of the molecules (or a single molecule) then receive an additional momentum of $4$. We average the energy of the others between $t = 2$ and $t = 10$. In the second series, the molecules start in the harmonic approximation of the well, the momentum is $2.6$, and we count the unkicked molecules that reach $q < -0.2$ before $t = 15$.
+
+\subsection{Comparison of the two implementations}
+
+The second implementation shares no code with the first one. It uses the OBABO splitting, different random numbers and a direct draw from the thermal flux distribution for the initial velocity. Table~\ref{tab:concordance} compares the results. In the first part the parameters and the times are the same. In the second part they differ, and only the trends can be compared.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Two implementations compared.} The last column of part one is the difference in units of its standard error. Where a cell has several values, they belong to the sizes in the first column, in this order.}
+\label{tab:concordance}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Quantity & First implementation & Second implementation & Difference \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Same parameters, same time}} \\
+Weak friction, $\kappa(40)$, cavity off & $0.0746(4)$ & $0.0826(78)$; $0.0749(39)$ & $+1.0$; $+0.1$ \\
+\quad cavity on, $N = 1$ & $0.3777(11)$ & $0.3704(72)$; $0.3731(36)$ & $-1.0$; $-1.2$ \\
+\quad cavity on, $N = 4, 16$ & $0.2320(11)$; $0.1307(11)$ & $0.2385(74)$; $0.1320(78)$ & $+0.9$; $+0.2$ \\
+\quad cavity on, $N = 64$ & $0.0912(11)$ & $0.0966(77)$; $0.0880(39)$ & $+0.7$; $-0.8$ \\
+\quad shift $\Delta\kappa(40)$, $N = 1, 64$ & $0.3031(11)$; $0.0166(12)$ & $0.2982(53)$; $0.0131(55)$ & $-0.9$; $-0.6$ \\
+Strong friction, $\kappa(6)$, cavity off & $0.6788(6)$ & $0.6807(42)$ & $+0.4$ \\
+\quad cavity on, $N = 1, 4$ & $0.5567(11)$; $0.6556(11)$ & $0.5662(44)$; $0.6581(43)$ & $+2.1$; $+0.6$ \\
+\quad cavity on, $N = 16, 64$ & $0.6750(11)$; $0.6798(13)$ & $0.6797(42)$; $0.6840(42)$ & $+1.1$; $+1.0$ \\
+\quad cavity on, $N = 256$ & $0.6790(13)$ & $0.6838(42)$ & $+1.1$ \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Different parameters or times}} \\
+Orthogonal modes, $N = 256$, $M = 64$, $\Delta\kappa$ & $0.140(6)$ & $0.154(11)$; $0.157(11)$ & \\
+Concerted crossing, $\NTS = 64$, $\kappa/\kappa_{\mathrm{off}}$ & $3.1(2)$ & $3.2$ & \\
+Aligned solvent, $\Delta\kappa$ & $-0.028(28)$, $g_K = 51.8$ & $+0.004(13)$, $g_K = 5.4$ & \\
+Quantum barrier, exponent of $N$ & $-1.0010(55)$, $\hbar = 1$ & $N\Delta\Delta F^\ddagger \approx 0.0046$, $\hbar = 0.5$ & \\
+Quantum rate, $N = 1$, $\kappa/\kappa_{\mathrm{off}}$ & $2.8(2)$, $\hbar = 1$ & $4.5$, $\hbar = 0.5$ & \\
+Kicks, energy gain at $N = 4{,}096$ & $0.1563(12)$, mean over time & $0.4904(8)$, at a fixed time & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\runin{A correction to version 3.} In version~3 of this paper, the runs of the first implementation had at most $16{,}384$ trajectories, and their value without the cavity for weak friction at $t = 40$, $0.0547(94)$, was too low by $0.020$. The shifts at this time were therefore too large by the same amount, which matters most for large $N$. The runs with more trajectories, which replace them here, agree with the second implementation.
+
+\runin{A direct count of reactions.} As a further test we lowered the barrier to $3.5\,\kB T$ and waited until the molecule crossed, up to a time of $250$, in $4{,}800$ runs per case. The number of crossings per unit time increases by factors of $3.51(8)$, $2.43(6)$, $1.51(4)$ and $1.20(3)$ for $N = 1$, $4$, $16$ and $64$. The transmission coefficients give $3.54(27)$, $2.52(20)$, $1.58(14)$ and $0.98(10)$. The last pair differs by $2.1$ standard errors. The waiting times are not exactly exponential without the cavity and for $N = 64$ ($3.0$ and $4.3$ standard errors), so the count is a check of the trend and not a precise rate.
+
+\runin{Smaller tests.} Without friction, the relative energy error is $2.3\times10^{-5}$ after $25{,}000$ steps of length $0.002$, and it falls as the square of the time step. For harmonic molecules, the second implementation evaluated the exact quantum formula with $64$ beads and up to $1{,}024$ molecules. Its quantum barrier at $\hbar = 0.5$ (Table~\ref{tab:concordance}) comes from a reweighting with the same configurations for all $N$. Both follow $1/N$.
+\section{Proofs and special cases}\label{app:special}
+
+\subsection{Orthogonal modes and equal modes}
+
+We return to the matrix $\mathbf{\Lambda}$ in Theorem~\ref{thm:dyn}(a), and we write $u_{kj} = u_k(\mathbf{r}_j)$. Two extreme arrangements of the molecules can be worked out. In the first one the mode profiles are orthogonal over all $N$ molecules, for instance as the rows of a Sylvester--Hadamard matrix. The molecules may have different susceptibilities. We take them to be independent random variables with a common mean $\bar\chi_N(z)$ and with variances at most $v_{\max}(z)$. In the second arrangement all molecules see the same profile.
+
+\begin{proposition}\label{prop:mixing}
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=3pt]
+\item \textbf{Orthogonal modes.} Suppose that $\sum_{j=1}^N u_{kj}u_{k'j} = 0$ for $k \ne k'$, that $|u_{kj}| \le u_{\max}$ and that $\alpha_k \le \alpha_{\max}$. Then the off-diagonal part of $\mathbf{\Lambda}$ is the sum of a deterministic matrix $\mathbf{\Lambda}_{\mathrm{del}}$, which comes from the missing reacting unit, and a random matrix $\mathbf{\Lambda}_{\mathrm{rand}}$ of mean zero, with
+\[
+\|\mathbf{\Lambda}_{\mathrm{del}}\| \le \alpha_{\max}u_{\max}^2\,|\bar\chi_N|\,\frac{M\NTS}{N}, \qquad \bigl(\mathbb{E}\|\mathbf{\Lambda}_{\mathrm{rand}}\|^2\bigr)^{1/2} \le \alpha_{\max}u_{\max}^2\sqrt{v_{\max}}\,\frac{M}{\sqrt N}.
+\]
+If $\bar\chi_N(z)$ and $v_{\max}(z)$ stay bounded, $M\NTS/N \to 0$ and $M/\sqrt N \to 0$, then the off-diagonal part tends to zero in probability at every fixed $z$ (uniformly in $z$ only if the damping has a lower bound). For $z > 0$ and non-negative susceptibilities, formula~\eqref{eq:scalar_dyson} then holds up to a relative error that tends to zero. At a fixed ratio $M/N$ the full matrix formula~\eqref{eq:matrix_dyson} is needed.
+\item \textbf{Equal modes.} Suppose that $u_{kj} = 1$ for all $k$ and $j$, and that all modes have the same frequency, damping and coupling $\lambda^2 = \alpha/N$. With $D = D_{kk}(z)$, $\mu_{\mathcal{C}}' = \NTS\mu_0'$ and $\chi_{\mathrm{tot}} = \sum_{j\notin\mathcal{C}}\hat\chi_j(z)$,
+\[
+\hat K_{\mathrm{cav}}(z) = \frac{(\mu_{\mathcal{C}}')^2}{zM_{\mathcal{C}}}\,\frac{M\lambda^2D}{1+M\lambda^2D\chi_{\mathrm{tot}}} .
+\]
+Fix $z \ne 0$ and suppose that $|\chi_{\mathrm{tot}}| \ge cN$ with $c > 0$. If $z > 0$ and all $\hat\chi_j(z) \ge 0$, or if $|1 + M\lambda^2D\chi_{\mathrm{tot}}| \ge \delta$ with a fixed $\delta > 0$, then $|\hat K_{\mathrm{cav}}(z)| = O(\NTS/N)$, uniformly in $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part (a) and $k \ne k'$ we write $\hat\chi_j = \bar\chi_N + \delta\hat\chi_j$. By orthogonality, the sum of $u_{kj}u_{k'j}$ over the spectators is minus the sum over the reacting unit. The mean part of the entry is therefore
+\[
+-\frac{\sqrt{\alpha_k\alpha_{k'}}}{N}\,\bar\chi_N\sum_{j\in\mathcal{C}}u_{kj}u_{k'j},
+\]
+and the random part is $N^{-1}\sqrt{\alpha_k\alpha_{k'}}\sum_{j\notin\mathcal{C}}u_{kj}u_{k'j}\,\delta\hat\chi_j$. The first is at most $\alpha_{\max}u_{\max}^2|\bar\chi_N|\NTS/N$ in absolute value. The second has a second moment of at most $\alpha_{\max}^2u_{\max}^4v_{\max}/N$, because the terms are independent. There are fewer than $M^2$ entries, and the operator norm is at most the Frobenius norm. The limit follows from Markov's inequality. For $z > 0$ the matrix $\mathbf{D}^{-1}$ plus the diagonal part of $\mathbf{\Lambda}$ is at least the identity, so that a small off-diagonal part changes the quadratic form in~\eqref{eq:matrix_dyson} by a small relative amount.
+
+For part (b), $\mathbf{\Lambda} = \lambda^2\chi_{\mathrm{tot}}\mathbf{1}\mathbf{1}^T$ has rank one, and the Sherman--Morrison formula gives the kernel. Let $X = M\lambda^2D\chi_{\mathrm{tot}}$. The kernel is then $(\mu_{\mathcal{C}}')^2/(zM_{\mathcal{C}}\chi_{\mathrm{tot}})$ times $X/(1+X)$. The last factor is at most $1$ in the first case, where $X \ge 0$. In the second case it equals $1 - 1/(1+X)$, which is at most $1 + 1/\delta$ in absolute value. Finally $(\mu_{\mathcal{C}}')^2/M_{\mathcal{C}} = \NTS(\mu_0')^2/m_0$.
+\end{proof}
+
+\runin{How far real modes are orthogonal.} Part~(a) assumes that the profiles are orthogonal over all $N$ molecules. Then the missing reacting unit leaves a correction of size $M\NTS/N$. In a homogeneous liquid the profiles are orthogonal only on average. Let the spectators sit at independent random places, uniform in the cavity and with random orientations, and let $0 \le \hat\chi_j(z) \le \chi_{\max}$ at a given $z > 0$. The susceptibilities may be equal, or random and independent of each other and of the places and directions. Then the mean of $\mathbf{\Lambda}$ is diagonal, because different modes are orthogonal in space. The deviation from the mean is a sum of independent matrices $N^{-1}\hat\chi_j\mathbf{a}_j\mathbf{a}_j^T$ with $(\mathbf{a}_j)_k = \sqrt{\alpha_k}\,u_k(\mathbf{r}_j)$, minus their means. Each has a norm of at most $\chi_{\max}\alpha_{\max}u_{\max}^2M/N$, and the sum of the second moments has a norm of at most $\chi_{\max}^2\alpha_{\max}^2u_{\max}^2M/N$. The matrix Bernstein inequality~\cite{tropp2012} then bounds the norm of the deviation, with high probability, by a multiple of $\sqrt{M\ln M/N}$, as long as this number is at most one. If the deviation has the norm $\epsilon < 1$, formula~\eqref{eq:scalar_dyson} holds up to a factor between $1/(1+\epsilon)$ and $1/(1-\epsilon)$. The positions in a real liquid are not independent, and for them we have no proof. An uneven density in the plane mixes the modes more strongly~\cite{li2024_mesoscale}.
+
+Without orthogonality the upper bound $|\hat K_{\mathrm{cav}}(z)| = O(M\NTS/N)$ still holds for every arrangement, at fixed $z \ne 0$ with $\operatorname{Re}z \ge 0$, as long as the spectators are passive and the modes are damped. The mutual screening in part~(b) disappears where $\chi_{\mathrm{tot}}$ vanishes, and also as $z \to 0$ if the static susceptibility is finite, because then $D(z)\chi_{\mathrm{tot}}(z) \to 0$.
+
+\subsection{Proofs of Theorem~\ref{thm:dyn} and of Proposition~\ref{prop:escape}}
+
+\emph{Theorem~\ref{thm:dyn}(a), the kernel.} The equation of motion of a damped mode is $(z^2+z\gamma_{c,k}+\omega_k^2)\hat q_{c,k} = -\omega_k\lambda_k\hat M_k$ plus noise. For the field this means $\hat E_k = \lambda_k D_{kk}\hat M_k$ plus noise. The dipole $\hat M_k$ has a part from the reacting unit and a part $-\lambda_k^{-1}\sum_{k'}\Lambda_{kk'}\hat E_{k'}$ from the spectators. We solve this linear system for the field, and the force on the reacting unit gives~\eqref{eq:matrix_dyson}.
+
+\emph{The Grote--Hynes bound.} For $\lambda > 0$ we write
+\[
+\lambda\hat K_{\mathrm{cav}}(\lambda) = M_{\mathcal{C}}^{-1}\,\mathbf{v}_{\mathcal{C}}^T\bigl[\mathbf{D}(\lambda)^{-1} + \mathbf{\Lambda}(\lambda)\bigr]^{-1}\mathbf{v}_{\mathcal{C}} .
+\]
+The diagonal matrix $\mathbf{D}(\lambda)^{-1}$ is positive and decreases with $\lambda$. The matrix $\mathbf{\Lambda}(\lambda)$ is a sum of the positive semidefinite matrices $\hat\chi_j(\lambda)\mathbf{w}_j\mathbf{w}_j^T$ with $(\mathbf{w}_j)_k = \lambda_k u_k(\mathbf{r}_j)$, and it does not increase with $\lambda$. Inversion reverses the order of positive matrices. So $\lambda\hat K_{\mathrm{cav}}(\lambda)$ is non-decreasing, and it is at most $M_{\mathcal{C}}^{-1}\mathbf{v}_{\mathcal{C}}^T\mathbf{D}(\lambda)\mathbf{v}_{\mathcal{C}}$.
+
+The two roots satisfy $\lambda_0^2 + \lambda_0\hat K_{\mathrm{mat}}(\lambda_0) = \omega^{\ddagger2}$ and the same equation with $\hat K_{\mathrm{mat}} + \hat K_{\mathrm{cav}}$ at $\lambda_{\mathrm{GH}}$. The added term is non-negative, so $\lambda_{\mathrm{GH}} \le \lambda_0$. We subtract the two equations and use the monotonicity of both terms:
+\[
+(\lambda_0-\lambda_{\mathrm{GH}})(\lambda_0+\lambda_{\mathrm{GH}}) \le \lambda_{\mathrm{GH}}\hat K_{\mathrm{cav}}(\lambda_{\mathrm{GH}}) \le \lambda_0\hat K_{\mathrm{cav}}(\lambda_0) .
+\]
+Dividing by $\lambda_0(\lambda_0+\lambda_{\mathrm{GH}}) \ge \lambda_0^2$ gives~\eqref{eq:dyn_bound}. For a constant friction the second factor on the left becomes $\lambda_0+\lambda_{\mathrm{GH}}+\gamma_m$, which is at least $\lambda_0 + \gamma_m = \omega^{\ddagger2}/\lambda_0$.
+
+\emph{The dissipation bound.} At $z = -i\omega$ we have $\hat K_{\mathrm{cav}}(-i\omega) = M_{\mathcal{C}}^{-1}\mathbf{v}_{\mathcal{C}}^T\mathbf{Z}^{-1}\mathbf{v}_{\mathcal{C}}$ with $\mathbf{Z} = -i\omega[\mathbf{D}(-i\omega)^{-1}+\mathbf{\Lambda}(-i\omega)]$. Let $\mathbf{H}$ be the Hermitian part of $\mathbf{Z}$. The spectators contribute $\sum_j\omega\operatorname{Im}\hat\chi_j(-i\omega)\,\mathbf{w}_j\mathbf{w}_j^T \succeq 0$ to it, and the modes contribute
+\[
+\mathbf{H}_{\mathrm{cav}} = \operatorname{diag}\!\left(\operatorname{Re}\Bigl[-i\omega + \frac{\omega_k^2}{\gamma_{c,k}-i\omega}\Bigr]\right) = \operatorname{diag}\!\left(\frac{\gamma_{c,k}\,\omega_k^2}{\gamma_{c,k}^2+\omega^2}\right) \succ 0 .
+\]
+Hence $\mathbf{H} \succeq \mathbf{H}_{\mathrm{cav}}$. We write $\mathbf{Z} = \mathbf{H}^{1/2}(\mathbf{I}+i\mathbf{S})\mathbf{H}^{1/2}$ with a Hermitian matrix $\mathbf{S}$. The Hermitian part of $\mathbf{Z}^{-1}$ is then
+\[
+\mathbf{H}^{-1/2}(\mathbf{I}+\mathbf{S}^2)^{-1}\mathbf{H}^{-1/2} \preceq \mathbf{H}^{-1} \preceq \mathbf{H}_{\mathrm{cav}}^{-1},
+\]
+a standard fact about matrices with positive definite Hermitian part. This proves~\eqref{eq:pgh_accretive}. The velocity on the separatrix has the transform
+\[
+|\tilde v_{\mathrm{sep}}(\omega)|^2 = \tilde q_0^2\,\frac{2\pi^2\omega^2}{\omega_b^2\cosh^2(\pi\omega/(2\omega_b))},
+\]
+and with $x = \pi\omega/(2\omega_b)$ the two integrals $\int_0^\infty x^2\operatorname{sech}^2x\,\dd x = \pi^2/12$ and $\int_0^\infty x^4\operatorname{sech}^2x\,\dd x = 7\pi^4/240$ give the constants $\frac43$ and $\frac{28}{15}$ in~\eqref{eq:pgh_global}.
+
+\emph{Theorem~\ref{thm:dyn}(b).} We have $\sum_{i<j}(x_i-x_j)^2 = N_{\mathrm{corr}}\sum_i x_i^2 - (\sum_i x_i)^2$. So the center of mass keeps the squared frequency $\omega_{\mathrm{mol}}^2$, and the $N_{\mathrm{corr}}-1$ relative modes get $\omega_{\mathrm{mol}}^2 + K$. Equipartition gives the formula for $g_K$. The cavity couples to the center of mass alone, because the mode profile is constant in a cluster.
+
+\emph{Theorem~\ref{thm:dyn}(c).} The in-plane wavevectors form the lattice $(2\pi/L_{xy})\mathbb{Z}^2$, and $k_\parallel\,\dd k_\parallel = (n_r/c)^2\,\omega\,\dd\omega$. Up to a frequency $\Omega$ the sum over the lattice is a Riemann sum and converges to the integral. Beyond $\Omega$ the monotone function $\bar W$ bounds the sum, uniformly in $L_{xy}$, by a multiple of $\int_{\Omega-\delta}^\infty\omega\bar W\,\dd\omega$, which is small for large $\Omega$. The two polarizations give the factor $2$ in $2/(2\pi)$. The three closed forms are elementary integrals.
+
+\emph{Proposition~\ref{prop:escape}(i).} We have $v_k^2/M_{\mathcal{C}} \propto \NTS/N$, and the sums over $\omega_k^{-2}$ are given by~\eqref{eq:etaFP_fb}. The height of the quartic barrier is $H = \frac14\omega_b^2\tilde q_0^2$, so that~\eqref{eq:pgh_global} reads
+\[
+\delta E_{\mathrm{cav}}^{(0)} \le H\sum_{k=1}^M\frac{v_k^2}{M_{\mathcal{C}}\,\omega_k^2}\left(\frac{16}{3}\,\frac{\gamma_{c,k}}{\omega_b} + \frac{112}{15}\,\frac{\omega_b}{\gamma_{c,k}}\right).
+\]
+A height proportional to $\NTS$ brings the second factor. For $P$ beads the frequencies are at most $2P/(\beta\hbar)$, so that $w_k(\tilde\nu_n) \le C_P/\omega_k^2$.
+
+\emph{Proposition~\ref{prop:escape}(ii).} The equilibrium value is Theorem~\ref{thm:eq}(a), and~\eqref{eq:escapeC} is~\eqref{eq:OmR_scale}. For the single donor, the dynamics is linear, so the kick adds to the unperturbed motion a second solution $\delta(t)$ that starts with energy $W_{\mathrm{inj}}$. The mixed terms vanish on average, because the unperturbed motion has mean zero. The excess of the bare energies is therefore the bare energy of $\delta(t)$, which is at most $W_{\mathrm{inj}}/\sigma$ because the total energy is conserved. For the hot cavity, stationarity means that the heat that flows from the baths of the modes to the system equals the heat that flows from the system to the baths of the molecules,
+\[
+\sum_{i=1}^N\gamma_m\kB(T_i - T_{\mathrm{mol}}) = \sum_{k=1}^M\gamma_c\kB(T_{\mathrm{cav}} - T_{c,k}),
+\]
+where $T_i$ and $T_{c,k}$ are kinetic temperatures. We use $T_{c,k} \ge 0$ for the first bound and $T_{c,k} \ge T_{\mathrm{mol}}$ for the second. \qed
+
+\subsection{The explicit bound for a planar cavity}
+
+We derive~\eqref{eq:explicit}. Between ideal mirrors at $z = 0$ and $z = L_z$, a wavevector $\mathbf{k} = (\mathbf{k}_\parallel,k_z)$ with $k_z = n_z\pi/L_z$ belongs to modes with two polarizations and two phases in the plane. In the first polarization the field is perpendicular to $\mathbf{k}_\parallel$ and to the axis, with the profile $2\sin(k_zz)\cos\varphi$, where $\varphi$ is the phase in the plane. In the second one it has the component $2(k_z/k)\sin(k_zz)\cos\varphi$ along $\mathbf{k}_\parallel$ and the component $2(k_\parallel/k)\cos(k_zz)\sin\varphi$ along the axis. The square of each field has the mean one over the cavity, as we assumed in Section~\ref{sec:model}. Let $\mathbf{e} = (\mathbf{e}_\parallel,e_z)$ be the direction of the molecular dipole. We average the squared profile along $\mathbf{e}$ over the two phases, over the directions of $\mathbf{k}_\parallel$ and over the two polarizations. The mixed terms cancel, and what remains is
+\[
+\tfrac12\Bigl(1+\frac{k_z^2}{k^2}\Bigr)\sin^2(k_zz)\,|\mathbf{e}_\parallel|^2 + \frac{k_\parallel^2}{k^2}\cos^2(k_zz)\,e_z^2 \;\le\; |\mathbf{e}_\parallel|^2 + e_z^2 = 1 .
+\]
+In~\eqref{eq:dyn_bound} we use $\lambda_0^2+\lambda_0\gamma_{c,k}+\omega_k^2 \ge \omega_k^2$ and $v_k^2/M_{\mathcal{C}} = \NTS\,\lambda_k^2u_k^2q^2/m$ with $\lambda_k^2 = (\varepsilon_0n_r^2AL_z)^{-1}$. By part~(c) of the theorem, the sum of $\omega_k^{-2}$ over one branch with both polarizations is $\frac{A\,n_r^2}{\pi c^2}\ln\frac{\omega_{\mathrm{UV}}}{\omega_0}$ for a large area $A$. The product is
+\[
+\NTS\Bigl(1+\frac{\gamma_{\max}}{\lambda_0}\Bigr)\frac{q^2}{m}\cdot\frac{1}{\varepsilon_0n_r^2AL_z}\cdot\frac{A\,n_r^2}{\pi c^2}\ln\frac{\omega_{\mathrm{UV}}}{\omega_0} = 4\NTS\Bigl(1+\frac{\gamma_{\max}}{\lambda_0}\Bigr)\frac{r_q}{L_z}\ln\frac{\omega_{\mathrm{UV}}}{\omega_0} .
+\]
+For all branches with $n_z \ge 1$ one adds the logarithms, each with its own lower edge $n_z\pi c/(n_rL_z)$. Since $\ln(X/x)$ decreases in $x$, the sum of $\ln(X/n)$ over $1 \le n \le X$ is at most $X$. With $X = \omega_{\mathrm{UV}}n_rL_z/(\pi c)$ the mirror distance cancels, and these branches together give at most $8\NTS(1+\gamma_{\max}/\lambda_0)\,n_rr_q/\Lambda_{\mathrm{UV}}$, where $\Lambda_{\mathrm{UV}} = 2\pi c/\omega_{\mathrm{UV}}$ is the vacuum wavelength of the cutoff. The branch $n_z = 0$ has one polarization, with the field along the axis and the profile $\sqrt2\cos\varphi$. Its frequencies go down to zero, so we keep the full weight in~\eqref{eq:dyn_bound}. With $a^2 = \lambda_0^2+\lambda_0\gamma_{\max}$ it adds at most
+\[
+\NTS\Bigl(1+\frac{\gamma_{\max}}{\lambda_0}\Bigr)\frac{r_q}{L_z}\ln\Bigl(1+\frac{\omega_{\mathrm{UV}}^2}{a^2}\Bigr),
+\]
+which is less than the contribution of one other branch as long as $a \ge 2\omega_0^2/\omega_{\mathrm{UV}}$. For a cutoff at $100\,\omega_0$ this holds if $\lambda_0 \ge \omega_0/50$. The dependence on $a$ is only logarithmic. In the four studies of a slower reaction in Table~\ref{tab:exp}, this branch adds at most about $3\%$ to the others for $a = \omega_0/50$, and less than $7\%$ even for $a = 10^{-6}\,\omega_0$.
+
+\subsection{Disorder and softening of the collective mode}
+
+Frequency disorder or anharmonic coupling inside a cluster breaks the exact decoupling of the center of mass in Theorem~\ref{thm:dyn}(b). But as long as one molecule reacts, its own coupling in the numerator of~\eqref{eq:scalar_dyson} stays of order $1/N$.
+
+Theorem~\ref{thm:dyn}(b) is about an alignment that stiffens the relative motion. The mean-field attraction $V = \frac a2\sum_i x_i^2 - \frac{J}{2N_{\mathrm{corr}}}(\sum_i x_i)^2$ with $0 < J < a$ does the opposite. It lowers the squared frequency of the center of mass from $a$ to $a - J$, and the variance of a single molecule grows with $J$. As $J \to a$ the matter becomes unstable, with or without a cavity. The numerator $\lambda_k^2(\mu_{1,k}')^2/m_1$ in~\eqref{eq:scalar_dyson} still is of order $1/N$. This changes only if the softened mode itself carries the reaction, which means $\NTS > 1$.
+
+\subsection{The Grote--Hynes weight}
+
+The weight in~\eqref{eq:dyn_bound} is at most $W_{\mathrm{GH}}(\omega) = a^2/(\omega^2+a^2)$ with $a^2 = \lambda_0^2+\lambda_0\gamma_{\max}$. For a branch with cutoff $\omega_{\mathrm{UV}}$, Theorem~\ref{thm:dyn}(c) gives
+\[
+\etaFP^{\mathrm{GH}} = \frac{\eta_*}{2}\,\frac{a^2}{\omega_0^2}\,\ln\frac{\omega_{\mathrm{UV}}^2+a^2}{\omega_0^2+a^2} .
+\]
+This is slightly sharper than the bound by $\etaFP^{\mathrm{FB}}$.
+
+\subsection{One excited molecule}
+
+The bound for a single donor in Proposition~\ref{prop:escape}(ii) is about the average over all other molecules. A single one of them can receive a finite share. Take $M = N/2$ modes with the profile matrix $[\mathbf{H},\mathbf{H}]$, where $\mathbf{H}$ is a Hadamard matrix. Let all modes have the same frequency, and let the molecules be equal and without direct interaction. Then molecules $i$ and $i+N/2$ see the same profiles, and a kicked donor passes energy to its twin only.
+
+The bound also needs a harmonic system without thermostats. In an anharmonic or thermostatted system, thermal energy can move between molecules, modes and baths for a short time, and the bare energy of the other molecules can then change by more than $W_{\mathrm{inj}}/N$. We therefore report our single-donor simulations in Section~\ref{sec:suite4} as observations.
+
+\subsection{Proof of Proposition~\ref{prop:fixedtime}}
+
+We write $\lambda = \OmR/\sqrt N$, $E = \omega_cq + \lambda\sum_ix_i$, $s^2 = 2\gamma_m\kB T$ and $s_c^2 = 2\gamma_c\kB T$. The equations of motion are
+\begin{align*}
+\dd x_i &= p_i\,\dd t, & \dd p_i &= \bigl(-V'(x_i) - \lambda E - \gamma_mp_i\bigr)\dd t + s\,\dd W_i,\\
+\dd q &= p_c\,\dd t, & \dd p_c &= \bigl(-\omega_cE - \gamma_cp_c\bigr)\dd t + s_c\,\dd W_c,
+\end{align*}
+with independent Brownian motions. We fix $t$, and $C$ denotes constants that do not depend on $N$. Let $F = p_1(0)\,\theta(x_1(t))$. The denominator of $\kappa_N$ is a constant and $\langle F^2\rangle \le \kB T$, so that $\kappa_N$ is bounded. It is enough to prove the claim for all large $N$.
+
+\emph{Step 1: switching off the force on molecule~$1$.} Let $\mathbb{Q}$ be the law of the same system in which molecule~$1$ does not feel the force $-\lambda E$. Under $\mathbb{Q}$ it moves as without a cavity. For large $N$, Step~3 will verify Novikov's condition. By Girsanov's theorem the true law then has the density $Z_t$ with respect to $\mathbb{Q}$, where
+\[
+\dd Z_u = -\frac\lambda s\,Z_uE_u\,\dd W_1(u), \qquad Z_0 = 1 .
+\]
+Under $\mathbb{Q}$, $F$ is a function of $p_1(0)$ and of the path of $W_1$ alone. It is therefore the sum of its conditional expectation given $p_1(0)$ and of a stochastic integral $\int_0^t\phi_u\,\dd W_1(u)$, where $\phi$ depends on molecule~$1$ only and $\mathbb{E}_{\mathbb{Q}}\int_0^t\phi_u^2\,\dd u \le \kB T$. The first part drops out of the difference below, because $Z$ is a martingale with $Z_0 = 1$, and we get
+\begin{equation}\label{eq:girsanov}
+\mathbb{E}[F] - \mathbb{E}_{\mathbb{Q}}[F] = -\frac\lambda s\int_0^t\mathbb{E}_{\mathbb{Q}}[\phi_uZ_uE_u]\,\dd u .
+\end{equation}
+This has one factor $\lambda$. We now find a second one, by writing $E = E^0 + \lambda x_1$ with the field $E^0$ of the mode and the other molecules, and
+\[
+Z_uE_u = E^0_u + \lambda x_1(u) + (Z_u-1)E_u .
+\]
+
+\emph{Step 2: the field of the others.} Let $\mathbb{Q}_0$ be the law in which, in addition, the mode and the other molecules do not feel $x_1$. Because $x_1(0) = 0$, they start in their own equilibrium and stay in it. By Theorem~\ref{thm:eq}(a), $E^0_u$ is then Gaussian with mean zero and variance $\kB T$ at every time $u$, and it is independent of molecule~$1$. Given the path of molecule~$1$, the density of $\mathbb{Q}$ with respect to $\mathbb{Q}_0$ is an exponential martingale with the bracket
+\[
+B = \lambda^2\left[\frac{\OmR^2(N-1)}{N s^2} + \frac{\omega_c^2}{s_c^2}\right]\int_0^tx_1(u)^2\,\dd u ,
+\]
+so that its variance under $\mathbb{Q}_0$ is $e^B - 1 \le Be^B$. The Cauchy--Schwarz inequality gives $|\mathbb{E}_{\mathbb{Q}}[E^0_u \mid x_1]| \le \sqrt{\kB T}\,(e^B-1)^{1/2}$, and this is $\lambda$ times a random variable with bounded moments, by the next step.
+
+\emph{Step 3: moments.} Under $\mathbb{Q}$, molecule~$1$ has the energy $h = \frac12p_1^2 + V(x_1)$. For $0 < \vartheta < \beta$, It\^o's formula gives $\frac{\dd}{\dd u}\mathbb{E}\,e^{\vartheta h} \le \vartheta\gamma_m\kB T\,\mathbb{E}\,e^{\vartheta h}$, so that $\mathbb{E}\,e^{\vartheta h}$ stays bounded up to time $t$. For every $\varepsilon > 0$ we have $x_1^2 \le \varepsilon h + C_\varepsilon$. With Jensen's inequality in the time variable, $\exp(a\int_0^tx_1^2\,\dd u)$ has a finite expectation for every $a$. In particular all moments of $e^B$ are bounded, uniformly in $N$.
+
+The same inequality and the Gaussian law of $E^0$ show that
+\[
+\mathbb{E}_{\mathbb{Q}_0}\exp\left(c\lambda^2\int_0^t(E^0_u)^2\,\dd u\right) \le (1-2c\lambda^2t\,\kB T)^{-1/2}
+\]
+if $2c\lambda^2t\,\kB T < 1$, which holds for large $N$. Given the path of molecule~$1$, the $r$-th moment of the density of $\mathbb{Q}$ with respect to $\mathbb{Q}_0$ is $e^{r(r-1)B/2}$. We pass from $\mathbb{Q}_0$ to $\mathbb{Q}$ with the Cauchy--Schwarz inequality and add the term $\lambda x_1$. It follows that $\mathbb{E}_{\mathbb{Q}}\exp(c\lambda^2\int_0^tE_u^2\,\dd u)$ is bounded for every fixed $c$ and large $N$. This contains Novikov's condition. With the Cauchy--Schwarz inequality it also gives
+\[
+\mathbb{E}_{\mathbb{Q}}Z_u^r \le \left(\mathbb{E}_{\mathbb{Q}}\exp\left((2r^2-r)\frac{\lambda^2}{s^2}\int_0^uE_v^2\,\dd v\right)\right)^{1/2},
+\]
+so that the moments of $Z_u$ up to order eight are bounded, and so are those of $E_u$.
+
+\emph{Step 4: conclusion.} Let $\|\cdot\|_p$ be the norm of $L^p(\mathbb{Q})$. By the Burkholder--Davis--Gundy inequality,
+\[
+\|Z_u - 1\|_4 \le C\lambda\left(\int_0^u\|Z_vE_v\|_4^2\,\dd v\right)^{1/2} \le C\lambda .
+\]
+Hence the three parts of $Z_uE_u$ contribute to $\mathbb{E}_{\mathbb{Q}}[\phi_uZ_uE_u]$ at most $C\lambda\|\phi_u\|_2$ each. The integral of $\|\phi_u\|_2$ over $[0,t]$ is at most $\sqrt{t\,\kB T}$. By~\eqref{eq:girsanov} the difference is at most $C\lambda^2 = C\,\OmR^2/N$. \qed
+\section{Numerical checks of the formulas}\label{app:checks}
+
+We compared representative cases of the formulas of Section~\ref{sec:theorems} with direct numerical evaluations in double precision. Table~\ref{tab:checks} shows the results. The checks of the equilibrium part use a liquid of harmonic molecules with $\omega_0 = \sqrt{40}$, unless the double well is mentioned.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Bounds compared with direct evaluations.} The last column is the bound.}
+\label{tab:checks}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+Statement & Test & Value & Compare with \\
+\midrule
+Free energy~\eqref{eq:nogo_F} & $\OmR = 2\omega_0$, 32 Matsubara frequencies, the same for all $N$ from $16$ to $16{,}384$ & $2.505853$ & $\le 3.092397$ \\
+Stability of the liquid & smallest eigenvalue for the centroid at $\OmR = 1.05\,\omega_0$, with self-energy & $14.61$ & $> 0$ \\
+ & the same without self-energy & $-2.00$ & unstable \\
+Barrier bound~\eqref{eq:thm1c_anderson} & $N\Delta\Delta F^\ddagger_{\mathrm{QM}}/\NTS$ for $N = 4{,}096$ and $\NTS = 1, 4, 16$ & $0.088044$; $0.088042$; $0.088033$ & $\le 0.1675$ for $\NTS = 1$ \\
+Grote--Hynes bound~\eqref{eq:dyn_bound} & 4 modes with random profiles and 32 molecules & $0.0192$ & $\le 0.0297$ \\
+ & $\omega^\ddagger = 1$, $\gamma_m = 0.1$, $\omega_c = \gamma_c = 0.1$, $\OmR^2 = 0.75$ & $0.4976$ & $\le 0.7426$ \\
+ & $\omega^{\ddagger2} = 2$, $\gamma_m = 1$, $\omega_c = \gamma_c = 0.1$, $\OmR^2 = 0.5$ & $0.1747$ & $\le 0.2477$ \\
+Dissipation bound~\eqref{eq:pgh_global} & 4 modes and 32 molecules & $2.237$ & $\le 57.58$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We also computed some formulas in a second way. The kernel~\eqref{eq:matrix_dyson} for the system with 4 modes and 32 molecules gives the same Grote--Hynes root as the $36\times36$ determinant of all coordinates, to rounding. For a planar cavity with $L_z = 10.714\,\mu$m, a wavelength of $5\,\mu$m and $n_r = 1.4$, we summed over the modes of a square mirror with a side of $800\,\mu$m. The relative difference is $2.3\times10^{-8}$ for~\eqref{eq:etaFP_gen} with a smooth weight, $9.9\times10^{-7}$ for~\eqref{eq:etaFP_lor} and $1.4\times10^{-5}$ for~\eqref{eq:etaFP_fb}, both up to $3\omega_0$.
+
+\runin{Equal and orthogonal modes.} For $N = 256$ molecules and $M = 64$ modes we also evaluated the kernel at the frequency $5.5$. If all modes have this frequency, the real part is $0.20766$ for orthogonal profiles and $1.909\times10^{-4}$ for equal ones. At this one frequency the modes thus screen each other by a factor of $1{,}088$. The energy that a crossing loses, which contains all frequencies, differs only by a factor of $4.7$. If the frequencies are spread as in our simulations, the two factors are $3{,}551$ and $4.2$. The approximation that neglects the missing reacting unit gives $0.12960$ for orthogonal profiles in place of $0.20766$. At $M/N = 1/4$ the full matrix formula is therefore needed.
+\section{Tables of the simulation runs}\label{app:tables}
+
+The tables contain the results behind Section~\ref{sec:sim}. Numbers in parentheses are standard errors of the last digits. Parameters that are not mentioned are in Table~\ref{tab:protocols}.
+
+\subsection{Classical molecules}\label{app:sizes}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Shift $\Delta\kappa$ for one mode and $N$ molecules.} The second implementation ran for weak friction at $t = 40$ and, in other runs, as a mean over $t = 12$ to $16$. The two largest sizes with weak friction are measured at $t = 20$.}
+\label{tab:sizes}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Weak friction} & \multicolumn{2}{c}{Strong friction} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+$N$ & first & second, $t=40$ & second, $12$--$16$ & first, disorder & first & second \\
+\midrule
+$1$ & $+0.3031(11)$ & $+0.288(11)$ & $+0.363(11)$ & $+0.219(13)$ & $-0.1221(12)$ & $-0.1144(61)$ \\
+$2$ & $+0.2349(11)$ & -- & -- & -- & $-0.0542(13)$ & -- \\
+$4$ & $+0.1574(11)$ & $+0.156(11)$ & $+0.177(11)$ & $+0.121(13)$ & $-0.0232(13)$ & $-0.0225(60)$ \\
+$8$ & $+0.0956(11)$ & -- & -- & -- & $-0.0088(13)$ & -- \\
+$16$ & $+0.0561(12)$ & $+0.049(11)$ & $+0.047(11)$ & $+0.038(14)$ & $-0.0039(13)$ & $-0.0010(60)$ \\
+$32$ & $+0.0302(12)$ & -- & -- & -- & $+0.0001(26)$ & -- \\
+$64$ & $+0.0166(12)$ & $+0.014(11)$ & $+0.003(11)$ & $+0.017(13)$ & $+0.0010(14)$ & $+0.0033(59)$ \\
+$128$ & $+0.0112(22)$ & -- & -- & -- & -- & -- \\
+$256$ & $-0.0003(25)$ & -- & $+0.010(11)$ & $+0.000(14)$ & $+0.0002(14)$ & $+0.0031(60)$ \\
+$1{,}024$ & $-0.0044(43)$ & -- & -- & $+0.024(20)$ & $+0.016(14)$ & -- \\
+$4{,}096$ & $-0.036(28)$ & -- & -- & -- & $+0.001(20)$ & -- \\
+$16{,}384$ & $-0.010(39)$ & -- & -- & -- & $+0.043(28)$ & -- \\
+$65{,}536$ & $-0.089(59)$ & -- & -- & -- & $+0.032(42)$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\runin{The law of the decrease.} We fitted four forms $\kappa(N) = b + c\,f(N)$, each with a free baseline $b$, to the runs of the first implementation for weak friction and $N \le 4{,}096$, and to those of the second one at $t = 12$ to $16$ and $N \le 256$. We had fixed these forms with earlier, shorter runs, before the final runs were complete. The pure laws $f = 1/N$ and $1/\sqrt N$ are excluded. For the first implementation $\chi^2$ is $6483$ and $639$ on $9$ degrees of freedom, and for the second one $86.8$ and $17.8$ on $3$. The other two forms level off for a few molecules and approach $1/N$ later. For $1/(N+N_0)$ we find $\chi^2 = 20.1$ on $8$ with $N_0 = 2.3$, and $4.4$ on $2$ with $N_0 = 1.8$. For $1-e^{-a/N}$ we find $42.7$ with $a = 2.6$, and $3.5$ with $a = 2.3$. So $1/(N+2.3)$ describes the precise runs well, but not exactly. Up to $N = 128$ it misses no value by more than $0.003$, and its baseline $b = 0.0756(6)$ is close to the value without the cavity, $0.0746(4)$. The values of $N_0$ and $a$ should not be read as measured constants. For $N \ge 16$ alone we take the value without the cavity as the limit for large $N$, as Proposition~\ref{prop:fixedtime} requires. Then $1/\sqrt N$ gives $\chi^2 = 140$ on $5$ degrees of freedom, and $1/(N+N_0)$ gives $7.4$ on $4$. With a free baseline, $1/\sqrt N$ gives $15.3$ on $4$, but its limit would be $0.055(2)$ instead of $0.0746(4)$.
+
+The product $N\Delta\kappa$ shows how the shift approaches the $1/N$ law. For weak friction it is $0.303(1)$, $0.470(2)$, $0.630(5)$, $0.764(9)$, $0.898(19)$, $0.965(37)$, $1.063(78)$ and $1.4(3)$ for $N = 1$, $2$, $4$, and so on up to $128$. For strong friction, $-N\Delta\kappa$ is $0.122(1)$, $0.108(3)$, $0.093(5)$, $0.070(10)$ and $0.062(20)$ for $N = 1$ to $16$, so there the shift falls faster than $1/N$.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Transmission coefficient $\kappa$ for $M$ modes and $N$ molecules,} weak friction. The last column tests whether $\kappa$ is constant along the row. For $N = 4{,}096$ there is one draw of the mode profiles, and the error does not include the scatter between draws. Without the cavity, $\kappa = 0.0746(4)$.}
+\label{tab:modes}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$M/N$ & $N=4$ & $16$ & $64$ & $256$ & $1{,}024$ & $4{,}096$ & $\chi^2$ \\
+\midrule
+$1/4$ & $0.2352(24)$ & $0.2178(37)$ & $0.2210(32)$ & $0.2144(55)$ & $0.2157(50)$ & $0.247(35)$ & $30.4$ on $5$ \\
+$1/8$ & -- & $0.1607(31)$ & $0.1542(33)$ & $0.1534(31)$ & $0.1567(46)$ & -- & $3.2$ on $3$ \\
+$1/16$ & -- & $0.1288(25)$ & $0.1168(31)$ & $0.1237(34)$ & $0.1267(47)$ & $0.170(40)$ & $10.7$ on $4$ \\
+$1/64$ & -- & -- & $0.0903(25)$ & $0.0892(28)$ & $0.0906(52)$ & -- & $0.1$ on $2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The large $\chi^2$ for $M/N = 1/4$ comes from the smallest system alone. Without it, $\chi^2 = 2.2$ on $4$ degrees of freedom.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Left: shape of the mode profiles,} second implementation, $N = 256$, mean over $t = 12$ to $16$. The frequencies of the modes are all equal to $5.5$ or spread between $5.5$ and $6.26$. \textbf{Right: a cavity that couples only to the solvent.}}
+\label{tab:shapes}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}[t]{@{}llll@{}}
+\toprule
+Profiles & $M$ & Frequencies & $\kappa$ \\
+\midrule
+none & -- & -- & $0.0850(73)$ \\
+equal & $64$ & spread & $0.0984(77)$ \\
+orthogonal (Hadamard) & $64$ & spread & $0.2390(80)$ \\
+plane waves & $64$ & spread & $0.2421(81)$ \\
+orthogonal (Hadamard) & $64$ & equal & $0.2620(80)$ \\
+orthogonal (Hadamard) & $16$ & spread & $0.1311(78)$ \\
+orthogonal (Hadamard) & $16$ & equal & $0.1551(79)$ \\
+\bottomrule
+\end{tabular}
+\hfill
+\begin{tabular}[t]{@{}rcccr@{}}
+\toprule
+Solvent & $\kappa$ off & $\kappa$ on & $\Delta\kappa$ & $\Delta\kappa$/error \\
+\midrule
+$6$ & $0.059(14)$ & $0.092(14)$ & $+0.034(20)$ & $+1.7$ \\
+$12$ & $0.056(14)$ & $0.080(14)$ & $+0.025(19)$ & $+1.3$ \\
+$24$ & $0.059(14)$ & $0.060(14)$ & $+0.001(20)$ & $+0.0$ \\
+$64$ & $0.053(14)$ & $0.048(14)$ & $-0.005(19)$ & $-0.3$ \\
+$256$ & $0.012(14)$ & $0.044(14)$ & $+0.032(19)$ & $+1.7$ \\
+$1{,}024$ & $0.021(20)$ & $0.032(19)$ & $+0.011(27)$ & $+0.4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The value for $64$ modes with identical profiles lies $12.6$ standard errors below the one for orthogonal modes with the same frequencies. For $N = 4$ and one mode the second implementation gives $0.268(8)$ under the same conditions. It agrees with $64$ orthogonal modes of equal frequency for $256$ molecules.
+
+For weak friction and one molecule, $\kappa$ falls from $0.428(1)$ at $t = 20$ to $0.378(1)$ at $t = 40$. Without the cavity, it falls from $0.0815(4)$ to $0.0746(4)$. The second implementation ran longer. At $t = 60$ it gives $0.325(4)$ with the cavity and $0.072(4)$ without it. This slow decrease comes from molecules that have already reacted crossing back.
+
+\subsection{Quantum molecules and quantum light}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Shift of the quantum barrier} in units of $10^{-3}\,\kB T$, for $\OmR = 2$ and $\omega_c = 5.5$. Left: the shift in the simulations. For $N = 4$, the last column is a longer run of the same system as in the first column. Right: $N$ times the shift for one mode, computed without dynamics (Appendix~\ref{app:concordance}).}
+\label{tab:barrier}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}[t]{@{}rccc@{}}
+\toprule
+ & \multicolumn{2}{c}{One mode} & $M = N/4$ \\
+\cmidrule(lr){2-3}\cmidrule(l){4-4}
+$N$ & $\hbar = 1$, $P = 16$ & $\hbar = 1.25$, $P = 32$ & $\hbar = 1$, $P = 16$ \\
+\midrule
+$1$ & $+68.41(47)$ & $+107.38(94)$ & -- \\
+$4$ & $+17.08(18)$ & $+27.25(42)$ & $+17.169(61)$ \\
+$16$ & $+4.252(88)$ & $+6.50(22)$ & $+16.295(70)$ \\
+$64$ & $+1.067(44)$ & $+1.64(11)$ & $+16.285(66)$ \\
+$256$ & $+0.272(30)$ & -- & $+16.14(43)$ \\
+$1{,}024$ & $+0.043(21)$ & -- & -- \\
+$4{,}096$ & $-0.005(15)$ & -- & -- \\
+\bottomrule
+\end{tabular}
+\hfill
+\begin{tabular}[t]{@{}lrccc@{}}
+\toprule
+$\hbar$ & $P$ & $N = 1$ & $N = 4$ & $N \to \infty$ \\
+\midrule
+$1$ & $8$ & $75.20(3)$ & -- & $75.83(4)$ \\
+ & $16$ & $68.66(3)$ & $69.13(7)$ & $69.25(3)$ \\
+ & $32$ & $66.63(3)$ & $67.11(8)$ & $67.20(3)$ \\
+ & $64$ & $66.21(3)$ & -- & $66.78(3)$ \\
+ & $128$ & $66.00(3)$ & -- & $66.58(3)$ \\
+$1.25$ & $32$ & $107.00(4)$ & $107.38(11)$ & $107.27(4)$ \\
+ & $64$ & $106.10(4)$ & -- & $106.37(4)$ \\
+ & $128$ & $105.80(3)$ & -- & $106.07(3)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $N = 1$ and $\hbar = 1$, the simulated shift is zero for one bead, $74.62(45)$ for $P=8$, $68.51(42)$ for $P=16$ and $65.94(42)$ for $P=32$. In the limit of many beads the calculation without dynamics gives $66.0(1)$.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Quantum transmission coefficients with 16 beads.} Left: $\kappa$ of one molecule with two thermostats. Right: shift $\Delta\kappa$ for $N$ molecules at $\omega_c = 5.5$ in RP-CMD. The second implementation has $\hbar = 0.5$.}
+\label{tab:qrates}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}[t]{@{}lcc@{}}
+\toprule
+$\omega_c$ & RP-CMD & TRPMD \\
+\midrule
+cavity off & $0.0460(24)$ & $0.1343(24)$ \\
+$3$ & $0.1052(25)$ & $0.1440(24)$ \\
+$4.47$ & $0.1276(25)$ & $0.1392(24)$ \\
+$5.5$ & $0.1285(24)$ & $0.1427(24)$ \\
+$6.33$ & $0.1094(24)$ & $0.1467(24)$ \\
+$9$ & $0.0906(24)$ & $0.1431(24)$ \\
+\bottomrule
+\end{tabular}
+\hfill
+\begin{tabular}[t]{@{}rccc@{}}
+\toprule
+$N$ & one mode & $M = N/4$ & second impl. \\
+\midrule
+$1$ & $+0.0825(35)$ & -- & $+0.298(27)$ \\
+$4$ & $+0.0551(31)$ & $+0.0551(31)$ & $+0.162(26)$ \\
+$16$ & $+0.0233(41)$ & $+0.0475(35)$ & $+0.028(26)$ \\
+$64$ & $+0.0101(55)$ & $+0.0485(43)$ & $+0.018(25)$ \\
+$256$ & $-0.040(39)$ & $+0.075(36)$ & $-0.019(25)$ \\
+$1{,}024$ & $+0.028(45)$ & -- & -- \\
+$4{,}096$ & $-0.030(67)$ & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{With and without the self-energy}\label{app:selfenergy}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig7_self_energy_details.pdf}
+\caption{\textbf{Transmission coefficient and field at strong coupling,} for $E_b = 5\,\kB T$. (a)~Transmission coefficient at $\OmR = 4.5$ and $\omega_c = 5.5$. Without the self-energy we follow one of the two polarized states. The dotted line is the value without a cavity. (b)~Mean size of the shifted field with the self-energy, for $\OmR = \omega_c = \omega_0$. The line is the exact value.}
+\label{fig:appendix}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Susceptibility $\chi_D$ from two starts,} for $N = 256$ and $E_b = 1.5\,\kB T$. For each case the first line of the heading gives the self-energy and the second one the start, disordered (d) or polarized (p). The last column is the bound~\eqref{eq:zero_dse}.}
+\label{tab:suscept}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Classical} & \multicolumn{4}{c}{16 beads} & \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+$\OmR/\omega_0$ & with, d & with, p & without, d & without, p & with, d & with, p & without, d & without, p & bound \\
+\midrule
+$0.00$ & $0.761(40)$ & $0.858(53)$ & $0.761(40)$ & $0.858(53)$ & $0.599(36)$ & $0.656(30)$ & $0.599(36)$ & $0.656(30)$ & -- \\
+$0.10$ & $0.826(47)$ & $0.892(46)$ & $1.028(53)$ & $0.963(56)$ & $0.693(35)$ & $0.646(39)$ & $0.610(33)$ & $0.814(57)$ & -- \\
+$0.25$ & $0.824(43)$ & $0.866(42)$ & $2.18(16)$ & $2.35(20)$ & $0.750(49)$ & $0.651(32)$ & $1.212(96)$ & $1.180(76)$ & -- \\
+$0.50$ & $0.866(47)$ & $0.847(50)$ & $334.68(21)$ & $334.76(19)$ & $0.558(37)$ & $0.593(32)$ & $267.97(40)$ & $267.62(40)$ & $64.9$ \\
+$0.75$ & $0.902(60)$ & $0.809(47)$ & $518.23(11)$ & $518.40(10)$ & $0.688(45)$ & $0.613(43)$ & $471.35(15)$ & $471.36(16)$ & $130.6$ \\
+$1.00$ & $0.765(38)$ & $0.860(53)$ & $751.411(90)$ & $751.671(90)$ & $0.593(40)$ & $0.682(49)$ & $711.54(11)$ & $711.56(14)$ & $153.6$ \\
+$1.50$ & $0.852(53)$ & $0.829(51)$ & $1399.638(80)$ & $1399.756(82)$ & $0.663(53)$ & $0.655(54)$ & $1369.32(10)$ & $1369.45(11)$ & $170.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The exact values without a cavity are $0.835$ for classical molecules and $0.655$ for $16$ beads. With the self-energy, the two starts differ by at most $1.7$ standard errors in all fourteen pairs. Without it, one pair below the transition differs by $3.1$ standard errors ($16$ beads, $\OmR/\omega_0 = 0.10$), and all others by at most $2.0$.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Left: three sizes at $\OmR/\omega_0 = 1.5$} and $E_b = 1.5\,\kB T$, for classical particles ($P = 1$) and $16$ beads. The runs with the self-energy start polarized, $m_D = 1$, and those without it start disordered. \textbf{Right: strong coupling with the self-energy} for $E_b = 5\,\kB T$. First the transmission coefficient at $\OmR = 4.5$, $\omega_c = 5.5$ and $t = 20$, which is $0.0815(4)$ without the cavity. Then the shifted field $\sqrt N m_{Q,\mathrm{shifted}}$ at $\OmR = \omega_c = \omega_0$, with the exact value $0.1262$.}
+\label{tab:melting}\label{tab:strong}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}[t]{@{}rrcccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{With self-energy} & \multicolumn{2}{c}{Without self-energy} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+$P$ & $N$ & $m_D$ & $\chi_D$ & $m_D$ & $\chi_D$ \\
+\midrule
+$1$ & $64$ & $0.0933(38)$ & $0.863(68)$ & $2.338$ & $349.9$ \\
+$1$ & $256$ & $0.0433(18)$ & $0.751(56)$ & $2.338$ & $1{,}399.7$ \\
+$1$ & $1{,}024$ & $0.02333(97)$ & $0.861(79)$ & $2.338$ & $5{,}598.8$ \\
+$16$ & $64$ & $0.0835(47)$ & $0.684(74)$ & $2.313$ & $342.4$ \\
+$16$ & $256$ & $0.0405(22)$ & $0.643(65)$ & $2.313$ & $1{,}369.3$ \\
+$16$ & $1{,}024$ & $0.0203(11)$ & $0.628(61)$ & $2.313$ & $5{,}477.7$ \\
+\bottomrule
+\end{tabular}
+\hfill
+\begin{tabular}[t]{@{}rccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Shifted field} \\
+\cmidrule(l){3-4}
+$N$ & $\kappa$ & classical & 16 beads \\
+\midrule
+$16$ & $0.192(19)$ & $0.1228(22)$ & $0.1304(40)$ \\
+$64$ & $0.118(20)$ & $0.1255(19)$ & $0.1268(29)$ \\
+$256$ & $0.092(19)$ & $0.1255(18)$ & $0.1278(31)$ \\
+$1{,}024$ & $0.039(27)$ & $0.1238(18)$ & $0.1254(41)$ \\
+$4{,}096$ & -- & $0.1276(23)$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:appendix}(a) shows how the false transition would change the reaction. With the self-energy, the mean force on a molecule on top of the barrier is zero, and $\kappa$ returns to its value without the cavity as $N$ grows. Without it, the polarized neighbors push the molecule to their own side with a force of $26$ to $28\,\kB T$ per unit length. In every pair of runs that start with opposite velocities, both end on the same side, and the measured $\kappa$ is zero. A fit $\kappa = b + c/N$ to the first column of Table~\ref{tab:strong} gives $b = 0.075(14)$, which agrees with the value without the cavity, with $\chi^2 = 2.6$ on $2$ degrees of freedom. A fit without $b$ fails ($\chi^2 = 30.1$).
+
+\runin{A warning about high barriers.} For $E_b = 5\,\kB T$ a short simulation does not reach equilibrium. After a time of $6$ without the self-energy, classical runs that start disordered have $\chi_D = 1.6(2)$ and $27(5)$ at $\OmR/\omega_0 = 0.25$ and $0.50$, while the bound~\eqref{eq:zero_dse} requires at least $88.9$ and $195.4$. In the runs for the shifted field, a polarized initial state retains $m_D \approx 0.85$ (classical) until the end, even with the self-energy included. The field itself is in equilibrium in these runs. Short runs of the second implementation at $E_b = 5\,\kB T$ show the same difference between the two models, but they are not in equilibrium either. For this reason our conclusions rest on the low barrier.
+
+\subsection{The three channels}\label{app:channels}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Left: channel A with strong friction.} Change of $\kappa$ in percent for one mode, $\omega_c = 4.47$. Without the cavity, $\kappa = 0.6788(6)$, and the error of each entry is at most $0.4$. The values for weak friction are in Figure~\ref{fig:escape}(a). They refer to $\kappa = 0.0746(4)$ without the cavity. \textbf{Right: a hot cavity.} Warming $\Delta T$ of a molecule (the rise of its kinetic temperature), multiplied by $N$, if the bath of the mode is held at $1.5$ and that of the molecules at $1$. The bound of Proposition~\ref{prop:escape}(ii) for $N\Delta T$ is $1$. The last column is the error of the heat balance in the proof, which should be zero.}
+\label{tab:channelA}\label{tab:hot}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}[t]{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{6}{c}{$N/\Meff$} \\
+\cmidrule(l){2-7}
+$\OmR$ & $1$ & $2$ & $4$ & $8$ & $16$ & $32$ \\
+\midrule
+$1.0$ & $-0.3$ & $-0.2$ & $-0.1$ & $+0.5$ & $-0.0$ & $+0.2$ \\
+$2.0$ & $-4.4$ & $-1.8$ & $-0.7$ & $+0.4$ & $-0.2$ & $+0.1$ \\
+$3.0$ & $-10.7$ & $-4.4$ & $-1.9$ & $-0.1$ & $-0.5$ & $+0.1$ \\
+$4.0$ & $-18.0$ & $-8.0$ & $-3.4$ & $-1.3$ & $-0.6$ & $+0.0$ \\
+\bottomrule
+\end{tabular}
+\hfill
+\begin{tabular}[t]{@{}rcc@{}}
+\toprule
+$N$ & $N\Delta T$ & heat balance \\
+\midrule
+$4$ & $+0.462(40)$ & $+0.010(12)$ \\
+$16$ & $+0.461(86)$ & $-0.004(20)$ \\
+$64$ & $+0.44(17)$ & $-0.004(36)$ \\
+$256$ & $+0.57(31)$ & $+0.020(63)$ \\
+$1{,}024$ & $-1.83(94)$ & $-0.47(19)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Channel B.} Left: $\NTS$ of $256$ molecules cross together, $\OmR = 1.5$. Without the cavity, the unit is the same system for every $\NTS$, with $\kappa = 0.0746(4)$. Right: one molecule reacts next to a solvent of $256$ molecules in aligned clusters, $\OmR = 2.5$. The second implementation gives a mean over $t = 12$ to $16$.}
+\label{tab:channelB}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rccc@{\qquad}rcc@{}}
+\toprule
+$\NTS$ & $\kappa$ & $\Delta\kappa$ & $\Delta\kappa$, second impl. & cluster & $g_K$ & $\Delta\kappa$ \\
+\midrule
+$1$ & $0.083(14)$ & $+0.008(14)$ & $+0.000(13)$ & $1$ & $1.00$ & $-0.017(28)$ \\
+$4$ & $0.101(14)$ & $+0.026(14)$ & $+0.023(13)$ & $4$ & $2.87$ & $+0.014(28)$ \\
+$16$ & $0.120(14)$ & $+0.046(14)$ & $+0.077(14)$ & $16$ & $12.36$ & $+0.007(27)$ \\
+$64$ & $0.230(14)$ & $+0.155(14)$ & $+0.181(14)$ & $64$ & $51.81$ & $-0.028(28)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $\NTS = 64$ the effect is resonant. The transmission coefficient is $0.127(14)$, $0.212(13)$, $0.244(13)$, $0.208(14)$ and $0.126(14)$ for $\omega_c = 3$, $4.47$, $5.5$, $6.32$ and $9$. In the second implementation, $\kappa$ itself deviates a little from a straight line in $\NTS$ ($\chi^2 = 7.7$ on $2$ degrees of freedom).
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Channel C, kicks.} Left: mean energy gain of the molecules without a kick, in units of $10^{-3}\,\kB T$. Right: probability in units of $10^{-3}$ that a molecule without a kick crosses the barrier, from the second series. This series does not start in equilibrium (see the text). The runs with one kick are therefore the right comparison for those with half of the molecules, and not the runs without the cavity, which contain the kicks as well.}
+\label{tab:channelC}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rcccc@{\qquad}ccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Energy gain} & \multicolumn{3}{c}{Crossing probability} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-8}
+$N$ & half kicked & one kicked & none & none, no cavity & half kicked & one kicked & no cavity \\
+\midrule
+$16$ & $+211(14)$ & $+1(11)$ & $+12(11)$ & $+15.2(8.7)$ & $88.1(4.9)$ & $28.3(2.6)$ & $19.3(2.1)$ \\
+$64$ & $+175.8(6.4)$ & $-3.5(4.8)$ & $+6.2(5.2)$ & $-4.9(4.3)$ & $59.5(2.0)$ & $22.4(1.2)$ & $20.3(1.1)$ \\
+$256$ & $+159.5(3.1)$ & $+0.5(2.2)$ & $-2.4(2.3)$ & $+0.7(2.3)$ & $53.71(93)$ & $22.23(58)$ & $20.42(55)$ \\
+$1{,}024$ & $+155.8(1.7)$ & $-0.4(1.2)$ & $-0.5(1.1)$ & $-1.6(1.2)$ & $52.10(49)$ & $21.10(29)$ & $20.82(25)$ \\
+$4{,}096$ & $+156.3(1.2)$ & $+0.44(79)$ & $+0.07(76)$ & $+1.56(80)$ & $51.83(35)$ & $21.38(20)$ & $20.26(20)$ \\
+$16{,}384$ & $+155.59(79)$ & $-0.43(54)$ & $+0.32(57)$ & $-0.07(53)$ & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the second series of kicks, even the runs with a single kicked molecule lie above those without a cavity, by $0.0011(3)$ at $N = 4{,}096$. The likely reason is the initial distribution, which places the molecules around $q = 1$, while their mean in equilibrium is $0.95$. All of them therefore swing back together, and this alone drives a field that does not become weaker with $N$. We have no run with a cavity and no kick to confirm this.
+
+The energy gain depends strongly on the frequency of the cavity. In runs with $N = 1{,}024$, a harmonic start and a momentum of $2$, its peak value over time is $0.612(4)$ at $\omega_c = 5.5$ and $0.004(2)$ at $\omega_c = 9$.
+
+For the hot cavity we made one more test. With both baths at the same temperature and $N = 16$, we find $\Delta T = 0.002(5)$.
+\FloatBarrier
+\section{The eighteen studies}\label{app:benchmarks}
+
+Table~\ref{tab:planar} contains the planar cavities. The three ratios follow from the other columns through~\eqref{eq:etaFP_box} with $\Delta\omega = \OmR$ and through~\eqref{eq:etaFP_fb} with $\omega_{\mathrm{UV}} = 100\,\omega_0$. Frequencies, splittings and mirror distances are taken from the publications. The splittings of Pang 2020 and Muller 2024 and the concentration of Thomas 2019 are typical values that we chose. The concentrations of neat liquids and the refractive indices are our estimates from the bulk liquids. For Muller 2024 we use the middle of the published range of mirror distances. We place Michon 2024 and Michon 2026 at the parameters of one sample of Ahn 2023, number 191127 in their Table~S1.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Planar cavities:} vibrational frequency $\tilde\nu_0$ and splitting $\OmR$ in $\mathrm{cm}^{-1}$, concentration $c$ in mol/l, refractive index $n_r$, mirror distance $L_z$ in $\mu$m, and three numbers of modes per molecule: resonant modes of one branch, weighted modes of one branch, and weighted modes of all branches. Michon 2024 and Michon 2026 have the parameters of Ahn 2023.}
+\label{tab:planar}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Study & $\tilde\nu_0$ & $\OmR$ & $\OmR/\tilde\nu_0$ & $c$ & $n_r$ & $L_z$ & $\Meff/N$ & one branch~\eqref{eq:etaFP_fb} & all branches \\
+\midrule
+Thomas 2016~\cite{thomas2016} & $860$ & $98$ & $0.114$ & $2.53$ & $1.41$ & $6$ & $2.43\times10^{-12}$ & $9.31\times10^{-11}$ & $2.87\times10^{-9}$ \\
+Thomas 2019~\cite{thomas2019} & $842$ & $70$ & $0.083$ & $1$ & $1.41$ & $6$ & $4.24\times10^{-12}$ & $2.26\times10^{-10}$ & $6.82\times10^{-9}$ \\
+Lather 2019~\cite{lather2019} & $1750$ & $155$ & $0.089$ & $9.5$ & $1.37$ & $18$ & $6.49\times10^{-13}$ & $3.23\times10^{-11}$ & $6.02\times10^{-9}$ \\
+Pang 2020~\cite{pang2020} & $1608$ & $55$ & $0.034$ & $3$ & $1.49$ & $25$ & $5.56\times10^{-13}$ & $7.36\times10^{-11}$ & $1.91\times10^{-8}$ \\
+Sau 2021~\cite{sau2021} & $1740$ & $160$ & $0.092$ & $5$ & $1.42$ & $6$ & $4.08\times10^{-12}$ & $1.96\times10^{-10}$ & $1.24\times10^{-8}$ \\
+Ahn 2023~\cite{ahn2023} & $2260$ & $112$ & $0.050$ & $1.5$ & $1.42$ & $7.78$ & $9.35\times10^{-12}$ & $8.48\times10^{-10}$ & $9.12\times10^{-8}$ \\
+Imperatore 2021~\cite{imperatore2021} & $3350$ & $750$ & $0.224$ & $55.5$ & $1.33$ & $2.02$ & $9.20\times10^{-12}$ & $1.70\times10^{-10}$ & $6.52\times10^{-9}$ \\
+Wiesehan 2021~\cite{wiesehan2021} & $1740$ & $143$ & $0.082$ & $9.5$ & $1.37$ & $18$ & $5.94\times10^{-13}$ & $3.19\times10^{-11}$ & $5.92\times10^{-9}$ \\
+Muller 2024~\cite{muller2024} & $3350$ & $500$ & $0.149$ & $30$ & $1.34$ & $12.5$ & $1.80\times10^{-12}$ & $5.16\times10^{-11}$ & $1.25\times10^{-8}$ \\
+Xiang 2020~\cite{xiang2020} & $1980$ & $35$ & $0.018$ & $0.105$ & $1.40$ & $12.5$ & $2.18\times10^{-11}$ & $5.63\times10^{-9}$ & $8.42\times10^{-7}$ \\
+Chen 2022~\cite{chen2022} & $2000$ & $69$ & $0.035$ & $0.18$ & $1.42$ & $12.5$ & $2.63\times10^{-11}$ & $3.44\times10^{-9}$ & $5.28\times10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\runin{Different ways of counting.} Which number of modes counts depends on the question. The map in Figure~\ref{fig:exp} uses the resonant modes, which gives $5.6\times10^{-13}$ to $9.4\times10^{-12}$ modes per molecule for the dark cavities. The bounds~\eqref{eq:dyn_bound} and~\eqref{eq:pgh_global} weigh all modes of a branch by $\omega_k^{-2}$. Up to $100\,\omega_0$ this gives $3.2\times10^{-11}$ to $8.5\times10^{-10}$. If we add all branches with $n_z \ge 1$ up to the same frequency, the largest value is $9.1\times10^{-8}$, for Ahn 2023. This sum contains the modes that are also there without mirrors, and we have not subtracted them. The bound of Theorem~\ref{thm:eq}(c) contains the modes without a weight. For Ahn 2023, their number up to $100\,\omega_0$ is $3.1\times10^{-4}$ per molecule. This is still small, but it grows with the cube of the highest frequency, and for quantum barriers the choice of this frequency therefore matters.
+
+\runin{Real mirrors.} In a planar cavity with ideal mirrors, the number $2n_rL_z\tilde\nu_0$ is an integer at resonance. For several studies, among them Thomas 2019, Lather 2019, Sau 2021 and Imperatore 2021, it differs from the published order of the mode, because the light enters the mirrors. This changes the ratios by a factor of order one.
+
+\runin{Small resonators.} Table~\ref{tab:nano} lists the other five studies. For the first three, the volume and the number of coupled oscillators are assumed orders of magnitude. The density of the material and the overlap with the field would be needed for a real estimate.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Small resonators.} Values with a dagger are assumed orders of magnitude.}
+\label{tab:nano}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Study & $\tilde\nu_0$ & $\OmR/\tilde\nu_0$ & Volume (nm$^3$) & $\Meff/N$ & What was done \\
+\midrule
+Autore 2018~\cite{autore2018} & $1450$ & $0.010$ & $10^6$\rlap{$^\dagger$} & $10^{-5}$\rlap{$^\dagger$} & spectra, organic film on boron nitride \\
+Dayal 2021~\cite{yoo2021_nanogap} & $1730$ & $0.062$ & $10^5$\rlap{$^\dagger$} & $10^{-4}$\rlap{$^\dagger$} & spectra, polymer in a metallic gap \\
+Yoo 2021~\cite{yoo2021_natphot} & $1050$ & $0.516$ & $10^4$\rlap{$^\dagger$} & $10^{-3}$\rlap{$^\dagger$} & spectra, vibrations of silica in a coaxial gap \\
+Athanasiou 2026~\cite{athanasiou2026} & $1505$ & $0.0021$ & $2.05\times10^4$ & $1$ & calculated design for one molecule \\
+Benz 2016~\cite{benz2016} & $1580$ & not measured & $< 1$ & $1$ & one molecule, visible light \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The volume of the design in~\cite{athanasiou2026} is $0.7\times10^{-7}$ cubic wavelengths, at a wavelength of $6.645\,\mu$m. For Yoo 2021 we use the middle of the published splittings, $534$ to $549\,\mathrm{cm}^{-1}$. Benz 2016 has no measured splitting, so Figure~\ref{fig:exp} shows it on the lower edge.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{mandal2023_chemrev}
+A.~Mandal, M.~A.~D.~Taylor, B.~M.~Weight, E.~R.~Koessler, X.~Li, and P.~Huo.
+\newblock {Theoretical Advances in Polariton Chemistry and Molecular Cavity
+  Quantum Electrodynamics}.
+\newblock {\em Chem. Rev.}, 123:9786--9879, 2023.
+
+\bibitem{campos2023}
+J.~A.~Campos-Gonzalez-Angulo, Y.~R.~Poh, M.~Du, and J.~Yuen-Zhou.
+\newblock {Swinging between shine and shadow: Theoretical advances on thermally
+  activated vibropolaritonic chemistry}.
+\newblock {\em J. Chem. Phys.}, 158:230901, 2023.
+
+\bibitem{hiura2021}
+H.~Hiura and A.~Shalabney.
+\newblock {Vacuum-Field Catalysis: Accelerated Reactions by Vibrational Ultra
+  Strong Coupling}.
+\newblock {\em ChemRxiv preprint} doi:10.26434/chemrxiv.7234721.v5, 2021.
+
+\bibitem{thomas2016}
+A.~Thomas, J.~George, A.~Shalabney, M.~Dryzhakov, S.~J.~Varma, J.~Moran, T.~Chervy, X.~Zhong, E.~Devaux, C.~Genet, J.~A.~Hutchison, and T.~W.~Ebbesen.
+\newblock {Ground-State Chemical Reactivity under Vibrational Coupling to the
+  Vacuum Electromagnetic Field}.
+\newblock {\em Angew. Chem. Int. Ed.}, 55:11462--11466, 2016.
+
+\bibitem{thomas2019}
+A.~Thomas, L.~Lethuillier-Karl, K.~Nagarajan, R.~M.~A.~Vergauwe, J.~George, T.~Chervy, A.~Shalabney, E.~Devaux, C.~Genet, J.~Moran, and T.~W.~Ebbesen.
+\newblock {Tilting a ground-state reactivity landscape by vibrational strong
+  coupling}.
+\newblock {\em Science}, 363:615--619, 2019.
+
+\bibitem{lather2019}
+J.~Lather, P.~Bhatt, A.~Thomas, T.~W.~Ebbesen, and J.~George.
+\newblock {Cavity Catalysis by Cooperative Vibrational Strong Coupling of
+  Reactant and Solvent Molecules}.
+\newblock {\em Angew. Chem. Int. Ed.}, 58:10635--10638, 2019.
+
+\bibitem{pang2020}
+Y.~Pang, A.~Thomas, K.~Nagarajan, R.~M.~A.~Vergauwe, K.~Joseph, B.~Patrahau, K.~Wang, C.~Genet, and T.~W.~Ebbesen.
+\newblock {On the Role of Symmetry in Vibrational Strong Coupling: The Case of
+  Charge-Transfer Complexation}.
+\newblock {\em Angew. Chem. Int. Ed.}, 59:10436, 2020.
+
+\bibitem{sau2021}
+A.~Sau, K.~Nagarajan, B.~Patrahau, L.~Lethuillier-Karl, R.~M.~A.~Vergauwe, A.~Thomas, J.~Moran, C.~Genet, and T.~W.~Ebbesen.
+\newblock {Modifying Woodward--Hoffmann Stereoselectivity Under Vibrational
+  Strong Coupling}.
+\newblock {\em Angew. Chem. Int. Ed.}, 60:5712, 2021.
+
+\bibitem{ahn2023}
+W.~Ahn, J.~F.~Triana, F.~Recabal, F.~Herrera, and B.~S.~Simpkins.
+\newblock {Modification of ground-state chemical reactivity via light--matter
+  coherence in infrared cavities}.
+\newblock {\em Science}, 380:1165--1168, 2023.
+
+\bibitem{imperatore2021}
+M.~V.~Imperatore, J.~B.~Asbury, and N.~C.~Giebink.
+\newblock {Reproducibility of cavity-enhanced chemical reaction rates in the
+  vibrational strong coupling regime}.
+\newblock {\em J. Chem. Phys.}, 154:191103, 2021.
+
+\bibitem{wiesehan2021}
+G.~D.~Wiesehan and W.~Xiong.
+\newblock {Negligible rate enhancement from reported cooperative vibrational
+  strong coupling catalysis}.
+\newblock {\em J. Chem. Phys.}, 155:241103, 2021.
+
+\bibitem{muller2024}
+C.~Muller, R.~J.~Mayer, M.~Piejko, B.~Patrahau, V.~Bauer, and J.~Moran.
+\newblock {Measuring Kinetics under Vibrational Strong Coupling: Testing for a
+  Change in the Nucleophilicity of Water and Alcohols}.
+\newblock {\em Angew. Chem. Int. Ed.}, 63:e202410770, 2024.
+
+\bibitem{muller2025}
+C.~Muller, M.~Piejko, S.~Bascil, and J.~Moran.
+\newblock {The Diels--Alder Reaction as a Mechanistic Probe for Vibrational
+  Strong Coupling}.
+\newblock {\em Angew. Chem. Int. Ed.}, 64:e202509391, 2025.
+
+\bibitem{simpkins2024}
+M.~A.~Michon and B.~S.~Simpkins.
+\newblock {Impact of Cavity Length Non-uniformity on Reaction Rate Extraction
+  in Strong Coupling Experiments}.
+\newblock {\em J. Am. Chem. Soc.}, 146:30596--30606, 2024.
+
+\bibitem{michon2026}
+M.~A.~Michon and B.~S.~Simpkins.
+\newblock {Systematic errors in extracavity and cavity-coupled chemical
+  reaction kinetics arising from pathlength instability and nonuniformity}.
+\newblock {\em ChemRxiv preprint} doi:10.26434/chemrxiv.15006929/v1, 2026.
+
+\bibitem{xiang2020}
+B.~Xiang, R.~F.~Ribeiro, M.~Du, L.~Chen, Z.~Yang, J.~Wang, J.~Yuen-Zhou, and W.~Xiong.
+\newblock {Intermolecular vibrational energy transfer enabled by microcavity
+  strong light--matter coupling}.
+\newblock {\em Science}, 368:665--667, 2020.
+
+\bibitem{chen2022}
+T.-T.~Chen, M.~Du, Z.~Yang, J.~Yuen-Zhou, and W.~Xiong.
+\newblock {Cavity-enabled enhancement of ultrafast intramolecular vibrational
+  redistribution over pseudorotation}.
+\newblock {\em Science}, 378:790--794, 2022.
+
+\bibitem{li2020_origin}
+T.~E.~Li, A.~Nitzan, and J.~E.~Subotnik.
+\newblock {On the origin of ground-state vacuum-field catalysis: Equilibrium
+  consideration}.
+\newblock {\em J. Chem. Phys.}, 152:234107, 2020.
+
+\bibitem{campos2020}
+J.~A.~Campos-Gonzalez-Angulo and J.~Yuen-Zhou.
+\newblock {Polaritonic normal modes in transition state theory}.
+\newblock {\em J. Chem. Phys.}, 152:161101, 2020.
+
+\bibitem{du2023_pgh}
+M.~Du, Y.~R.~Poh, and J.~Yuen-Zhou.
+\newblock {Vibropolaritonic Reaction Rates in the Collective Strong Coupling
+  Regime: Pollak--Grabert--H{\"a}nggi Theory}.
+\newblock {\em J. Phys. Chem. C}, 127:5230, 2023.
+
+\bibitem{lindoy2024}
+L.~P.~Lindoy, A.~Mandal, and D.~R.~Reichman.
+\newblock {Investigating the collective nature of cavity-modified chemical
+  kinetics under vibrational strong coupling}.
+\newblock {\em Nanophotonics}, 13:2617--2633, 2024.
+
+\bibitem{perez2025_jcp}
+J.~B.~P{\'e}rez-S{\'a}nchez, A.~Koner, S.~Raghavan-Chitra, and J.~Yuen-Zhou.
+\newblock {CUT-E as a $1/N$ expansion for multiscale molecular polariton
+  dynamics}.
+\newblock {\em J. Chem. Phys.}, 162:064101, 2025.
+
+\bibitem{lydick2024}
+N.~Lydick, J.~Hu, and H.~Deng.
+\newblock {Dimensional dependence of a molecular-polariton mode number}.
+\newblock {\em J. Opt. Soc. Am. B}, 41:C247, 2024.
+
+\bibitem{kansanen2023}
+K.~S.~U.~Kansanen.
+\newblock {Theory for polaritonic quantum tunneling}.
+\newblock {\em Phys. Rev. B}, 107:035405, 2023.
+
+\bibitem{pollak2025}
+E.~Pollak and J.~Cao.
+\newblock {The effect of an optical cavity on diabatic tunneling in an ensemble
+  of symmetric double-well systems}.
+\newblock {\em J. Chem. Phys.}, 163:234111, 2025.
+
+\bibitem{mandal2022_collective}
+A.~Mandal, X.~Li, and P.~Huo.
+\newblock {Theory of vibrational polariton chemistry in the collective coupling
+  regime}.
+\newblock {\em J. Chem. Phys.}, 156:014101, 2022.
+
+\bibitem{sun2024}
+K.~Sun and R.~F.~Ribeiro.
+\newblock {Theoretical formulation of chemical equilibrium under vibrational
+  strong coupling}.
+\newblock {\em Nat. Commun.}, 15:2405, 2024.
+
+\bibitem{yang2021_jpcl}
+P.-Y.~Yang and J.~Cao.
+\newblock {Quantum Effects in Chemical Reactions under Polaritonic Vibrational
+  Strong Coupling}.
+\newblock {\em J. Phys. Chem. Lett.}, 12:9531--9538, 2021.
+
+\bibitem{lindoy2023}
+L.~P.~Lindoy, A.~Mandal, and D.~R.~Reichman.
+\newblock {Quantum dynamical effects of vibrational strong coupling in chemical
+  reactivity}.
+\newblock {\em Nat. Commun.}, 14:2733, 2023.
+
+\bibitem{ke2024}
+Y.~Ke and J.~O.~Richardson.
+\newblock {Quantum nature of reactivity modification in vibrational polariton
+  chemistry}.
+\newblock {\em J. Chem. Phys.}, 161:054104, 2024.
+
+\bibitem{perez2024_prr}
+J.~B.~P{\'e}rez-S{\'a}nchez, F.~Mellini, N.~C.~Giebink, and J.~Yuen-Zhou.
+\newblock {Collective polaritonic effects on chemical dynamics suppressed by
+  disorder}.
+\newblock {\em Phys. Rev. Res.}, 6:013222, 2024.
+
+\bibitem{mondal2026}
+M.~E.~Mondal, S.~Montillo~Vega, and P.~Huo.
+\newblock {A macroscopic condensation theory for vibrational strong coupling
+  effects}.
+\newblock {\em Nat. Commun.}, 17:8592, 2026.
+
+\bibitem{sidler2026}
+D.~Sidler, M.~Ruggenthaler, and A.~Rubio.
+\newblock {Collectively-Modified Intermolecular Electron Correlations: The
+  Connection of Polaritonic Chemistry and Spin Glass Physics}.
+\newblock {\em Chem. Rev.}, 126:4--27, 2026.
+
+\bibitem{rokaj2018}
+V.~Rokaj, D.~M.~Welakuh, M.~Ruggenthaler, and A.~Rubio.
+\newblock {Light--matter interaction in the long-wavelength limit: no
+  ground-state without dipole self-energy}.
+\newblock {\em J. Phys. B: At. Mol. Opt. Phys.}, 51:034005, 2018.
+
+\bibitem{andolina2019}
+G.~M.~Andolina, F.~M.~D.~Pellegrino, V.~Giovannetti, A.~H.~MacDonald, and M.~Polini.
+\newblock {Cavity quantum electrodynamics of strongly correlated electron
+  systems: A no-go theorem for photon condensation}.
+\newblock {\em Phys. Rev. B}, 100:121109, 2019.
+
+\bibitem{lenk2022}
+K.~Lenk, J.~Li, P.~Werner, and M.~Eckstein.
+\newblock {Collective theory for an interacting solid in a single-mode cavity}.
+\newblock {\em arXiv preprint} arXiv:2205.05559, 2022.
+
+\bibitem{romanroche2022}
+J.~Rom{\'a}n-Roche and D.~Zueco.
+\newblock {Effective theory for matter in non-perturbative cavity QED}.
+\newblock {\em SciPost Phys. Lect. Notes}, 50, 2022.
+
+\bibitem{bialynicki1979}
+I.~Bialynicki-Birula and K.~Rz{\k{a}}{\.z}ewski.
+\newblock {No-go theorem concerning the superradiant phase transition in atomic
+  systems}.
+\newblock {\em Phys. Rev. A}, 19:301--303, 1979.
+
+\bibitem{anderson1955}
+T.~W.~Anderson.
+\newblock {The integral of a symmetric unimodal function over a symmetric
+  convex set and some probability inequalities}.
+\newblock {\em Proc. Amer. Math. Soc.}, 6:170--176, 1955.
+
+\bibitem{grote1980}
+R.~F.~Grote and J.~T.~Hynes.
+\newblock {The stable states picture of chemical reactions. II. Rate constants
+  for condensed and gas phase reaction models}.
+\newblock {\em J. Chem. Phys.}, 73:2715--2732, 1980.
+
+\bibitem{vurgaftman2020}
+I.~Vurgaftman, B.~S.~Simpkins, A.~D.~Dunkelberger, and J.~C.~Owrutsky.
+\newblock {Negligible Effect of Vibrational Polaritons on Chemical Reaction
+  Rates via the Density of States Pathway}.
+\newblock {\em J. Phys. Chem. Lett.}, 11:3557--3562, 2020.
+
+\bibitem{arnardottir2020}
+K.~B.~Arnard{\'o}ttir, A.~J.~Moilanen, A.~Strashko, P.~T{\"o}rm{\"a}, and J.~Keeling.
+\newblock {Multimode Organic Polariton Lasing}.
+\newblock {\em Phys. Rev. Lett.}, 125:233603, 2020.
+
+\bibitem{li2021_natcommun}
+X.~Li, A.~Mandal, and P.~Huo.
+\newblock {Cavity frequency-dependent theory for vibrational polariton
+  chemistry}.
+\newblock {\em Nat. Commun.}, 12:1315, 2021.
+
+\bibitem{lindoy2022}
+L.~P.~Lindoy, A.~Mandal, and D.~R.~Reichman.
+\newblock {Resonant Cavity Modification of Ground-State Chemical Kinetics}.
+\newblock {\em J. Phys. Chem. Lett.}, 13:6580--6586, 2022.
+
+\bibitem{pollak1989}
+E.~Pollak, H.~Grabert, and P.~H{\"a}nggi.
+\newblock {Theory of activated rate processes for arbitrary frequency dependent
+  friction: Solution of the turnover problem}.
+\newblock {\em J. Chem. Phys.}, 91:4073--4087, 1989.
+
+\bibitem{golden1965}
+S.~Golden.
+\newblock {Lower bounds for the Helmholtz function}.
+\newblock {\em Phys. Rev.}, 137:B1127--B1128, 1965.
+
+\bibitem{thompson1965}
+C.~J.~Thompson.
+\newblock {Inequality with applications in statistical mechanics}.
+\newblock {\em J. Math. Phys.}, 6:1812--1813, 1965.
+
+\bibitem{ruskai1972}
+M.~B.~Ruskai.
+\newblock {Inequalities for traces on von Neumann algebras}.
+\newblock {\em Commun. Math. Phys.}, 26:280--289, 1972.
+
+\bibitem{craig2004}
+I.~R.~Craig and D.~E.~Manolopoulos.
+\newblock {Quantum statistics and classical mechanics: Real time correlation
+  functions from ring polymer molecular dynamics}.
+\newblock {\em J. Chem. Phys.}, 121:3368--3373, 2004.
+
+\bibitem{li2022_trpmd}
+T.~E.~Li, A.~Nitzan, S.~Hammes-Schiffer, and J.~E.~Subotnik.
+\newblock {Quantum Simulations of Vibrational Strong Coupling via Path
+  Integrals}.
+\newblock {\em J. Phys. Chem. Lett.}, 13:3890, 2022.
+
+\bibitem{autore2018}
+M.~Autore, P.~Li, I.~Dolado, F.~J.~Alfaro-Mozaz, R.~Esteban, A.~Atxabal, F.~Casanova, L.~E.~Hueso, P.~Alonso-Gonz{\'a}lez, J.~Aizpurua, A.~Y.~Nikitin, S.~V{\'e}lez, and R.~Hillenbrand.
+\newblock {Boron nitride nanoresonators for phonon-enhanced molecular
+  vibrational spectroscopy at the strong coupling limit}.
+\newblock {\em Light Sci. Appl.}, 7:17172, 2018.
+
+\bibitem{yoo2021_nanogap}
+G.~Dayal, I.~Morichika, and S.~Ashihara.
+\newblock {Vibrational Strong Coupling in Subwavelength Nanogap Patch Antenna
+  at the Single Resonator Level}.
+\newblock {\em J. Phys. Chem. Lett.}, 12:3171--3175, 2021.
+
+\bibitem{yoo2021_natphot}
+D.~Yoo, F.~de~Le{\'o}n-P{\'e}rez, M.~A.~Pelton, I.-H.~Lee, D.~A.~Mohr, M.~B.~Raschke, J.~D.~Caldwell, L.~Mart{\'i}n-Moreno, and S.-H.~Oh.
+\newblock {Ultrastrong plasmon--phonon coupling via epsilon-near-zero
+  nanocavities}.
+\newblock {\em Nat. Photonics}, 15:125, 2021.
+
+\bibitem{athanasiou2026}
+S.~Athanasiou, O.~J.~F.~Martin, F.~J.~Garc{\'i}a-Vidal, and J.~Feist.
+\newblock {Hyperbolic Nanocavities for Single-Molecule Vibrational Strong
+  Coupling}.
+\newblock {\em arXiv preprint} arXiv:2611.06240, 2026.
+
+\bibitem{benz2016}
+F.~Benz, M.~K.~Schmidt, A.~Dreismann, R.~Chikkaraddy, Y.~Zhang, A.~Demetriadou, C.~Carnegie, H.~Ohadi, B.~de~Nijs, R.~Esteban, J.~Aizpurua, and J.~J.~Baumberg.
+\newblock {Single-molecule optomechanics in ``picocavities''}.
+\newblock {\em Science}, 354:726, 2016.
+
+\bibitem{bylinkin2021}
+A.~Bylinkin, M.~Schnell, M.~Autore, F.~Calavalle, P.~Li, J.~Taboada-Guti{\'e}rrez, S.~Liu, J.~H.~Edgar, F.~Casanova, L.~E.~Hueso, P.~Alonso-Gonz{\'a}lez, A.~Y.~Nikitin, and R.~Hillenbrand.
+\newblock {Real-space observation of vibrational strong coupling between
+  propagating phonon polaritons and organic molecules}.
+\newblock {\em Nat. Photonics}, 15:197, 2021.
+
+\bibitem{kansanen2024}
+K.~S.~U.~Kansanen and T.~T.~Heikkil{\"a}.
+\newblock {Cavity-induced bifurcation in classical rate theory}.
+\newblock {\em SciPost Phys.}, 16:025, 2024.
+
+\bibitem{wang2022_vsc}
+D.~S.~Wang, J.~Flick, and S.~F.~Yelin.
+\newblock {Chemical reactivity under collective vibrational strong coupling}.
+\newblock {\em J. Chem. Phys.}, 157:224304, 2022.
+
+\bibitem{li2021_acie}
+T.~E.~Li, A.~Nitzan, and J.~E.~Subotnik.
+\newblock {Collective Vibrational Strong Coupling Effects on Molecular
+  Vibrational Relaxation and Energy Transfer: Numerical Insights via Cavity
+  Molecular Dynamics Simulations}.
+\newblock {\em Angew. Chem. Int. Ed.}, 60:15533--15540, 2021.
+
+\bibitem{ying2026}
+W.~Ying and A.~Nitzan.
+\newblock {Excitation-Density-Controlled Regimes of Collective Light--Matter
+  Dynamics}.
+\newblock {\em J. Phys. Chem. Lett.}, 17:8663--8669, 2026.
+
+\bibitem{bowles2025}
+J.~Bowles, J.~de~la~Fuente~Diez, D.~Laage, J.~Richardi, R.~Vuilleumier, and R.~Spezia.
+\newblock {Liquid water under vibrational strong coupling: An extended cavity
+  Born--Oppenheimer molecular dynamics study}.
+\newblock {\em J. Chem. Phys.}, 163:044104, 2025.
+
+\bibitem{fiechter2026}
+M.~R.~Fiechter and M.~K.~Svendsen.
+\newblock {On intermolecular interactions in the Hamiltonian used in
+  polaritonic chemistry}.
+\newblock {\em J. Chem. Phys.}, 165:054106, 2026.
+
+\bibitem{tropp2012}
+J.~A.~Tropp.
+\newblock {User-friendly tail bounds for sums of random matrices}.
+\newblock {\em Found. Comput. Math.}, 12:389--434, 2012.
+
+\bibitem{li2024_mesoscale}
+T.~E.~Li.
+\newblock {Vibrational polaritons with broken in-plane translational symmetry}.
+\newblock {\em J. Chem. Phys.}, 161:064308, 2024.
+
+\end{thebibliography}
+
+\end{document}
