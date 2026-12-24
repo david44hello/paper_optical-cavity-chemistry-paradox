@@ -1,3 +1,18 @@
+<!-- LIVE-LINKS-START -->
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-23-000096](https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000096&version=1).**
+
+The formalized main theorems are proved using only Lean's three standard axioms, with no external results assumed (scope exceptions listed below).
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
+| Palomar | a public registry of Lean proofs, which ran these checks again for the theorems in its entry | registered December 23, 2026 |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_optical-cavity-chemistry-paradox/
+<!-- LIVE-LINKS-END -->
+
 # Optical-Cavity Chemistry Paradox — Lean 4 Formalization
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_optical-cavity-chemistry-paradox).
