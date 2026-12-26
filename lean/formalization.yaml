@@ -1,0 +1,302 @@
+version: v0.4
+project:
+  name: >-
+    Multimode Pauli-Fierz cavity chemistry: classical invariance, Matsubara effective action,
+    condensation no-go, barrier and dissipation bounds, and mode-density limits
+  description: >-
+    Twenty-four compared theorems state the principal conclusions of Theorem 3.1, Theorem 3.3 and
+    Proposition 3.4 of the source paper for the objects of the paper: the multimode Pauli-Fierz
+    Hamiltonian with explicit Caldeira-Leggett baths and full dipole self-energy, its ring-polymer
+    path integral with P beads, its closed paths in continuous imaginary time, the equations of
+    motion behind the memory kernel, thermal averages in harmonic clusters, and the modes of a
+    planar cavity. Theorem 3.1: the cavity leaves the classical matter distribution unchanged, its
+    shift of the classical free energy vanishes after subtracting the free cavity contribution, and
+    classical free-energy differences between events of positive weight are unchanged; integrating
+    out the cavity modes and their baths gives the effective action; for the collective scaling
+    lambda_k^2 = alpha_k/N with bounded alpha_k, and if the weighted bare fluctuations of each
+    collective dipole are at most of order N, the free-energy shift is at most of order M; under the
+    same two hypotheses, and given a bare basin that holds uniformly along the sequence of systems,
+    for M = o(N) and large N the free energy of every centroid window of positive probability in the
+    basin set, which stays away from zero, lies above the total one by at least c_0 m^2 - O(M/N) -
+    o(1) > 0 per molecule, as in Eq. (8), with a counterpart at fixed M/N; and, for the same
+    collective scaling, the quantum barrier shift is at most of order M N_TS / N, given that the
+    reacting unit and its environment are independent, that the reaction coordinate depends on the
+    reacting unit only, that both windows of the reaction coordinate have positive probability, that
+    the weighted fluctuations of the reacting unit conditioned on each window are at most of order
+    N_TS, that the environment has a sub-Gaussian constant C_env, and, if 2 C_env > 1, that an
+    exponential-moment bound of order M N_TS / N holds in both windows (for quartic wells at fixed
+    mode count, the compared theorem loop_quartic_cumulant_bound requires a common positive lower
+    bound p_0 on window probabilities fixed in advance before K and N_0, plus uniform J; shrinking
+    windows are outside the Lean result). Theorem 3.3: the matrix
+    Dyson kernel from the equations of motion (gle_kernel at fixed z with Re z > 0 requires
+    differentiable Q, C^2 cavity trajectories, and L^1 integrability of all eight Laplace
+    integrands), its bound on the closed right half-plane without z =
+    0, and the dissipation bound along the barrier trajectory, both for damped modes and passive
+    spectators, thermal averages and response of aligned harmonic clusters, and closed forms for
+    four mode-density limits. Proposition 3.4: the scaling of the rate and dissipation bounds with
+    the mode count per molecule, a single-donor bound for harmonic systems, and the energy balance
+    of a steady state with two thermostats. No result from the literature is assumed. The physical
+    hypotheses, such as fluctuation bounds, the bare basin, the sub-Gaussian and exponential-moment
+    bounds and passive spectators, are written out in each statement or in the structures that it
+    names.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, quant-ph]
+  msc2020: ["82C31", "81V80", "82B10", "81V55"]
+sources:
+- title: >-
+    Optical-Cavity Chemistry Paradox Resolved: Bulk Shifts Dilute Away, Leaving Three Escape Routes
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25446898
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25519898
+  relationship: formalizes
+  note: >-
+    Preprint, version 2, December 22, 2026 (doi:10.5281/zenodo.25519898; Hexagon
+    https://hexagonmath.org/2612.05924). 10.5281/zenodo.25446898 is the concept DOI for all
+    versions. The mathematics is unchanged since version 1 (doi:10.5281/zenodo.25446899). The
+    compared statements follow Theorem 3.1, Theorem 3.3 and Proposition 3.4 with the equation
+    numbers of version 2.
+related_formalizations:
+- id: https://github.com/david44hello/paper_optical-cavity-chemistry-paradox/tree/f8a665c5ea2773b3806cb955f5ccdd0b4870a51a/lean
+  relationship: builds-on
+  note: >-
+    The Lean files published with version 2 of the same paper (tag v2). In the library of this
+    package, the definitions are the same, and so are the statements and proofs, except that four
+    condensation theorems now state the lower bound of Eq. (8). Two supporting theorems are
+    new, and so are two theorems on Section 4.3 in the full equilibrium. Many comments name more
+    hypotheses. This package adds RegistryChallenge.lean, which states 24 of the 106 theorems
+    together with all their definitions and imports only Mathlib.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Multimode Pauli-Fierz cavity chemistry: invariance, no-go and scaling theorems
+  abstract: >-
+    Lean 4 proofs of the principal conclusions of Theorem 3.1, Theorem 3.3 and Proposition 3.4 of
+    the source paper, for the multimode Pauli-Fierz Hamiltonian with explicit baths: classical
+    invariance of the matter distribution, the Matsubara effective action for P beads and in
+    continuous imaginary time, the free-energy bound of order M, the condensation no-go for M = o(N)
+    (for large N the free energy per molecule of every centroid window in the basin set, away from
+    zero, lies above the total one by at least c_0 m^2 - O(M/N) - o(1) > 0), quantum barrier shifts
+    of at most order M N_TS / N, the matrix Dyson memory kernel and its bounds, aligned harmonic
+    clusters, planar mode-density limits in closed form, rate and dissipation bounds for dark
+    cavities, a single-donor bound, and the energy balance of a steady state with two thermostats.
+    The bounds of order M and M N_TS / N and the condensation theorems assume lambda_k^2 = alpha_k/N
+    with 0 <= alpha_k <= alpha_max. The free-energy bound and the condensation theorems also assume
+    that the weighted bare fluctuations of each collective dipole are at most of order N. The bounds
+    on the kernel and on the dissipation assume positive damping of the modes and passive
+    spectators. Their constants depend on bounds for the damping rates, the lowest mode frequency
+    and the mode profile at the reacting unit, on the parameters of the couplings, of the reacting
+    unit and of the barrier, and for the kernel also on the point z, which is not 0. The rate bound
+    also assumes a passive matter bath and positive roots of both root equations. The mode-density
+    limits and the rate and dissipation bounds for a planar cavity are about one longitudinal
+    branch, and these two bounds use lambda_k^2 = rho/(eps_0 n_r^2 N). The condensation theorems
+    assume a bare basin that holds uniformly along the sequence of systems, and they are about
+    centroid windows of positive probability. The barrier theorem assumes that the paths of the
+    reacting unit and of the environment are independent, that the reaction coordinate depends on
+    the reacting unit only, that both windows of the reaction coordinate have positive probability,
+    that for every mode the weighted fluctuations of the reacting unit conditioned on each window are
+    at most of order N_TS, and that the dressed environment is sub-Gaussian with a constant C_env. If 2 C_env >
+    1, it also assumes in both windows that the exponential of 2 C_env - 1 times A is integrable,
+    where A is the cavity-induced action of the reacting unit divided by hbar, and that its cumulant is at most of order M N_TS / N. The
+    sub-Gaussian bound is proved for Gaussian and for symmetric log-concave environments, where 2
+    C_env <= 1, and the exponential-moment bound for quartic wells at a fixed number of modes and
+    for large N requires a common positive lower bound p_0 on the window probability fixed before K
+    and N_0 plus uniform J (shrinking windows are outside the Lean result). The matrix Dyson kernel
+    derivation (gle_kernel) requires differentiable Q, C^2 cavity trajectories, and L^1
+    integrability of all eight Laplace integrands at fixed z with Re z > 0. The proofs use Mathlib only, and no result from the literature is assumed.
+status:
+  completeness: partial
+  scope: >-
+    The 24 compared theorems cover the principal conclusions of all three results. The library
+    proves 106 theorems. Among them, but not compared here, are further parts of the same results:
+    the two-sided barrier bounds (9)-(10) and the identity (11) themselves, the vanishing mean of
+    the shifted cavity displacement, Parseval's bound for the fluctuation hypothesis, and the
+    existence of the free loop measures (Theorem 3.1); the scalar form (13), orthogonal and
+    disordered spectator profiles, the rank-1 collapse, the general Grote-Hynes bounds (14), the
+    pointwise bound (15), the general limit (17) and the softening interaction (Theorem 3.3); the
+    upper bound of order omega_k^(-2) for the Matsubara sum at a fixed number of beads, the second
+    moments, Eq. (22) and the block-Hadamard example (Proposition 3.4). The general bounds (14) stay
+    in the library (thm_3_3a_global_grote_hynes) to keep the standalone statement file, which
+    imports only Mathlib, concise and under 1,000 lines. Their application to the modes of a planar
+    cavity, dark_grote_hynes_scaling (Proposition 3.4(i)), is compared, and so is the closed form of
+    the mode count in it, closed_form_limits (Theorem 3.3(c)). Eq. (22) is a conditional scaling:
+    the driven second moment, proportional to f_exc N, is its hypothesis, and no such state is
+    constructed. Not formalized at all are Eq. (21), which the paper calls an illustrative guide,
+    the numerical benchmarks and simulations, the remarks on frequency disorder and anharmonic
+    coupling in Theorem 3.3(b), and the open problems in Section 7 of version 2.
+    In version 4 the remarks are in Appendix B.4 and the open problems are in Section 6.
+    The library covers the orthogonal and equal mode results now in Proposition B.1 except for
+    the relative-error conclusion in B.1(a). The new Propositions 3.5 and 3.6 and the coefficient
+    4 in the sharper explicit planar bound after Theorem 3.3 are outside this formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    (1) The paper conditions on a value of a centroid polarization or reaction coordinate. Lean
+    conditions on a window, or on any event of paths, of positive probability. (2) In continuous
+    imaginary time the bare matter path measure is given as a probability space of continuous closed
+    paths, together with measure-preserving maps of that space that rotate imaginary time. A
+    rotation-invariant law on the space of closed paths itself is of this kind. That the trace of
+    exp(-beta H) has such a representation (Feynman-Kac) is background and is not proved. Where the
+    theorems in continuous time need it, they assume that the collective dipoles are continuous
+    functions of the coordinates: those of the whole system, or those of the reacting unit and of
+    the environment. The barrier theorem and the theorem on quartic wells also assume a continuous
+    reaction coordinate, the latter also a continuous V_C. (3) Cavity-only coupling in continuous imaginary time is the hypothesis that
+    the paths of the reacting unit and of the environment are independent. The compared theorem does
+    not derive it from the interaction potential. The library proves it for a law of the Feynman-Kac
+    form, if the paths of the two groups have a product measure under the reference measure, and if
+    the potential is a sum of two continuous parts that depend on one group each
+    (cavityOnlyCoupling_of_feynmanKac). (4) The free measure of the damped cavity is a Gaussian law
+    with the variances that follow from the printed action. Lean states the Gaussian law and the independence of the modes for
+    the paths integrated against continuous functions of imaginary time, and not at single times. It
+    is derived from explicit baths when the bath of each mode is finite (loop_bath_identity). For
+    other damping kernels it is a definition. (5) Log-concave measures are defined by Borell's
+    inequality for compact sets. Total mass one and finite dimension are not part of this
+    definition. Both hold separately where it is used. (6) In loop_quartic_cumulant_bound the
+    numbers J and p0 > 0 are fixed in advance before K and N_0, and the constant K depends on them;
+    positive probability at each N alone is insufficient for shrinking windows, which are outside
+    the Lean result. (7) gle_kernel holds at a fixed z
+    with Re z > 0 for differentiable Q, C^2 cavity trajectories, and L^1 integrability of all eight
+    Laplace integrands where the Laplace transforms converge and z^2 + z gamma_k + omega_k^2 != 0 for
+    every mode, and it assumes that 1 + D Lambda is invertible. The library proves this for damped
+    modes and passive spectators (dyson_isUnit_half_plane). (8) Equation (16) of versions 2 and 3
+    sets q0 = 1. The compared dissipation bound includes q0^2, as in version 4.
+    The number q0 in Lean is the paper's q~_0: in the unit-mass coordinate the
+    wells are at q0 and -q0, so q0 is the distance from the barrier top to either well. The paper's
+    q_0 = q~_0/sqrt(M_C) in the unscaled coordinate, which it calls the well separation, is a
+    distance of the same kind. (9) single_donor_bound asks for positive definiteness with a margin 1 -
+    kappa and gives W/((1 - kappa)(N - 1)) for one system. For a positive semidefinite interaction
+    kappa may be chosen as 0. (10) In steady_state_balance the stationary law is given, with finite
+    kinetic second moments, and stationarity means that the generator integrates to zero on
+    compactly supported test functions.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: OpticalCavityChemistryParadox
+  statements:
+  - source: "Theorem 3.1(a), Eq. (4): with a finite and positive bare partition function, the classical matter distribution is unchanged by the cavity and its baths, the cavity shift of the free energy vanishes after subtracting the free cavity contribution (F_PF = F_mat + F_cav,free), and the free-energy difference between any two measurable events of positive bare weight is unchanged."
+    lean: OpticalCavityChemistryParadox.classical_invariance
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1(b), Eqs. (5)-(6), for P beads: integrating out the cavity modes gives the bare matter path measure weighted by exp(-ΔS_eff / ħ), times the free cavity partition function, as an identity of measures."
+    lean: OpticalCavityChemistryParadox.bead_matsubara_identity
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1(b), baths, for P beads: integrating out explicit finite Caldeira-Leggett baths gives the path measure of matter and cavity with the Matsubara damping kernel, times a constant that depends only on the baths, β, ħ and P."
+    lean: OpticalCavityChemistryParadox.bead_bath_identity
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1(b), Eqs. (5)-(6), in continuous imaginary time: for every matter path, the average of the light-matter weight over the free cavity paths is exp(-ΔS_eff / ħ), where ΔS_eff is the effective action."
+    lean: OpticalCavityChemistryParadox.loop_matsubara_identity
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1(b), baths, in continuous imaginary time: integrating explicit finite baths out of the undamped cavity paths gives the free paths of the damped cavity."
+    lean: OpticalCavityChemistryParadox.loop_bath_identity
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1(b), Eq. (7), in continuous imaginary time: the free-energy shift is nonnegative and at most C_mat alpha_max M / 2, given lambda_k^2 = alpha_k/N with 0 <= alpha_k <= alpha_max and the bound C_mat N on the weighted sum of the bare Matsubara fluctuations of each mode."
+    lean: OpticalCavityChemistryParadox.loop_free_energy_bound
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1(b), conditioned bound and first inequality of Eq. (8), in continuous imaginary time, for every event of matter paths with positive probability, under the hypotheses of the free-energy bound: lambda_k^2 = alpha_k/N with 0 <= alpha_k <= alpha_max, and the bound C_mat N on the weighted bare fluctuations of each mode. In the inequality of Eq. (8) the bound C_mat sum_k alpha_k / 2 of Eq. (7) stands in place of Delta F_PF."
+    lean: OpticalCavityChemistryParadox.loop_condensation_inequality
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1(b), Eq. (8), in continuous imaginary time, for a sequence of systems with lambda_k^2 = alpha_k/N, 0 <= alpha_k <= alpha_max, the bound C_mat N on the weighted bare fluctuations of each mode, and a bare basin c_0 m^2 - eps_n with c_0 > 0 and eps_n -> 0, all with the same constants along the sequence: for M = o(N) and large N the free energy per molecule of every centroid window of positive probability lies above the total one by at least c_0 m^2 - C_mat alpha_max M / (2 N) - eps_n, and this lower bound is positive, uniformly over the polarizations m of the basin set, which are bounded away from zero."
+    lean: OpticalCavityChemistryParadox.loop_condensation_nogo
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1(b), in continuous imaginary time, for a sequence of systems with lambda_k^2 = alpha_k/N, 0 <= alpha_k <= alpha_max, the bound C_mat N on the weighted bare fluctuations of each mode, and a bare basin c_0 m^2 - eps_n with c_0 > 0 and eps_n -> 0, all with the same constants along the sequence: if M/N -> eta > 0 and the average of the alpha_k tends to alpha_bar, then for each fixed polarization m of the basin set with |m| > sqrt(C_mat alpha_bar eta / (2 c_0)) and for large N the free energy per molecule of the centroid window at m, if it has positive probability, lies above the total one by at least c_0 m^2 - C_mat sum_k alpha_k / (2 N) - eps_n, and this lower bound is positive."
+    lean: OpticalCavityChemistryParadox.loop_condensation_fixed_density
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1(c), conclusion, in continuous imaginary time: for lambda_k^2 = alpha_k/N with 0 <= alpha_k <= alpha_max, a reacting unit whose paths are independent of the environment, a continuous reaction coordinate that depends on the reacting unit only, two windows of positive probability, the bound C_C N_TS, for every mode, on the weighted dipole fluctuations of the reacting unit conditioned on each window, and the sub-Gaussian bound with constant C_env for the dressed environment, the absolute value of the barrier shift is at most (alpha_max C_C / 2) M N_TS / N if 2 C_env <= 1. If 2 C_env > 1, it is at most (alpha_max C_C / 2 + C_Lambda) M N_TS / N under one more hypothesis in both windows: exp((2 C_env - 1) A) is integrable, where A is the cavity-induced action of the reacting unit divided by hbar, and its cumulant Lambda_Q(2 C_env - 1) is at most C_Lambda M N_TS / N."
+    lean: OpticalCavityChemistryParadox.loop_barrier_scaling
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1(c), Gaussian environments: if the environment modes are jointly Gaussian and the environment dipoles have finite second moments at equal times, the covariance matrices are positive semidefinite with a common bound g, and the sub-Gaussian bound holds with 2 C_env = g/(1+g) < 1."
+    lean: OpticalCavityChemistryParadox.loop_subGaussian_of_gaussian
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1(c), environments in which every finite family of modes has a symmetric log-concave law: the sub-Gaussian bound holds with 2 C_env = 1."
+    lean: OpticalCavityChemistryParadox.loop_subGaussian_of_logConcave
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1(c), quartic wells: the exponential-moment hypothesis holds with a bound K/N for large N at a fixed number of modes, for lambda_k^2 = alpha_k/N with 0 <= alpha_k <= alpha_max, dipoles of the reacting unit that grow at most linearly, and a matter law of the form c exp(-beta int V_C) dW with a reference measure W on loops and a potential V_C that grows at least like a quartic, where int V_C is the average of V_C along the path over the imaginary-time circle. Given are a uniform bound J for c int exp(-(beta/2) int V_C) dW and a common positive lower bound p0 > 0 for the probability of the centroid window fixed in advance before K and N_0 (positive probability at each N alone is insufficient for shrinking windows, which are outside the Lean result)."
+    lean: OpticalCavityChemistryParadox.loop_quartic_cumulant_bound
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.3(a), Eq. (12): the matrix Dyson kernel from the equations of motion of the modes and the linear response of the spectators, with noise and initial values in an explicit extra term, at a fixed z with Re z > 0 for differentiable Q, C^2 cavity trajectories, and L^1 integrability of all eight Laplace integrands where the Laplace transforms converge, z^2 + z gamma_k + omega_k^2 != 0 for every mode, and 1 + D Lambda is invertible."
+    lean: OpticalCavityChemistryParadox.gle_kernel
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.3(a): the kernel is at most C(z) M N_TS / N at every z != 0 with Re z >= 0, for spectators that are passive at z and have any spatial profile, given lambda_k^2 = alpha_k/N with 0 <= alpha_k <= alpha_max, a reacting unit of N_TS concerted dipoles with a bound on its mode profile, omega_k >= omega_min > 0 and damping rates between gamma_min > 0 and gamma_max. C(z) depends on z, on these bounds, and on the dipole slope and the mass per molecule of the reacting unit, and not on M, N or N_TS."
+    lean: OpticalCavityChemistryParadox.kernel_half_plane_bound
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.3(a), Eq. (16): for damped modes, gamma_k > 0, and passive spectators with measurable response, the dissipation integral along the bare separatrix converges, is nonnegative and obeys the version 2 bound multiplied by q0^2, as printed in version 4. The proof uses the library's proof of the pointwise bound (15), which is not part of this statement."
+    lean: OpticalCavityChemistryParadox.separatrix_dissipation_bound
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.3(b): in an aligned harmonic cluster the collective fluctuation does not depend on the alignment strength, and the single-molecule variance has the stated closed form."
+    lean: OpticalCavityChemistryParadox.aligned_cluster_averages
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.3(b): in a cluster of at least two molecules the static Kirkwood factor grows with the alignment strength only because the single-molecule variance falls."
+    lean: OpticalCavityChemistryParadox.kirkwood_factor_monotone
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.3(b): the mean response of the cluster to a uniform field does not depend on the alignment strength."
+    lean: OpticalCavityChemistryParadox.aligned_cluster_response
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.3(c), Eqs. (18)-(20) and the fourth weight: as the side of the planar cavity grows at fixed density and mirror distance, the mode count per molecule of one longitudinal branch with lower edge omega_0 tends to the printed closed forms (I_pol = 1), for cutoffs at or above omega_0."
+    lean: OpticalCavityChemistryParadox.closed_form_limits
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.4(i): for any finite set of modes of one longitudinal branch of the planar cavity, with lower edge omega_0 and below the cutoff, and for lambda_k^2 = rho/(eps_0 n_r^2 N), the relative reduction of the Grote-Hynes transmission coefficient is at most N_TS C M_eff[W_FB]/N. C depends on the root l_0 without the cavity, on omega_0, u_max, gamma_max, the dipole slope mu_0 and the mass m_0 of one dipole and the material constants, and not on the mirror area, M or N_TS. Assumed are a reacting unit of N_TS concerted dipoles with a profile bounded by u_max, positive roots of the root equations without and with the cavity, passive spectators, a passive matter bath and damping rates between gamma_min > 0 and gamma_max."
+    lean: OpticalCavityChemistryParadox.dark_grote_hynes_scaling
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.4(i): the same scaling for the dissipation functional (16), for the same modes and couplings, the same reacting unit of N_TS concerted dipoles with a profile bounded by u_max, a fixed distance q0 from the barrier top to either well in the unit-mass coordinate, passive spectators with measurable response and damping rates between gamma_min > 0 and gamma_max."
+    lean: OpticalCavityChemistryParadox.dark_dissipation_scaling
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.4(ii): in an isolated harmonic system, at rest or in thermal equilibrium, a kick of one donor that injects the work W (in equilibrium, W and the energies are thermal averages) raises the bare energy p_i^2/2 + Omega_i^2 x_i^2/2 per acceptor, averaged over the acceptors, by at most W/((1 - kappa)(N - 1)), if all frequencies are positive and the symmetric interaction obeys x^T K_int x >= -kappa sum_i Omega_i^2 x_i^2 with 0 <= kappa < 1."
+    lean: OpticalCavityChemistryParadox.single_donor_bound
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.4(ii): the energy balance of a steady state with two thermostats, and both bounds on the average heating of the n molecular coordinates, the second one when the kinetic temperature of every cavity mode is at least T_mol. Given is a stationary law with finite kinetic second moments in a C^2 potential with bounded sublevel sets."
+    lean: OpticalCavityChemistryParadox.steady_state_balance
+    module: RegistryChallenge
+    status: proved

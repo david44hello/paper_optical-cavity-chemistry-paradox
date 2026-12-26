@@ -1,0 +1,37 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "OpticalCavityChemistryParadox.classical_invariance",
+    "OpticalCavityChemistryParadox.bead_matsubara_identity",
+    "OpticalCavityChemistryParadox.bead_bath_identity",
+    "OpticalCavityChemistryParadox.loop_matsubara_identity",
+    "OpticalCavityChemistryParadox.loop_bath_identity",
+    "OpticalCavityChemistryParadox.loop_free_energy_bound",
+    "OpticalCavityChemistryParadox.loop_condensation_inequality",
+    "OpticalCavityChemistryParadox.loop_condensation_nogo",
+    "OpticalCavityChemistryParadox.loop_condensation_fixed_density",
+    "OpticalCavityChemistryParadox.loop_barrier_scaling",
+    "OpticalCavityChemistryParadox.loop_subGaussian_of_gaussian",
+    "OpticalCavityChemistryParadox.loop_subGaussian_of_logConcave",
+    "OpticalCavityChemistryParadox.loop_quartic_cumulant_bound",
+    "OpticalCavityChemistryParadox.gle_kernel",
+    "OpticalCavityChemistryParadox.kernel_half_plane_bound",
+    "OpticalCavityChemistryParadox.separatrix_dissipation_bound",
+    "OpticalCavityChemistryParadox.aligned_cluster_averages",
+    "OpticalCavityChemistryParadox.kirkwood_factor_monotone",
+    "OpticalCavityChemistryParadox.aligned_cluster_response",
+    "OpticalCavityChemistryParadox.closed_form_limits",
+    "OpticalCavityChemistryParadox.dark_grote_hynes_scaling",
+    "OpticalCavityChemistryParadox.dark_dissipation_scaling",
+    "OpticalCavityChemistryParadox.single_donor_bound",
+    "OpticalCavityChemistryParadox.steady_state_balance"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
