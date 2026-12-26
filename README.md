@@ -1,9 +1,9 @@
 # Optical-Cavity Chemistry Paradox Resolved: Bulk Shifts Dilute Away, Leaving Three Escape Routes
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v4` (2026-12-24)  
+**Version:** `v5` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/WBSHX.TVBPW  
-**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25584333  
+**Preprint (Zenodo, v5):** https://doi.org/10.5281/zenodo.25663433  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25446898  
 **Hexagon Math:** https://hexagonmath.org/2612.05924
 
@@ -19,10 +19,14 @@ Lean 4 source: https://github.com/david44hello/paper_optical-cavity-chemistry-pa
 
 **Version 4 and the Lean files.** The Lean files are those of version 3 and did not change. In version 4, the special cases of Theorem 3.3 that Lean also proves are in Proposition B.1, those of Theorem 3.1 are in the text after it, and Equation (16) shows the factor q̃₀². Propositions 3.5 and 3.6 are new. They are proved in the paper by hand and are not in Lean. The open problems are now numbered 6.1 to 6.4, and Proposition 3.5 answers Conjecture 7.2 of version 3 for liquids whose total dipole has a variance of order $N$.
 
+Theorem numbers as in version 5 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_optical-cavity-chemistry-paradox/
+
 ## Contents
 
-- `paper/optical_cavity_chemistry_paradox_v4.pdf`: the paper (v4, 40 pages).
-- `paper/optical_cavity_chemistry_paradox_v4.tex`: its LaTeX source.
+- `paper/optical_cavity_chemistry_paradox_v5.pdf`: the paper (v5, 40 pages).
+- `paper/optical_cavity_chemistry_paradox_v5.tex`: its LaTeX source.
 - `paper/figures/fig1_known_and_new.pdf, paper/figures/fig2_classical.pdf, paper/figures/fig3_quantum.pdf, paper/figures/fig4_condensation.pdf, paper/figures/fig5_three_channels.pdf, paper/figures/fig6_experiments.pdf, paper/figures/fig7_self_energy_details.pdf`: the figures.
 - `lean/` and `comparator/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
