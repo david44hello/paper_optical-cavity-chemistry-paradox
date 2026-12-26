@@ -1,7 +1,7 @@
 <!-- LIVE-LINKS-START -->
 **Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-23-000096](https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000096&version=1).**
 
-The formalized statements are proved using only Lean's three standard axioms, with no literature results assumed, under their stated hypotheses and scope limits (including a common positive window-probability lower bound `p_0` fixed before `K` and `N_0` for the uniform quartic-well `K/N` bound, and `Q`-differentiability / `C^2` cavity trajectories / `L^1` Laplace integrands in `gle_kernel`; details below and in `WHAT_TO_READ.md`).
+Partial formalization only. Some statements assume steps of the paper's own proof, with the cases proved separately listed below. The uniform quartic-well bound needs a common positive lower bound on the window probabilities. The kernel derivation needs differentiable motion of the reacting coordinate, twice continuously differentiable cavity trajectories and absolute convergence of eight Laplace integrals. See the scope limits below.
 
 | Check | What it tells the reader | Result |
 |---|---|---|
