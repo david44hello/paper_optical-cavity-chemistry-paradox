@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-26 18:41:17 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `5d67bf81caad794cb921ef68dd7f5d6f2d4acd025462dc0b15f8b5dc1b817d27`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-26 18:41:11 UTC** (signed by DigiCert, serial `0x82687DA500FDA8C2D14CE86A0CAF16E1`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-26 18:41 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981721 at 2026-12-26 19:09:45 UTC** (block hash `00000000000000000001d8567ff59345f47c3343a76201f23d40611f2af3e4bf`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `5d67bf81caad794cb921ef68dd7f5d6f2d4acd025462dc0b15f8b5dc1b817d27`) at **`2026-12-26 18:41:11 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `optical_cavity_chemistry_paradox_v5.pdf.tsr` certifies `optical_cavity_chemistry_paradox_v5.pdf` (SHA-256 `798eafa9d4bd37c55b8c4f13cda495d8ca6f9941118c6fdce03d3e8184934d90`) at **`2026-12-26 18:41:11 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `5d67bf81caad794cb921ef68dd7f5d6f2d4acd025462dc0b15f8b5dc1b817d27`) — **Pending Bitcoin confirmation — submitted 2026-12-26 18:41 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `optical_cavity_chemistry_paradox_v5.pdf.ots` certifies `optical_cavity_chemistry_paradox_v5.pdf` (SHA-256 `798eafa9d4bd37c55b8c4f13cda495d8ca6f9941118c6fdce03d3e8184934d90`) — **Pending Bitcoin confirmation — submitted 2026-12-26 18:41 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `5d67bf81caad794cb921ef68dd7f5d6f2d4acd025462dc0b15f8b5dc1b817d27`) — **Confirmed in Bitcoin block #981721 at `2026-12-26 19:09:45 UTC`** (block `00000000000000000001d8567ff59345f47c3343a76201f23d40611f2af3e4bf`).
+- **OpenTimestamps (`.ots`):** `optical_cavity_chemistry_paradox_v5.pdf.ots` certifies `optical_cavity_chemistry_paradox_v5.pdf` (SHA-256 `798eafa9d4bd37c55b8c4f13cda495d8ca6f9941118c6fdce03d3e8184934d90`) — **Confirmed in Bitcoin block #981721 at `2026-12-26 19:09:45 UTC`** (block `00000000000000000001d8567ff59345f47c3343a76201f23d40611f2af3e4bf`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25663433
