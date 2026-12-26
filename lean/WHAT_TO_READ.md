@@ -1,6 +1,6 @@
 # Reading guide
 
-This guide says which Lean statement stands for which part of the paper, what the statements assume, and what is not in Lean.
+This guide says which Lean statement stands for which part of the paper, what the statements assume, and what is not in Lean. The comments on the printed unit distance in the Lean source refer to Eq. (16) of version 2. The differences in version 4 are given below.
 
 Every compared theorem is proved from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). No result from the literature is assumed. Every hypothesis of a theorem is visible in its statement or in the structures that the statement names.
 
@@ -73,7 +73,9 @@ How the statements read the text:
 
 - `gle_kernel` holds at a fixed `z` with `Re z > 0` for differentiable `Q`, `C²` cavity trajectories, and absolute integrability (`L¹`) of all eight Laplace integrands at which the Laplace transforms converge and `z² + zγ_k + ω_k² ≠ 0` for every mode. Noise sources and initial values are collected in an explicit extra term. The invertibility of `1 + DΛ` is a hypothesis there and is proved for every `z ≠ 0` with `Re z ≥ 0` when the modes are damped, `γ_k > 0`, and the spectators are passive at `z`, `Re (z χ_j(z)) ≥ 0`.
 - For spectators that are passive at `z`, `kernel_half_plane_bound` gives the upper bound at every `z ≠ 0` with `Re z ≥ 0`. It assumes `λ_k² = α_k/N` with `0 ≤ α_k ≤ α_max`, a bound on the profile at the reacting unit, `ω_k ≥ ω_min > 0` and damping rates between `γ_min > 0` and `γ_max`. It needs no condition on the Gram matrix. `gram_scaling` adds a lower bound on the positive real axis, if the largest Gram eigenvalue is at most `κN` ("well-conditioned") and the couplings, frequencies, dampings and responses obey `0 < α_min ≤ α_k ≤ α_max`, `ω_k ≤ ω_max`, `γ_k ≥ 0` and `0 ≤ χ_j ≤ χ_max`. In both theorems the reacting unit consists of `N_TS` concerted dipoles. The constant of the lower bound is positive if also `u_min > 0` and `μ₀ ≠ 0`. Only then is the scaling two-sided.
-- The printed bound (16) is the case `q₀ = 1` of the unit-mass coordinate.
+- Equation (16) in versions 2 and 3 sets the well distance `q₀` in the unit-mass coordinate to one. In version 4 the same equation shows the factor `q̃₀²` explicitly. Lean's `q₀` is this `q̃₀`. The energy of the trajectory in `separatrix_solves` is `E_b q₀⁴`. The integrated estimate in `thm_3_3a_pgh_accretivity_bound` uses the unit distance and assumes measurability of the dissipative kernel. The general result `separatrix_dissipation_bound` derives that measurability from measurable spectator responses and includes the factor `q₀²`.
+- The first identity in `thm_3_3a_matrix_dyson_and_screening` assumes invertibility for an arbitrary matrix. For the spectator matrix, `dyson_isUnit_half_plane` proves invertibility under the damping and passivity hypotheses above. The positive real axis has a separate result `dyson_isUnit_real_axis`.
+- **Proposition B.1 of version 4.** In part (a), `offdiagonal_bounds` and `offdiagonal_tendsto_in_probability` bound the off-diagonal terms and give convergence in probability for a fixed spectral argument. The further relative-error estimate for the scalar kernel is outside Lean. For the uniform profile in part (b), see the equal-mode formula in `thm_3_3a_matrix_dyson_and_screening` and the bounds in `rank_one_collapse` and `rank_one_collapse_general`.
 
 ## Proposition 3.4
 
@@ -92,7 +94,8 @@ How the statements read the text:
 - `single_donor_bound` is about one system that is positive definite with a margin `1 - κ`. The bound is `W_inj/((1-κ)(N-1))`. For a positive semidefinite interaction `κ` may be chosen as `0`. A family of systems with one common `κ` and bounded work has the rate `O(1/N)`. Without a common margin the constant could grow with `N`.
 - `block_hadamard_pairing` uses equal molecular frequencies, equal mode frequencies, `λ² = α/N`, no direct interaction, and a momentum kick of the donor in a system at rest.
 - In `steady_state_balance` the energy balance is derived from stationarity against compactly supported test functions. That a stationary law with finite kinetic energy exists is assumed.
-- In Eq. (22) the relation `⟨q̃²⟩ ∝ f_exc N` is the paper's own hypothesis. The theorem is a conditional scaling, and it does not construct a state with a macroscopic excitation.
+- `prop_3_4ii_nonequilibrium_escape` includes two conditional estimates. Its work-allocation bound assumes nonnegative shares and a nonnegative residual adding up to the injected work. Its heating bounds assume the thermostat energy balance. The separate harmonic donor theorem above gives the bound with the margin `1 − κ`. The separate steady-state theorem derives the balance for a twice continuously differentiable potential with bounded sublevel sets and a stationary law of finite kinetic energy.
+- For Eq. (22) the driven second moment is an input. Lean writes it as `c_exc f_exc N`. At a fixed positive excited fraction this agrees with `c(f_exc) N` in version 4 by taking `c_exc = c(f_exc)/f_exc`. The proof gives the scaling under its stated bounds and does not construct a driven state.
 
 ## Section 4.3
 
@@ -100,10 +103,11 @@ How the statements read the text:
 
 ## Not in Lean
 
-1. Eq. (21). The paper calls it an illustrative guide, and its constant is not defined.
-2. The benchmark numbers after Eq. (20) and in Table 1. They depend on refractive indices that the paper does not print.
-3. The remarks in Theorem 3.3(b) on frequency disorder and anharmonic coupling.
-4. All simulations and quadratures of Sections 3.4, 4 and 5, and the open questions of Section 7.
+1. Equation (21) is a guide to the size of an effect. Its constant depends on the model.
+2. The numerical estimates, including the figure in the abstract of version 4, the quadratures, simulations and 18 benchmarks. Section 3.4 of versions 2 and 3 contains numerical checks. Section 3.4 of version 4 contains theorems. The planar-cavity refractive indices appear in Appendix E, Table 15 of version 4.
+3. The remarks on frequency disorder and anharmonic coupling in Theorem 3.3(b) of versions 2 and 3, now in Appendix B.4. The harmonic alignment and softening calculations have their own Lean results.
+4. Version 4 adds Propositions 3.5 and 3.6 on electrons and nuclei and on rates at a fixed time. Both are proved in the paper only. The relative error in Proposition B.1(a) and the constant 4 in (†) after Theorem 3.3 are also outside Lean. The pointwise profile estimate in `dark_grote_hynes_scaling` uses `u_max²`. With `u_max = 2` the resulting coefficient in the large-area formula is 16. The paper improves it by averaging the polarizations and phases.
+5. The open questions on quantum rates, barriers with electrons and kinetics in nanocavities (6.1, 6.3 and 6.4), and the conjecture on classical rate constants (6.2). Versions 2 and 3 place the open problems in Section 7 and have a different conjecture, on condensation with electrons.
 
 ## Checking
 
